@@ -6,9 +6,9 @@ It achieves this through custom plugins for xeogl.
  
 **````xeogl.BigGLTFModel````** extends ````xeogl.BigModel```` to load glTF models.
 
-**````BigGLTFModelsPlugin````** integrates the above two component types into a xeokit ````Viewer````.  
+**````BigGLTFLoaderPlugin````** integrates the above two component types into a xeokit ````Viewer````.
 
-The JavaScript below shows a minimal example of how to load a huge glTF model into a ````Viewer```` using the ````BigGLTFModelsPlugin````:
+The JavaScript below shows a minimal example of how to load a huge glTF model into a ````Viewer```` using the ````BigGLTFLoaderPlugin````:
 
 ````javascript
 import {Viewer} from "../../../src/viewer/Viewer.js";

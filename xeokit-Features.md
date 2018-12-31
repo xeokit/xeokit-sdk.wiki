@@ -27,19 +27,19 @@ The SDK is based on [xeogl](http://xeogl.org) and comes with a library of plugin
 
 | Format  | Description | Info |
 |:--------------------------- | :------------- | :-------- |
-| **BIMServer**       | Load large BIM models from the leading open source IFC data server. | [Tutorial](https://github.com/xeolabs/xeokit.io/wiki/Loading-Models-from-BIMServer-into-xeokit)<br>[Docs](http://xeokit.io/docs/class/viewer/plugins/BIMServerModelsPlugin/BIMServerModelsPlugin.js~BIMServerModelsPlugin.html)|
-| **glTF** | A royalty-free format for efficient transmission and loading of 3D models that minimizes size and provides an extensible, common publishing format for 3D content tools. | [Docs](http://xeokit.io/docs/class/viewer/plugins/GLTFModelsPlugin/GLTFModelsPlugin.js~GLTFModelsPlugin.html) | |
-| **OBJ** | A common 3D format useful for simple geometries | [Docs](http://xeokit.io/docs/class/viewer/plugins/GLTFModelsPlugin/GLTFModelsPlugin.js~GLTFModelsPlugin.html) |
-| **3DXML** | Load CAD models authored in design applications such as SolidWorks | [Docs](http://xeokit.io/docs/class/viewer/plugins/XML3DModelsPlugin/XML3DModelsPlugin.js~XML3DModelsPlugin.html) |
-| **STL** |  A file format used to represent 3D CAD models in stereolithography and other solid freeform fabrication technologies | [Docs](http://xeokit.io/docs/class/viewer/plugins/STLModelsPlugin/STLModelsPlugin.js~STLModelsPlugin.html) |
+| **BIMServer**       | Load large BIM models from the leading open source IFC data server. | [Tutorial](https://github.com/xeolabs/xeokit.io/wiki/Loading-Models-from-BIMServer-into-xeokit)<br>[Docs](http://xeolabs.com/xeokit-sdk/docs/class/viewer/plugins/BIMServerModelsPlugin/BIMServerModelsPlugin.js~BIMServerModelsPlugin.html)|
+| **glTF** | A royalty-free format for efficient transmission and loading of 3D models that minimizes size and provides an extensible, common publishing format for 3D content tools. | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) | |
+| **OBJ** | A common 3D format useful for simple geometries | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) |
+| **3DXML** | Load CAD models authored in design applications such as SolidWorks | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/viewer/plugins/XML3DModelsPlugin/XML3DModelsPlugin.js~XML3DModelsPlugin.html) |
+| **STL** |  A file format used to represent 3D CAD models in stereolithography and other solid freeform fabrication technologies | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/viewer/plugins/STLModelsPlugin/STLModelsPlugin.js~STLModelsPlugin.html) |
 
 ## Tools
 
 | Tool  | Description  | Info |
 |:--------------------------- | :------------- | :-------- |
-| **BCF** | Exchange BCF viewpoints between BIM software systems, to raise issues, provide answers and make comments about a building model. | [Tutorial](https://github.com/xeolabs/xeokit.io/wiki/Saving-and-Loading-BCF-Viewpoints-in-xeokit)<br>[Docs](http://xeokit.io/docs/class/viewer/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html)|
-| **Annotations** | Pin notes onto your 3D models. |[Docs](http://xeokit.io/docs/class/viewer/plugins/AnnotationsPlugin/AnnotationsPlugin.js~AnnotationsPlugin.html)|
-| **Cross sections** | Create cross-section planes to reveal inner structures. |[Docs](http://xeokit.io/docs/class/viewer/plugins/ClipsPlugin/ClipsPlugin.js~ClipsPlugin.html)|
+| **BCF** | Exchange BCF viewpoints between BIM software systems, to raise issues, provide answers and make comments about a building model. | [Tutorial](https://github.com/xeolabs/xeokit.io/wiki/Saving-and-Loading-BCF-Viewpoints-in-xeokit)<br>[Docs](http://xeolabs.com/xeokit-sdk/docs/class/viewer/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html)|
+| **Annotations** | Pin notes onto your 3D models. |[Docs](http://xeolabs.com/xeokit-sdk/docs/class/viewer/plugins/AnnotationsPlugin/AnnotationsPlugin.js~AnnotationsPlugin.html)|
+| **Cross sections** | Create cross-section planes to reveal inner structures. |[Docs](http://xeolabs.com/xeokit-sdk/docs/class/viewer/plugins/ClipsPlugin/ClipsPlugin.js~ClipsPlugin.html)|
 | **Camera animation** | Fly the camera to look at objects, animate the camera long paths, switch between different projections, animate along paths for walk-throughs. ||
 | **Bookmarks** | Load and save the entire state of your viewer and its plugins as JSON bookmarks. ||
 | **Snapshots** | Capture snapshots of your viewer canvas as JPEG, PNG or GIF. ||
