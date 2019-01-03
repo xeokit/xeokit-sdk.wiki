@@ -16,9 +16,11 @@ The SDK is based on [xeogl](http://xeogl.org) and comes with a library of plugin
 
 | Feature | Description | Info |
 |:--------------------------- | :------------- | :-------- |
-| **Extensible**      | Includes a library of plugins to accelerate development of solutions for BIM and engineering. |  |
-| **Huge models**     | Uses techniques like geometry batching, instancing and quantization to load and render highly detailed models. |   |
-| **3D engine**       | Has a fully-featured and extensible 3D engine at its core. |  |
+| **Offline BIM**     | View BIM models (geometry+metadata) from the file system. | [Demo](http://xeolabs.com/xeokit-sdk/examples/#offlineBIM_OTCConferenceCenter) |
+| **BIMServer Support**       | View models from BIMServer. | [Tutorial](https://github.com/xeolabs/xeokit-sdk/wiki/Loading-BIM-Models-from-BIMServer)<br>[Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) |
+| **Performant**     | Uses techniques like geometry batching, instancing and quantization to load and render highly detailed models. |   |
+| **Extensible**      | Includes a library of plugins to accelerate development of solutions for BIM and engineering. | [Docs](http://xeolabs.com/xeokit-sdk/docs/) |
+| **3D Engine**       | Has a fully-featured and extensible 3D scene graph engine at its core. | [Docs](http://xeolabs.com/xeokit-sdk/docs/) |
 | **WebGL 1**         | Uses advanced rendering techniques for huge models that run in the stable releases of most major browsers on both desktop and mobile platforms. |   |
 | **ECMA 6**          | A clean and extensible codebase written in modern JavaScript. |  |
 | **License**         | GPL V3 - [get in touch](http://xeolabs.com) for commercial licensing options. | [License](https://github.com/xeolabs/xeokit-sdk/wiki/License) |
