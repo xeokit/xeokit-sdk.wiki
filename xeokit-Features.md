@@ -27,7 +27,7 @@ The SDK is based on [xeogl](http://xeogl.org) and comes with a library of plugin
 
 | Format  | Description | Info |
 |:--------------------------- | :------------- | :-------- |
-| **BIMServer**       | Load large BIM models from the leading open source IFC data server. | [Tutorial](https://github.com/xeolabs/xeokit.io/wiki/Loading-Models-from-BIMServer-into-xeokit)<br>[Docs](http://xeolabs.com/xeokit-sdk/docs/class/viewer/plugins/BIMServerModelsPlugin/BIMServerModelsPlugin.js~BIMServerModelsPlugin.html)|
+| **BIMServer**       | Load large BIM models from the leading open source IFC data server. | [Tutorial](https://github.com/xeolabs/xeokit-sdk/wiki/Loading-BIM-Models-from-BIMServer)<br>[Docs](http://xeolabs.com/xeokit-sdk/docs/class/viewer/plugins/BIMServerModelsPlugin/BIMServerModelsPlugin.js~BIMServerModelsPlugin.html)|
 | **glTF** | A royalty-free format for efficient transmission and loading of 3D models that minimizes size and provides an extensible, common publishing format for 3D content tools. | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) | |
 | **OBJ** | A common 3D format useful for simple geometries | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) |
 | **3DXML** | Load CAD models authored in design applications such as SolidWorks | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/viewer/plugins/XML3DModelsPlugin/XML3DModelsPlugin.js~XML3DModelsPlugin.html) |
