@@ -2,6 +2,8 @@ WIP
 
 ## Basic Scene Graph
 
+[Run this example](http://xeolabs.com/xeokit-sdk/examples/#sceneGraph_BasicSceneGraph)
+
 ````JavaScript
 //------------------------------------------------------------------------------------------------------------------
 // Import the modules we need for this example
@@ -111,5 +113,59 @@ viewer.scene.on("tick", function () {
     // Rotate table
     table.rotateY(0.5);
     table.rotateX(0.3);
+});
+````
+
+## Scene Graph Containing Models
+
+
+````javaScript
+//------------------------------------------------------------------------------------------------------------------
+// Import the modules we need for this example
+//------------------------------------------------------------------------------------------------------------------
+
+import {Viewer} from "../src/viewer/Viewer.js";
+import {Node} from "../src/scene/nodes/Node.js";
+import {OBJLoaderPlugin} from "../src/viewer/plugins/OBJLoaderPlugin/OBJLoaderPlugin.js";
+import {GLTFLoaderPlugin} from "../src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js";
+
+//------------------------------------------------------------------------------------------------------------------
+// Create a Viewer and arrange the camera
+//------------------------------------------------------------------------------------------------------------------
+
+const viewer = new Viewer({
+    canvasId: "myCanvas"
+});
+
+viewer.camera.eye = [-3.44, -0.14, 1.51];
+viewer.camera.look = [-2.23, -0.12, -0.47];
+viewer.camera.up = [-0.00, 0.98, 0.00];
+
+//------------------------------------------------------------------------------------------------------------------
+// Build a scene graph containing a bunch of models
+//------------------------------------------------------------------------------------------------------------------
+
+const objLoader = new OBJLoaderPlugin(viewer);
+const gltfLoader = new GLTFLoaderPlugin(viewer);
+
+new Node(viewer.scene, {
+
+    scale: [.5, .5, .5], // Scale the whole scene down a bit
+
+    children: [
+
+        objLoader.load({ // Returns a Node
+            modelId: "myModel",     // <---------- Registers Node on Viewer#scene#models
+            src: "./models/obj/sportsCar/sportsCar.obj",
+            position: [-5, -1, 0],
+        }),
+
+        gltfLoader.load({ // Returns a Node
+            modelId: "myModel2",    // <---------- Registers Node on Viewer#scene#models
+            src: "./models/gltf/schependomlaan/scene.gltf",
+            rotation: [0, 50, 0],
+            edges: true
+        })
+    ]
 });
 ````
