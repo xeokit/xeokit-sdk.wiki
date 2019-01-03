@@ -38,8 +38,8 @@ The SDK is based on [xeogl](http://xeogl.org) and comes with a library of plugin
 | Tool  | Description  | Info |
 |:--------------------------- | :------------- | :-------- |
 | **BCF** | Exchange BCF viewpoints between BIM software systems, to raise issues, provide answers and make comments about a building model. | [Tutorial](https://github.com/xeolabs/xeokit-sdk/wiki/Saving-and-Loading-BCF-Viewpoints)<br>[Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html)|
-| **Annotations** | Pin notes onto your 3D models. |[Docs](http://xeolabs.com/xeokit-sdk/docs/class/viewer/plugins/AnnotationsPlugin/AnnotationsPlugin.js~AnnotationsPlugin.html)|
-| **Cross sections** | Create cross-section planes to reveal inner structures. |[Docs](http://xeolabs.com/xeokit-sdk/docs/class/viewer/plugins/ClipsPlugin/ClipsPlugin.js~ClipsPlugin.html)|
+| **Annotations** | Pin notes onto your 3D models. ||
+| **Cross sections** | Create cross-section planes to reveal inner structures. ||
 | **Camera animation** | Fly the camera to look at objects, animate the camera long paths, switch between different projections, animate along paths for walk-throughs. ||
 | **Bookmarks** | Load and save the entire state of your viewer and its plugins as JSON bookmarks. ||
 | **Snapshots** | Capture snapshots of your viewer canvas as JPEG, PNG or GIF. ||
