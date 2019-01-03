@@ -21,7 +21,7 @@ The SDK is based on [xeogl](http://xeogl.org) and comes with a library of plugin
 | **3D engine**       | Has a fully-featured and extensible 3D engine at its core. |  |
 | **WebGL 1**         | Uses advanced rendering techniques for huge models that run in the stable releases of most major browsers on both desktop and mobile platforms. |   |
 | **ECMA 6**          | A clean and extensible codebase written in modern JavaScript. |  |
-| **License**         | GPL V3 - [get in touch](http://xeolabs.com) for commercial licensing options. | [License](https://github.com/xeolabs/xeokit.io/wiki/License) |
+| **License**         | GPL V3 - [get in touch](http://xeolabs.com) for commercial licensing options. | [License](https://github.com/xeolabs/xeokit-sdk/wiki/License) |
 
 ## Supported Model Formats
 
