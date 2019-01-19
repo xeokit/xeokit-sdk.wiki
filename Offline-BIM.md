@@ -38,7 +38,13 @@ model.on("loaded", function() {
 });
 ````
 
-We can then access the metadata like so:
+The GLTFModelPlugin has created a [http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html](Node) within
+the Viewer's [Scene](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html) that represents our model,
+along with a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
+that contains a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for
+each of the model's IFC elements.
+
+We can then get metadata on the elements, as shown below.
 
 ````javascript
 // Get matadata on our model
