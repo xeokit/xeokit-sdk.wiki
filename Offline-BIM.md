@@ -38,7 +38,7 @@ model.on("loaded", function() {
 });
 ````
 
-The GLTFModelPlugin has created a [http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html](Node) within
+The GLTFModelPlugin has created a [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) within
 the Viewer's [Scene](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html) that represents our model,
 along with a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
 that contains a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for
