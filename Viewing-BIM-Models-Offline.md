@@ -1,16 +1,16 @@
 [xeokit](http://xeokit.io) allows us to load BIM models with IFC metadata from the file
 system. This has the advantage of not needing to store our models in
-the cloud, which is great if privacy and data ownership is a concern.
+the cloud, which may be useful if privacy and data ownership is a concern.
+
+## Example
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan).
 
 [![](http://xeokit.io/img/docs/BIMServerModelsPlugin/schependomlaan.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan)
 
-## Example
+We load our IFC model from two files:
 
-We load an IFC model from two files:
-
-* a JSON file with metadata about each IFC element, and
+* a JSON file containing metadata about each IFC element, and
 * a glTF file containing objects with IDs matching the elements in the IFC JSON.
 
 The example below shows how it's done. We'll create a [Viewer](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html), to which
