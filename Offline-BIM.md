@@ -1,45 +1,49 @@
+xeokit allows you to load BIM models with IFC metadata from the file
+system. This has the advantage of not needing to store your models in
+the cloud, which is great if privacy and data ownership is a concern.
 
-## Creating a glTF Model
+To do this, we load our IFC model from two files:
 
-### 1. Download an IFC file
+* a JSON file with metadata about each IFC element, and
+* a glTF file containing objects with IDs matching the elements in the IFC JSON.
 
-We'll use IFC models from the [Schependomlaan](https://github.com/openBIMstandards/DataSetSchependomlaan) dataset, which is pretty much the BIM equivalent of the "Utah Teapot". 
-
-### 2. Install Pipeline Tools
-
-We'll use these CLI tools to transform IFC into glTF:
-
-* [ifcConvert](http://ifcopenshell.org/ifcconvert.html) to convert IFC files to DAE
-* [COLLADA2GLTF](https://github.com/KhronosGroup/COLLADA2GLTF) to convert DAE to glTF
-
-We'll assume that these are installed relative to the current working directory.
-
-### 3. Convert IFC to COLLADA:
-
-````
-./IfcConvert --use-element-guids schependomlaan.ifc  schependomlaan.dae
-````
-
-#### 4. Convert COLLADA to glTF
-
-````bash
-./COLLADA2GLTF/build/COLLADA2GLTF-bin -i schependomlaan.dae -o schependomlaan.gltf
-````
-
-## Creating JSON IFC Metadata
-
-
-### 5. Visualize the glTF
+We load them like this:
 
 ````javascript
-var model = new xeogl.GLTFModel({
-    src: "path/to/model/schependomlaan.gltf"
+// Create a Viewer
+const viewer = new Viewer({
+    canvasId: "myCanvas"
 });
 
-var scene = model.scene;
-var camera = scene.camera;
+// Add a GLTFLoaderPlugin
+const gltfLoader = new GLTFLoaderPlugin(viewer);
 
-camera.eye = [-14.63, 22.88, 10.04];
-camera.look = [10.98, 5.82, -11.23];
-camera.up = [0.35, 0.88, -0.29];
+// Load glTF and metadata
+const model = gltfLoader.load({
+    id: "myModel",
+    src:          "./models/schependomlaan.gltf",
+    metaModelSrc: "./models/schependomlaan.json"
+});
+
+// Fit camera to model when loaded
+model.on("loaded", function() {
+    viewer.cameraFlight.jumpTo(model);
+});
 ````
+
+We can then access the metadata like so:
+
+````javascript
+const metaModel = viewer.metaScene.metaModels["myModel"];
+
+const metaObject = metaModel.metaObjects["3NI6Sp$yf87eKCx0T$FWj3"];
+
+const name = metaObject.name; // "stelkozijn",
+const type = metaObject.type; // "IfcWindow",
+const parent = metaObject.parent; // "2SWZMQPyD9pfT9q87pgXa1"
+````
+
+* [Live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan).
+* [Tutorial](https://github.com/xeolabs/xeokit.io/wiki/Offline-BIM-Tutorial)
+
+WWork in progress..
