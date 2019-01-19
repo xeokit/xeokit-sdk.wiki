@@ -1,5 +1,5 @@
 xeokit allows us to load BIM models with IFC metadata from the file
-system. This has the advantage of not needing to store your models in
+system. This has the advantage of not needing to store our models in
 the cloud, which is great if privacy and data ownership is a concern.
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan).
@@ -42,15 +42,15 @@ The GLTFModelPlugin has created a [Node](http://xeolabs.com/xeokit-sdk/docs/clas
 the Viewer's [Scene](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html) that represents our model,
 along with a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
 that contains a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for
-each of the model's IFC elements.
+each of our model's IFC elements.
 
-We can then get metadata on the elements, as shown below.
+We can then get metadata on each element like this:
 
 ````javascript
 // Get matadata on our model
 const metaModel = viewer.metaScene.metaModels["myModel"];
 
-// Get metadata on an object
+// Get metadata on an element
 const metaObject = metaModel.metaObjects["3NI6Sp$yf87eKCx0T$FWj3"];
 
 const name = metaObject.name; // "stelkozijn",
