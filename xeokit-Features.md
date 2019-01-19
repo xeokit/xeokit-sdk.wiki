@@ -16,7 +16,7 @@ The SDK is based on [xeogl](http://xeogl.org) and comes with a library of plugin
 
 | Feature | Description | Info |
 |:--------------------------- | :------------- | :-------- |
-| **Offline BIM**     | View BIM models (geometry+metadata) from the file system. | [Tutorial](https://github.com/xeolabs/xeokit-sdk/wiki/Offline-BIM)<br>[Demo](http://xeolabs.com/xeokit-sdk/examples/#offlineBIM_OTCConferenceCenter) |
+| **Offline BIM**     | View BIM models (geometry+metadata) from the file system. | [Tutorial](https://github.com/xeolabs/xeokit-sdk/wiki/https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline)<br>[Demo](http://xeolabs.com/xeokit-sdk/examples/#offlineBIM_OTCConferenceCenter) |
 | **BIMServer Support**       | View models from BIMServer. | [Tutorial](https://github.com/xeolabs/xeokit-sdk/wiki/Loading-from-BIMServer)<br>[Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) |
 | **Performant**     | Uses techniques like geometry batching, instancing and quantization to load and render highly detailed models. |   |
 | **Extensible**      | Includes a library of plugins to accelerate development of solutions for BIM and engineering. | [Docs](http://xeolabs.com/xeokit-sdk/docs/) |
