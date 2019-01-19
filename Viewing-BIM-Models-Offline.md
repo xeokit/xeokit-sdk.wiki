@@ -2,7 +2,7 @@
 system. This has the advantage of not needing to store our models in
 the cloud, which may be useful if privacy and data ownership are a concern.
 
-## Loading glTF with IFC Metadata
+## Example
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan).
 
@@ -58,13 +58,13 @@ const type = metaObject.type; // "IfcWindow",
 const parent = metaObject.parent; // "2SWZMQPyD9pfT9q87pgXa1"
 ````
 
-## Creating the glTF and JSON IFC Metadata Files
+## Creating the Files
 
-We can potentially generate glTF and JSON files via some sort of custom
+Potentially, we can generate our glTF and JSON files via some sort of custom
 automated server-side pipeline.
 
 However, for the purpose of demonstrating xeokit, I used open source CLI
-tools to convert the IFC into glTF, and my own node.js-based BIMServer
-client to generate the JSON metadata. Read more about that in the
-tutorial on [Creating Files for Offline BIM](https://github.com/xeolabs/xeokit-sdk/wiki/Creating-Files-for-Offline-BIM).
+tools to convert the IFC into glTF, and my own node.js-based client for BIMServer
+to generate the JSON metadata. Read more about that in the tutorial on
+[Creating Files for Offline BIM](https://github.com/xeolabs/xeokit-sdk/wiki/Creating-Files-for-Offline-BIM).
 
