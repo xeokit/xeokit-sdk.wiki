@@ -9,7 +9,7 @@
 
 ## Introduction
 
-In this tutorial, you'll learn how to load an IFC model from BIMServer into a xeokit Viewer. We're not going to describe how to set up the BIMServer, or how to load IFC models into it, since there's already a good guide for that in the BIMServer wiki (see link below).
+In this tutorial, you'll learn how to load an IFC model from BIMServer into a [xeokit](http://xeokit.io) Viewer. We're not going to describe how to set up the BIMServer, or how to load IFC models into it, since there's already a good guide for that in the BIMServer wiki (see link below).
 
 ## Set up a BIMServer
 
