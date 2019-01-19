@@ -6,7 +6,7 @@ Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#
 
 [![](http://xeokit.io/img/docs/BIMServerModelsPlugin/schependomlaan.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan)
 
-## Loading BIM Offline
+## Example
 
 We load an IFC model from two files:
 
