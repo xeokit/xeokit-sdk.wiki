@@ -1,8 +1,8 @@
 [xeokit](http://xeokit.io) allows us to load BIM models with IFC metadata from the file
 system. This has the advantage of not needing to store our models in
-the cloud, which may be useful if privacy and data ownership is a concern.
+the cloud, which may be useful if privacy and data ownership are a concern.
 
-## Example
+## Loading glTF with IFC Metadata
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan).
 
@@ -11,7 +11,7 @@ Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#
 We load our IFC model from two files:
 
 * a JSON file containing metadata about each IFC element, and
-* a glTF file containing objects with IDs matching the elements in the IFC JSON.
+* a [glTF](https://www.khronos.org/gltf/) file containing objects with IDs matching the elements in the IFC JSON.
 
 The code snippets below show how it's done. We'll create a [Viewer](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html), to which
 we'll add a [GLTFLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html), with which we'll load our model:
@@ -58,9 +58,13 @@ const type = metaObject.type; // "IfcWindow",
 const parent = metaObject.parent; // "2SWZMQPyD9pfT9q87pgXa1"
 ````
 
-## Links
+## Creating the glTF and JSON IFC Metadata Files
 
-* [Live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan).
-* [Tutorial](https://github.com/xeolabs/xeokit.io/wiki/Offline-BIM-Tutorial)
+We can potentially generate glTF and JSON files via some sort of custom
+automated server-side pipeline.
 
-WWork in progress..
+However, for the purpose of demonstrating xeokit, I used open source CLI
+tools to convert the IFC into glTF, and my own node.js-based BIMServer
+client to generate the JSON metadata. Read more about that in the
+tutorial on [Generating Files for Offline BIM](https://github.com/xeolabs/xeokit-sdk/wiki/Generating-Files-for-Offline-BIM).
+
