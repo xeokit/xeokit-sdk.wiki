@@ -2,7 +2,8 @@ xeokit allows us to load BIM models with IFC metadata from the file
 system. This has the advantage of not needing to store your models in
 the cloud, which is great if privacy and data ownership is a concern.
 
-[![](http://xeokit-sdk/img/docs/BIMServerModelsPlugin/schependomlaan.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan)
+[![](http://xeokit.io/img/docs/BIMServerModelsPlugin/schependomlaan.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan)
+
 ## Loading BIM Offline
 
 To do this, we load our IFC model from two files:
