@@ -66,5 +66,5 @@ automated server-side pipeline.
 However, for the purpose of demonstrating xeokit, I used open source CLI
 tools to convert the IFC into glTF, and my own node.js-based BIMServer
 client to generate the JSON metadata. Read more about that in the
-tutorial on [Generating Files for Offline BIM](https://github.com/xeolabs/xeokit-sdk/wiki/Generating-Files-for-Offline-BIM).
+tutorial on [Creating Files for Offline BIM](https://github.com/xeolabs/xeokit-sdk/wiki/Creating-Files-for-Offline-BIM).
 
