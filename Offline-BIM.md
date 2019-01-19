@@ -1,13 +1,17 @@
-xeokit allows you to load BIM models with IFC metadata from the file
+xeokit allows us to load BIM models with IFC metadata from the file
 system. This has the advantage of not needing to store your models in
 the cloud, which is great if privacy and data ownership is a concern.
+
+[![](http://xeokit-sdk/img/docs/BIMServerModelsPlugin/schependomlaan.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan)
+## Loading BIM Offline
 
 To do this, we load our IFC model from two files:
 
 * a JSON file with metadata about each IFC element, and
 * a glTF file containing objects with IDs matching the elements in the IFC JSON.
 
-We load them like this:
+The example below shows how it's done. We'll create a [Viewer](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html), to which
+we'll add a [GLTFLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) with which we'll load our model:
 
 ````javascript
 // Create a Viewer
@@ -42,6 +46,8 @@ const name = metaObject.name; // "stelkozijn",
 const type = metaObject.type; // "IfcWindow",
 const parent = metaObject.parent; // "2SWZMQPyD9pfT9q87pgXa1"
 ````
+
+## Links
 
 * [Live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan).
 * [Tutorial](https://github.com/xeolabs/xeokit.io/wiki/Offline-BIM-Tutorial)
