@@ -1,25 +1,33 @@
 ## What is xeokit?
 
-## Who is xeolabs?
+## Which WebGL engine is xeokit built on?
 
-## Is xeokit built on THREE.js?
+xeokit is built around a custom WebGL library purposely designed for
+viewing large models for engineering and BIM.
 
-No - xeokit is built around a custom WebGL library purposely designed for vieiwng large models for engineering and BIM.
-
-xeokit's WebGL library is originally derived from [xeogl](http://xeogl.org), however has been significantly reworked to refine and optimize it for these use cases.
+The library is derived from [xeogl](http://xeogl.org), and has been significantly reworked
+and extended to focus more efficiently on large-scale model visualization.
 
 ## What's the license?
 
-## Can I get support?
+See [License](https://github.com/xeolabs/xeokit-sdk/wiki/License).
+
+## What can I expect from xeokit
+
+See the [issues tagged "Roadmap"](https://github.com/xeolabs/xeokit-sdk/labels/type%20-%20roadmap).
 
 ## How can I contribute?
 
+See the [Contributor License Agreement](https://github.com/xeolabs/xeokit.io/wiki/Contributor-License-Agreement).
+
 ## I found a bug! What do I do?
+
+Please log it with the xeokit-sdk [issue tracker](https://github.com/xeolabs/xeokit-sdk/issues).
 
 ## How do I pronounce "xeokit"?
 
 Pronounce it "zee-oh kit".
 
-According to the [Urban Dictionary definition](https://www.urbandictionary.com/define.php?term=Xeo) "xeo" means "innovative ideas that have yet to be discovered".
-
-This is a kit that you can use to rapidly build innovative Web-based visualization solutions.
+According to the [Urban Dictionary definition](https://www.urbandictionary.com/define.php?term=Xeo) "xeo"
+means "innovative ideas that have yet to be discovered". This is a kit that you can use to rapidly build innovative Web-based
+visualization solutions for BIM and engineering.
