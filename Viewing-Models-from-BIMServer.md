@@ -1,6 +1,7 @@
 [xeokit](http://xeokit.io) allows us to load BIM models from [BIMServer](http://bimserver.org/),
-the leading open source IFC data server. Currently, xeokit
-supports [BIMserver 1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120).
+the leading open source IFC data server. Currently, xeokit supports [BIMserver 1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120).
+
+xeokit can also load BIM models from the file system - see [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline).
 
 ## Example
 
@@ -45,8 +46,8 @@ bimServerClient.init(() => {
             poid: poid
         }, (project) => {
 
-            // Load the latest revision of the project
-            // Use whatever IFC schema that's for
+            // Load the latest revision of the project.
+            // Use whatever IFC schema the model uses.
 
             const roid = project.lastRevisionId;
             const schema = project.schema;

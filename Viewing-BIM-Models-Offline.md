@@ -2,6 +2,8 @@
 system. This has the advantage of not needing to store our models in
 the cloud, which may be useful if privacy and data ownership are concerns.
 
+xeokit can also load BIM models from a BIMServer - see [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer).
+
 ## Example
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter).
