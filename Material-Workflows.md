@@ -1,10 +1,11 @@
-xeokit-sdk support several types of materials, from physically-based materials for
-realistic rendering, to non-realistic Phong and Lambertian materials for
-higher memory and rendering performance when viewing large models.
+xeokit-sdk supports several types of materials, from physically-based materials for
+realistic rendering of things like building interior previews, to non-realistic
+Phong and Lambertian materials for higher memory and rendering performance when
+rendering things like high-detail mechanical, engineering and plumbing models.
 
 ## Physically-Based Materials
 
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#materials_MetallicMaterial).
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#materials_MetallicMaterial) of xeokit's physically-based *metallic* materials.
 
 [![](http://xeokit.io/img/pbr300x200.png)](http://xeolabs.com/xeokit-sdk/examples/#materials_MetallicMaterial)
 
@@ -31,12 +32,41 @@ its [GLTFLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugi
 
 ## Non-Realistic Materials
 
-While physically-based materials are great for rendering realistic previews of
-things like building interiors, they are inefficient for rendering the
-large numbers of objects typically found in the likes of mechanical, engineering
-and plumbing (MEP) models.
+Physically-based materials are overkill for models that focus
+on describing structure (eg. MEP), and are inefficient for models that
+contain huge numbers of unique objects.
 
-WIP
+### Blinn/Phong Materials
 
+For a lower memory footprint for models that need to show shiny
+smoothly-shaded surfaces or textures, xeokit supports the non-realistic
+Blinn/Phong rendering model.
 
+At the lowest level within the SDK, xeokit's 3D engine supports Blinn/Phong
+with its [PhongMaterial](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/materials/PhongMaterial.js~PhongMaterial.html)
+component, while at a higher level most of its model loading plugins
+support Blinn/Phong either by default, or as specified by the model data.
 
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#loading_OBJ_SportsCar) of a
+CAD model with Blinn/Phong materials.
+
+[![](http://xeokit.io/img/docs/BIMServerModelsPlugin/schependomlaan.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan)
+
+### Lambertian Materials
+
+When we require the lowest possible memory footprint and the highest rendering
+efficiency, we can use xeokit's Lambertian material type.
+
+While the PBR and Blin/Phong material types specify a collection of attributes
+for each material, a Lambertian material has only an RGBA color. These use less memory,
+and a very simple shader within xeogl's core 3D engine.
+
+At the lowest level within the SDK, xeokit's 3D engine supports Lambertian
+materials with its [LambertMaterial](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/materials/LambertMaterial.js~LambertMaterial.html)
+component, while at a higher level most of its model loading plugins are able to
+override the materials specified by model data with Lambert materials.
+
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan) of a
+BIM model with Lambertian materials.
+
+[![](http://xeokit.io/img/docs/BIMServerModelsPlugin/schependomlaan.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan)
