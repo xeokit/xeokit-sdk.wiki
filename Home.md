@@ -11,7 +11,7 @@
 * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - how to view models streamed from BIMServer.
 * [Importing Multiple File Formats](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - how to import models from various file formats.
 * [Core 3D Engine](https://github.com/xeolabs/xeokit-sdk/wiki/Core-3D-Engine) - details on the WebGL engine at the core of xeokit.
-* [Physically-Based Materials](https://github.com/xeolabs/xeokit-sdk/Physically-Based-Materials) - details on the physically-based and non-realistic material workflows.
+* [Material-Wworkflows](https://github.com/xeolabs/xeokit-sdk/Material-Workflows) - details on the physically-based and non-realistic material workflows.
 * [Viewer Plugins](https://github.com/xeolabs/xeokit-sdk/Viewer-Plugins) - details on bundled viewer plugins.
 
 ## Resources
