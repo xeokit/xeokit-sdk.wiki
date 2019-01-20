@@ -4,9 +4,9 @@ the cloud, which may be useful if privacy and data ownership are a concern.
 
 ## Example
 
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan).
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter).
 
-[![](http://xeokit.io/img/docs/GLTFModelsPlugin/conferenceCenter.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan)
+[![](http://xeokit.io/img/docs/GLTFModelsPlugin/conferenceCenter.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter)
 
 We load our IFC model from two files:
 
@@ -28,8 +28,8 @@ const gltfLoader = new GLTFLoaderPlugin(viewer);
 // Load glTF and metadata
 const model = gltfLoader.load({
     id: "myModel",
-    src:          "./models/schependomlaan.gltf",
-    metaModelSrc: "./models/schependomlaan.json"
+    src:          "./models/OTCConferenceCenter.gltf",
+    metaModelSrc: "./models/OTCConferenceCenter.json"
 });
 
 // Fit camera to model when loaded
