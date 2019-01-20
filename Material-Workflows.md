@@ -1,7 +1,6 @@
-xeokit-sdk supports several types of materials, from physically-based materials for
-realistic rendering of things like building interior previews, to non-realistic
-Phong and Lambertian materials for higher memory and rendering performance when
-rendering things like high-detail mechanical, engineering and plumbing models.
+xeokit-sdk supports several types of material workflow, from physically-based materials for
+realism, to non-realistic Phong and Lambertian materials for efficient memory usage
+and rendering of high-detail models.
 
 ## Contents
 
@@ -11,10 +10,6 @@ rendering things like high-detail mechanical, engineering and plumbing models.
   * [Lambertian Materials](#lambertian-materials)
 
 ## Physically-Based Materials
-
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#materials_MetallicMaterial) of xeokit's physically-based *metallic* materials.
-
-[![](http://xeokit.io/img/pbr300x200.png)](http://xeolabs.com/xeokit-sdk/examples/#materials_MetallicMaterial)
 
 Physically based rendering, or PBR, is a shading model in computer graphics
 that seeks to render graphics in a way that more accurately models the flow
@@ -28,6 +23,10 @@ workflows, within the same scenes. Metallic-roughness is best for rendering cond
 while specular-glossiness is best for rendering dielectric materials, such as glass
 and plastic. In practice, however, metallic-roughness is usually expressive enough
 for all purposes.
+
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#materials_MetallicMaterial) of xeokit's physically-based *metallic* material workflow.
+
+[![](http://xeokit.io/img/pbr300x200.png)](http://xeolabs.com/xeokit-sdk/examples/#materials_MetallicMaterial)
 
 At the lowest level within the SDK, xeokit's 3D engine supports these workflows with
 its [MetallicMaterial](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/materials/MetallicMaterial.js~MetallicMaterial.html) and
