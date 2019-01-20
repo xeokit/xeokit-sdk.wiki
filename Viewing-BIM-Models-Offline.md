@@ -6,7 +6,7 @@ the cloud, which may be useful if privacy and data ownership are a concern.
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan).
 
-[![](http://xeokit.io/img/docs/BIMServerModelsPlugin/bimserver-schependomlaan.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan)
+[![](http://xeokit.io/img/docs/GLTFModelsPlugin/conferenceCenter.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan)
 
 We load our IFC model from two files:
 
