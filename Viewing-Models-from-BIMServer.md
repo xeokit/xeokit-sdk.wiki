@@ -15,9 +15,9 @@ we'll add a [BIMServerLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src
 ````javascript
 import {Viewer} from "./../src/viewer/Viewer.js";
 import {BIMServerLoaderPlugin} from "./../src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js";
-import BimServerClient from "./../src/viewer/plugins/BIMServerLoaderPlugin/lib/BIMServerClient/bimserverclient.js"
+import BimServerClient from "./../src/viewer/utils/BIMServerClient/bimserverclient.js";
 
-const bimServerAddress = "http://app-df16aa03-7577-4513-8f16-b8519e971a9e.cleverapps.io/";
+const bimServerAddress = "https://xeokit.cleverapps.io/";
 const username = "lindsay@biodigital.com";
 const password = "password";
 const poid = 196609;
@@ -90,4 +90,42 @@ const name = metaObject.name; // "stelkozijn",
 const type = metaObject.type; // "IfcWindow",
 const parent = metaObject.parent; // "2SWZMQPyD9pfT9q87pgXa1"
 ````
+
+## BIMServer
+
+The xeokit examples use a dedicated BIMServer instance hosted
+at [Clever Cloud](https://www.clever-cloud.com), accessible
+at [https://xeokit.cleverapps.io/](https://xeokit.cleverapps.io/).
+
+xeokit is compatible with [BIMServer v1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120) and later.
+
+To set up the BIMServer, I did the following:
+
+1. Deployed the BIMServer WAR file to Clever Cloud
+2. Created an admin user for the BIMServer
+3. Created example projects and checked in their IFC models
+4. Created a read-only user, which I added to the projects
+
+The examples then use that read-only user's credentials to load the
+latest revisions of those projects.
+
+## BIMServerClient
+
+The BimServerClient (see the example source code) is a JavaScript client API that's bundled
+with BIMServer. It provides a client facade through which the example code
+can issue RPC calls to the BIMServer Service Interface.
+
+Since these examples log into the BIMServer using the read-only user's
+credentials, they can only download revisions of those projects to
+which I added that user.
+
+However, if the examples logged in as the admin user, then they could
+do a whole lot more, such as create projects, upload IFC models, create users etc.
+
+BIMServer can serve us the BimServerClient JavaScript file via HTTP, however
+that currently violates the browser's [same origin security policy](https://en.wikipedia.org/wiki/Same-origin_policy).
+
+Therefore, the xeokit-sdk currently bundles a compatible BimServerClient as a utility
+within the SDK's source code.
+
 
