@@ -1,132 +1,92 @@
-![](http://xeokit.io/img/docs/BIMServerLoaderPlugin/bimserver-logo.gif)
+[xeokit](http://xeokit.io) allows us to load BIM models from [BIMServer](http://bimserver.org/),
+the leading open source IFC data server. Currently, xeokit
+supports [BIMserver 1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120).
 
-## Contents
-- [Introduction](#introduction)
-- [Set up a BIMServer](#set-up-a-bimserver)
-- [Upload an IFC Model](#upload-an-ifc-model)
-- [Create a xeokit Viewer](#create-a-xeokit-viewer)
-- [Conclusion](#conclusion)
+## Example
 
-## Introduction
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMServer_Schependomlaan).
 
-In this tutorial, you'll learn how to load an IFC model from BIMServer into a [xeokit](http://xeokit.io) Viewer. We're not going to describe how to set up the BIMServer, or how to load IFC models into it, since there's already a good guide for that in the BIMServer wiki (see link below).
+[![](http://xeokit.io/img/docs/BIMServerModelsPlugin/bimserver-schependomlaan.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMServer_Schependomlaan)
 
-## Set up a BIMServer
-
-To get a BIMServer instance running, follow the [BIMServer Get Started Quick Guide](https://github.com/opensourceBIM/BIMserver/wiki/Get-Started-Quick-Guide).
-
-## Upload an IFC Model
-
-For this tutorial, we'll upload the Design IFC Model from the [Schependomlaan dataset](http://openbimstandards.org/schependomlaan/) into BIMServer, as explained in the Guide. Once you've uploaded it, take note of its **project ID**.
-
-![](http://xeokit.io/img/docs/BIMServerLoaderPlugin/schependomlaan.png)
-
-## Create a xeokit Viewer
-
-For this example, we'll assume that our BIMServer is serving content on port ````8082```` and that our new project has ID ````131073````.
-
-First, we'll import the BIMServerClient API from the BIMServer itself:
+The code snippets below show how it's done. We'll create a [Viewer](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html), to which
+we'll add a [BIMServerLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html), with which we'll load our model:
 
 ````javascript
-import BimServerClient from 
-    "http://localhost:8082/apps/bimserverjavascriptapi/bimserverclient.js";
-````
+import {Viewer} from "./../src/viewer/Viewer.js";
+import {BIMServerLoaderPlugin} from "./../src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js";
+import BimServerClient from "./../src/viewer/plugins/BIMServerLoaderPlugin/lib/BIMServerClient/bimserverclient.js"
 
-Next, we'll import the xeokit [````Viewer````](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html) and [````BIMServerLoaderPlugin````](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) classes:
+const bimServerAddress = "http://app-df16aa03-7577-4513-8f16-b8519e971a9e.cleverapps.io/";
+const username = "lindsay@biodigital.com";
+const password = "password";
+const poid = 196609;
 
-````javascript
-import {Viewer} from "./src/viewer/Viewer.js";
-import {BIMServerLoaderPlugin} from 
-    "./src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js";
-````
-
-Create a xeokit ````Viewer````:
-
-````javascript
-const myViewer = new Viewer({
+// Create a Viewer
+const viewer = new Viewer({
     canvasId: "myCanvas"
 });
-````
 
-Now we've got a xeokit ````Viewer```` set up and rendering on WebGL.
+// Create a BIMServerClient
+const bimServerClient = new BimServerClient(bimServerAddress);
 
-Now create a ````BIMServerClient````, connected to our BIMServer:
-
-````javascript
-const bimServerAPI = new BimServerClient("http://localhost:8082");
-````
-
-Add a ````BIMServerLoaderPlugin```` to our ````Viewer````, configured with the ````BIMServerClient````:
-
-````javascript
-const bimServerLoaderPlugin = new BIMServerLoaderPlugin(myViewer, {
-    bimServerAPI: bimServerAPI
+// Add a BIMServerLoaderPlugin
+const bimServerLoaderPlugin = new BIMServerLoaderPlugin(viewer, {
+    bimServerClient: bimServerClient
 });
-````
 
-Initialize the ````BIMServerClient```` and login to the BIMServer:
+// Initialize the BIMServerClient
+bimServerClient.init(() => {
 
-````javascript
-bimServerAPI.init(() => {
+    // Login to the BIMServerClient
+    bimServerClient.login(username, password, () => {
 
-    const username = "admin@bimserver.org";
-    const password = "admin";
-
-    bimServerAPI.login(username, password, () => {
-````
-
-With our project ID, use the ````BIMServerClient```` to find that project within BIMServer.
-
-````javascript
-        const poid = 131073;
-
-        bimServerAPI.call("ServiceInterface", "getProjectByPoid", {
+        // Get information on our project
+        bimServerClient.call("ServiceInterface", "getProjectByPoid", {
             poid: poid
         }, (project) => {
-````
 
-Having found our project, we'll now use the ````BIMServerLoaderPlugin```` to load the model for its latest revision into our ````Viewer````. We're also going to provide these loading parameters:
+            // Load the latest revision of the project
+            // Use whatever IFC schema that's for
 
- * ````scale```` to downsize the model, since it's very large and probably won't fit within the default xeogl perspective projection volume,
- * ````rotation```` to flip it 90 degrees, since this particular model is for a World coordinate system in which +Z is "up", and xeogl's "up" direction is the +Y axis by default, 
- * ````edges:true```` to emphasize the model's edges, and
- * ````lambertMaterials:true```` to make xeogl render the model with fast Lambertian flat-shading, which is the default. When ````true````, xeogl will render it with Blinn/Phong shading, which will show specular highlights, which is a bit slower for large models.
+            const roid = project.lastRevisionId;
+            const schema = project.schema;
 
-````javascript
-            const roid = project.lastRevisionId; // Get the latest revision ID
-            const schema = project.schema;       // Get the model's schema
-
-            const model = bimServerLoaderPlugin.load({
-                modelId: "myModel",
+            // Load our model from BIMServer
+            const model = bimServerLoader.load({ // Returns a Node representing the model
+                id: "myModel",                   // Assigned to Node#id, and Node#isModel will also be set true
                 poid: poid,
                 roid: roid,
                 schema: schema,
-                scale: [0.001, 0.001, 0.001],    // Downside the model a bit
-                rotation: [-90, 0, 0],           // Model has Z+ axis as "up"
-                edges: true,                     // Emphasize edges
-                lambertMaterials: true           // Fast flat shading (default)
+                scale: [0.001, 0.001, 0.001],   // Scale the model
+                rotation: [-90, 0, 0]           // Rotate the model
             });
-````
-That's going to give us a new [````Node````](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) instance that represents our model, which xeokit will register on [myViewer.scene.models](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html#instance-member-models).
 
-Finally, using a callback that's fired when the ````Node```` has loaded, fit the ````Viewer````'s ````Camera```` to the model:
-
-````javascript
-            const scene = myViewer.scene;  // Scene
-            const camera = scene.camera; // Camera
-
-            model.on("loaded", () => {
-                camera.orbitPitch(20);
-                myViewer.cameraFlight.flyTo(model);
-                scene.on("tick", () => {
-                    camera.orbitYaw(0.3);
-                })
+            // Fit camera to model when loaded
+            model.on("loaded", function() {
+                viewer.cameraFlight.jumpTo(model);
             });
         });
     });
 });
 ````
 
-## Conclusion
+The BIMServerLoaderPlugin has created a [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) within
+the Viewer's [Scene](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html) that represents our model,
+along with a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
+that contains a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for
+each of our model's IFC elements.
 
-We've loaded an IFC model 
+We can then get metadata on each element like this:
+
+````javascript
+// Get matadata on our model
+const metaModel = viewer.metaScene.metaModels["myModel"];
+
+// Get metadata on an element
+const metaObject = metaModel.metaObjects["3NI6Sp$yf87eKCx0T$FWj3"];
+
+const name = metaObject.name; // "stelkozijn",
+const type = metaObject.type; // "IfcWindow",
+const parent = metaObject.parent; // "2SWZMQPyD9pfT9q87pgXa1"
+````
+
