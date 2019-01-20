@@ -1,5 +1,11 @@
 ## What is xeokit?
 
+
+The xeokit-sdk is a WebGL-based toolkit from [xeolabs](http://xeolabs.com)
+for the development of high-performance Web-based 3D viewers for BIM and
+engineering. xeokit-sdk is the product of ten years experience developing
+WebGL platforms for medical, BIM and CAD visualization.
+
 ## Which WebGL engine is xeokit built on?
 
 xeokit is built around a custom WebGL library purposely designed for
