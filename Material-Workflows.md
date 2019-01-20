@@ -3,6 +3,11 @@ realistic rendering of things like building interior previews, to non-realistic
 Phong and Lambertian materials for higher memory and rendering performance when
 rendering things like high-detail mechanical, engineering and plumbing models.
 
+- [Physically-Based Materials](#physically-based-materials)
+- [Non-Realistic Materials](#non-realistic-materials)
+  * [Blinn/Phong Materials](#blinn-phong-materials)
+  * [Lambertian Materials](#lambertian-materials)
+
 ## Physically-Based Materials
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#materials_MetallicMaterial) of xeokit's physically-based *metallic* materials.
