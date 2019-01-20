@@ -1,6 +1,6 @@
 [xeokit](http://xeokit.io) allows us to load BIM models with IFC metadata from the file
 system. This has the advantage of not needing to store our models in
-the cloud, which may be useful if privacy and data ownership are a concern.
+the cloud, which may be useful if privacy and data ownership are concerns.
 
 ## Example
 
