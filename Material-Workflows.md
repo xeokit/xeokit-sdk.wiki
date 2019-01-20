@@ -3,6 +3,8 @@ realistic rendering of things like building interior previews, to non-realistic
 Phong and Lambertian materials for higher memory and rendering performance when
 rendering things like high-detail mechanical, engineering and plumbing models.
 
+## Contents
+
 - [Physically-Based Materials](#physically-based-materials)
 - [Non-Realistic Materials](#non-realistic-materials)
   * [Blinn/Phong Materials](#blinn-phong-materials)
@@ -59,8 +61,8 @@ CAD model with Blinn/Phong materials.
 
 ### Lambertian Materials
 
-When we require the lowest possible memory footprint and the highest rendering
-efficiency, we can use xeokit's Lambertian material type.
+Use xeokit's Lambertian materials when you require low memory footprint and
+high rendering efficiency for high-detail models.
 
 While the PBR and Blin/Phong material types specify a collection of attributes
 for each material, a Lambertian material has only an RGBA color. These use less memory,
@@ -68,7 +70,7 @@ and a very simple shader within xeogl's core 3D engine.
 
 At the lowest level within the SDK, xeokit's 3D engine supports Lambertian
 materials with its [LambertMaterial](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/materials/LambertMaterial.js~LambertMaterial.html)
-component, while at a higher level most of its model loading plugins are able to
+component, while at the higher level most of its model loading plugins are able to
 override the materials specified by model data with Lambert materials.
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan) of a
