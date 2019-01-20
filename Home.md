@@ -16,7 +16,7 @@
 
 ## Resources
 
-* [Features](https://github.com/xeolabs/xeokit-sdk/wiki/xeokit-Features)
+* [Features](https://github.com/xeolabs/xeokit-sdk/wiki/Features)
 * [Examples](http://xeolabs.com/xeokit-sdk/examples/)
 * [API Documentation](http://xeolabs.com/xeokit-sdk/docs/)
 * [License](https://github.com/xeolabs/xeokit-sdk/wiki/License)
