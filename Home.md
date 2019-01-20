@@ -1,8 +1,9 @@
-![](http://xeokit.io/img/splash4.png)
+[xeokit](http://xeokit-sdk) is a software development kit from [xeolabs](http://xeolabs.com) for building Web-based 3D viewers for BIM and engineering.
 
-[xeokit](http://xeokit-sdk) is a software development kit from [xeolabs](http://xeolabs.com) for building Web-based 3D viewers for BIM and engineering. The SDK provides an extensible WebGL-based 3D engine with a bundled library of plugins focused on BIM and CAD. The engine uses advanced rendering techniques to view and interact with high-detail models in most major browsers, on both desktop and mobile platforms.
+The SDK is released under a [GPL V3](https://github.com/xeolabs/xeokit.io/wiki/License) dual-license, which allows free
+use for non-commercial purposes, with the option to buy a licence for commercial use.
 
-[Roadmap](https://github.com/xeolabs/xeokit-sdk/wiki/Roadmap) - where we are heading.
+![](http://xeokit.io/img/splash-slim.png)
 
 ## User Guides
 
@@ -16,8 +17,11 @@
 
 ## Resources
 
+* [Website](https://xeokit.io/)
 * [Features](https://github.com/xeolabs/xeokit-sdk/wiki/Features)
 * [Examples](http://xeolabs.com/xeokit-sdk/examples/)
 * [API Documentation](http://xeolabs.com/xeokit-sdk/docs/)
+* [Roadmap](https://github.com/xeolabs/xeokit-sdk/wiki/Roadmap)
 * [License](https://github.com/xeolabs/xeokit-sdk/wiki/License)
 * [FAQ](https://github.com/xeolabs/xeokit-sdk/wiki/FAQ)
+* [Contact](http://xeolabs.com/)
