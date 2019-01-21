@@ -1,16 +1,18 @@
-The xeogl-sdk [Viewer]() can be extended with plugins.
+The xeogl-sdk [Viewer]() can be extended via a library of bundled plugins.
 
 So far, we have the following plugins:
 
 | Plugin | Description | Demo | Docs |
 |:--------------------------- | :------------- | :-------- | :-------- |
 | BCFViewPointsPlugin   | Saves and loads BCF viewpoints | [Demo](http://xeolabs.com/xeokit-sdk/examples/#BCF_LoadViewpoint) | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html) |
-| BIMServerLoaderPlugin | Loads models and metadata from BIMServer | [Demo](http://xeolabs.com/xeokit-sdk/examples/#BIMServer_Schependomlaan) | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) |
+| BIMServerLoaderPlugin | Loads models from BIMServer | [Demo](http://xeolabs.com/xeokit-sdk/examples/#BIMServer_Schependomlaan) | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) |
 | GLTFLoaderPlugin      | Loads models from glTF, with accompanying IFC metadata| [Demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter) | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) |
 | OBJLoaderPlugin       | Loads models from OBJ | [Demo](http://xeolabs.com/xeokit-sdk/examples/#loading_OBJ_SportsCar) | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/OBJLoaderPlugin/OBJLoaderPlugin.js~OBJLoaderPlugin.html) |
 | XML3DLoaderPlugin     | Loads models from 3DXML | [Demo](http://xeolabs.com/xeokit-sdk/examples/#loading_3DXML_Widget) |  [Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/XML3DLoaderPlugin/XML3DLoaderPlugin.js~XML3DLoaderPlugin.html) |
 | STLLoaderPlugin       | Loads models from STL | [Demo](http://xeolabs.com/xeokit-sdk/examples/#loading_STL_SpurGear) |  [Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/STLLoaderPlugin/STLLoaderPlugin.js~STLLoaderPlugin.html) |
-| AxisGizmoPlugin       | A gizmo that shows the coordinate system axis | [Demo](http://xeolabs.com/xeokit-sdk/examples/#gizmos_AxisGizmoPlugin) | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/AxisGizmoPlugin/AxisGizmoPlugin.js~AxisGizmoPlugin.html) |
+| AxisGizmoPlugin       | Shows the coordinate system axis | [Demo](http://xeolabs.com/xeokit-sdk/examples/#gizmos_AxisGizmoPlugin) | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/AxisGizmoPlugin/AxisGizmoPlugin.js~AxisGizmoPlugin.html) |
+| SectionPlanesPlugin   | Cross-section planes | [Demo](http://xeolabs.com/xeokit-sdk/examples/#effects_Clipping) | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html) |
 
+Have a suggestion for a new plugin? Please let us know via the [issue tracker](https://github.com/xeolabs/xeokit-sdk/issues).
 
 
