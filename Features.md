@@ -66,7 +66,7 @@
     </tr>
     <tr>
         <td nowrap><b>Low memory footprint</b></td>
-        <td>GPU-resident geometry types to reduce browser memory footprint. Automatic geometry compression.</td>
+        <td>GPU-resident geometry types to reduce browser memory footprint; automatic geometry compression.</td>
     </tr>
     <tr>
         <td nowrap><b>Efficient rendering</b></td>
