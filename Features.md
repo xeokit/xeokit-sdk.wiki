@@ -35,7 +35,7 @@
         <td>A growing library of bundled plugins to accelerate viewer development. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Viewer-Plugins">More info</a>]</td>
     </tr>
     <tr>
-        <td colspan="2"><h3>xeokit WebGL Engine</h3>A complete WebGL-based 3D engine API at the core, designed for large-scale model viewing. Uses WebGL 1 for compatibility across a wide range of devices.<br><br>
+        <td colspan="2"><h3>xeokit Core 3D Library</h3>A complete WebGL-based 3D engine API at the core, designed for large-scale model viewing. Uses WebGL 1 for compatibility across a wide range of devices.<br><br>
         </td>
     </tr>
     <tr>
