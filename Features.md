@@ -2,15 +2,15 @@
 
 <table style="width:100%; border-width:0;">
     <tr>
-        <td colspan="2"><h3>Software Development Kit</h3>An extensible open source SDK to accelerate the development of Web-based BIM and CAD viewers.<br><br></td>
+        <td colspan="2"><h3>xeokit Software Development Kit</h3>An extensible open source SDK to accelerate the development of Web-based BIM and CAD viewers.<br><br></td>
     </tr>
     <tr>
         <td nowrap><b>Offline BIM viewing</b></td>
-        <td>View BIM models and IFC metadata loaded from the file system. [<a href="">More info</a>]</td>
+        <td>View BIM models and IFC metadata loaded from the file system. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline">More info</a>]</td>
     </tr>
     <tr>
         <td nowrap><b>Load models from BIMServer</b></td>
-        <td>View BIM models loaded from the leading IFC file server. [<a href="">More info</a>]</td>
+        <td>View BIM models loaded from the leading IFC file server. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer">More info</a>]</td>
     </tr>
     <tr>
         <td nowrap><b>Import multiple file formats</b></td>
@@ -20,11 +20,11 @@
     </tr>
     <tr>
         <td nowrap><b>BCF viewpoints</b></td>
-        <td>Save and load viewer state as BCF viewpoints. [<a href="">More info</a>]</td>
+        <td>Save and load viewer state as BCF viewpoints. [<a href="http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html">More info</a>]</td>
     </tr>
     <tr>
         <td nowrap><b>Section planes</b></td>
-        <td>Create cross-section clipping planes to reveal model structures. [<a href="">More info</a>]</td>
+        <td>Create cross-section clipping planes to reveal model structures.</td>
     </tr>
     <tr>
         <td nowrap><b>Model Metadata</b></td>
@@ -35,7 +35,7 @@
         <td>A growing library of bundled plugins to accelerate viewer development. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Viewer-Plugins">More info</a>]</td>
     </tr>
     <tr>
-        <td colspan="2"><h3>WebGL Engine</h3>A complete WebGL-based 3D engine API at the core, designed for large-scale model viewing. Uses WebGL 1 for compatibility across a wide range of devices.<br><br>
+        <td colspan="2"><h3>xeokit WebGL Engine</h3>A complete WebGL-based 3D engine API at the core, designed for large-scale model viewing. Uses WebGL 1 for compatibility across a wide range of devices.<br><br>
         </td>
     </tr>
     <tr>
