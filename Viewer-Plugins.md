@@ -11,7 +11,7 @@ So far, we have the following plugins:
 | XML3DLoaderPlugin     | Loads models from 3DXML | [Demo](http://xeolabs.com/xeokit-sdk/examples/#loading_3DXML_Widget) |  [Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/XML3DLoaderPlugin/XML3DLoaderPlugin.js~XML3DLoaderPlugin.html) |
 | STLLoaderPlugin       | Loads models from STL | [Demo](http://xeolabs.com/xeokit-sdk/examples/#loading_STL_SpurGear) |  [Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/STLLoaderPlugin/STLLoaderPlugin.js~STLLoaderPlugin.html) |
 | AxisGizmoPlugin       | Shows the coordinate system axis | [Demo](http://xeolabs.com/xeokit-sdk/examples/#gizmos_AxisGizmoPlugin) | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/AxisGizmoPlugin/AxisGizmoPlugin.js~AxisGizmoPlugin.html) |
-| SectionPlanesPlugin   | Cross-section planes | [Demo](http://xeolabs.com/xeokit-sdk/examples/#effects_Clipping) | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html) |
+| SectionPlanesPlugin   | Cross-section planes | [Demo](http://xeolabs.com/xeokit-sdk/examples/#BCF_SaveViewpoint) | [Docs](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html) |
 
 Have a suggestion for a new plugin? Please let us know via the [issue tracker](https://github.com/xeolabs/xeokit-sdk/issues).
 

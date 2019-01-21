@@ -11,7 +11,6 @@ use for non-commercial purposes, with the option to buy a licence for commercial
 * [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - how to view models loaded from your server's file system.
 * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - how to view models streamed from BIMServer.
 * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - how to import models from various file formats.
-* [Core 3D Engine](https://github.com/xeolabs/xeokit-sdk/wiki/Core-3D-Engine) - details on the WebGL engine at the core of xeokit.
 * [Material-Workflows](https://github.com/xeolabs/xeokit-sdk/wiki/Material-Workflows) - details on the physically-based and non-realistic material workflows.
 * [Viewer Plugins](https://github.com/xeolabs/xeokit-sdk/wiki/Viewer-Plugins) - details on bundled viewer plugins.
 
