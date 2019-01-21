@@ -123,9 +123,10 @@ However, if the examples logged in as the admin user, then they could
 do a whole lot more, such as create projects, upload IFC models, create users etc.
 
 BIMServer can serve us the BimServerClient JavaScript file via HTTP, however
-that currently violates the browser's [same origin security policy](https://en.wikipedia.org/wiki/Same-origin_policy).
+that currently violates the browser's [same origin security policy](https://en.wikipedia.org/wiki/Same-origin_policy)
+when the BIMServer and the examples are hosted at different domains.
 
-Therefore, the xeokit-sdk currently bundles a compatible BimServerClient as a utility
-within the SDK's source code.
+Therefore, the xeokit-sdk currently bundles the BimServerClient
+as a utility within the SDK's source code.
 
 
