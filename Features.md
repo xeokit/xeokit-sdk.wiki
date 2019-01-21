@@ -10,7 +10,7 @@
     </tr>
     <tr>
         <td nowrap><b>Load models from BIMServer</b></td>
-        <td>View BIM models loaded from the leading IFC file server. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer">More info</a>]</td>
+        <td>View BIM models loaded from the leading open source IFC file server. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer">More info</a>]</td>
     </tr>
     <tr>
         <td nowrap><b>Import multiple file formats</b></td>
