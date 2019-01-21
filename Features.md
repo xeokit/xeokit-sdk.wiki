@@ -2,7 +2,7 @@
 
 <table style="width:100%; border-width:0;">
     <tr>
-        <td colspan="2"><h3>xeokit Software Development Kit</h3>An extensible open source SDK to accelerate the development of Web-based BIM and CAD viewers.<br><br></td>
+        <td colspan="2"><h3>xeokit Software Development Kit</h3>An extensible open source JavaScript SDK to accelerate the development of Web-based BIM and CAD viewers.<br><br></td>
     </tr>
     <tr>
         <td nowrap><b>Offline BIM viewing</b></td>
@@ -62,7 +62,7 @@
     </tr>
     <tr>
         <td nowrap><b>Dynamic light sources</b></td>
-        <td>Point  lights, directional lights, light maps, reflection maps and skyboxes.</td>
+        <td>Point and directional lights, light maps, reflection maps and skyboxes.</td>
     </tr>
     <tr>
         <td nowrap><b>Low memory footprint</b></td>
