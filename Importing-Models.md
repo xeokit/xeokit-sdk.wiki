@@ -7,6 +7,8 @@ in which [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.j
 
 When we use one of xeokit's [Viewer plugins](https://github.com/xeolabs/xeokit-sdk/wiki/Viewer-Plugins) to load a model, we create a sub-graph of Nodes and Meshes that represents the model.
 
+#### Related pages
+
  * See [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) for more info on scene graphs.
 
 ## Example
@@ -52,7 +54,7 @@ import {PhongMaterial} from "../src/scene/materials/PhongMaterial.js";
 
          // Car
 
-         objLoader.load({ // Returns a Node that will be registered on Viewer#scene#models
+         objLoader.load({
              id: "myModel",
              src: "./models/obj/sportsCar/sportsCar.obj",
              position: [-5, -1, 0],
@@ -60,10 +62,9 @@ import {PhongMaterial} from "../src/scene/materials/PhongMaterial.js";
 
          // House
 
-         gltfLoader.load({ // Returns a Node that will be registered on Viewer#scene#models
+         gltfLoader.load({
              id: "myModel2",
              src: "./models/gltf/schependomlaan/scene.gltf",
-             metaModelSrc: "./metaModels/schependomlaan/metaModel.json", // Creates a MetaObject instances in scene.metaScene.metaObjects
              rotation: [0, 50, 0],
              edges: true
          }),
