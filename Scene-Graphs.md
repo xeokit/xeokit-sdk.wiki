@@ -1,10 +1,40 @@
+A scene graph forms the backbone of xeokit's 3D engine. It consists of [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)
+that composed into hierarchies, with [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) at the leaves. Meshes are Node subtypes.
 
-#### Related pages
+A Node can represent a model, a 3D object, or just an anonymous grouping of
+child Nodes and Meshes.
 
- * See [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) for info on importing models into scene graphs.
+Each Node has its own dynamic transformation and rendering attributes, which it
+applies recursively to the Nodes within its subtree.
+
+A Node tree also represents a bounding volume hierarchy, where each Node
+has is dynamic World-space boundary, which contains the boundaries of its
+sub-Nodes.
+
+We can also optionally load metadata into xeokit to apply classification
+schemas to our models and objects.
+
  * See [Scene Metadata](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Metadata) for classifying scene content with metadata.
+ * See [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) for info on importing models into scene graphs.
+
+## Contents
+
+- [Example](#example)
+- [Finding Nodes](#finding-nodes)
+- [Updating Nodes](#updating-nodes)
+- [Bounding Volumes](#bounding-volumes)
+- [Recursively Updating State](#recursively-updating-state)
 
 ## Example
+
+In the example below we'll build a simple scene graph that
+represents a model of a table.
+
+The root Node gets ````isModel:true````, which identifies it as a model,
+while each child Node gets ````isObject: true```` to identify them as objects.
+
+We're then able to find the root Node by its ID in ````viewer.scene.models```` and the
+child Nodes by their IDs in ````viewer.scene.objects````.
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#sceneGraph_BasicSceneGraph).
 
@@ -38,7 +68,8 @@ new Node(myViewer.scene, {
     children: [
 
         new Mesh(myViewer.scene, { // Red table leg
-            objectId: "redLeg",
+            id: "redLeg",
+            isObject: true, // <---------- Node represents an object
             position: [-4, -6, -4],
             scale: [1, 3, 1],
             rotation: [0, 0, 0],
@@ -49,7 +80,8 @@ new Node(myViewer.scene, {
         }),
 
         new Mesh(myViewer.scene, { // Green table leg
-            objectId: "greenLeg",
+            id: "greenLeg",
+            isObject: true, // <---------- Node represents an object
             position: [4, -6, -4],
             scale: [1, 3, 1],
             rotation: [0, 0, 0],
@@ -60,7 +92,8 @@ new Node(myViewer.scene, {
         }),
 
         new Mesh(myViewer.scene, { // Blue table leg
-            objectId: "blueLeg",
+            id: "blueLeg",
+            isObject: true, // <---------- Node represents an object
             position: [4, -6, 4],
             scale: [1, 3, 1],
             rotation: [0, 0, 0],
@@ -71,7 +104,8 @@ new Node(myViewer.scene, {
         }),
 
         new Mesh(myViewer.scene, { // Yellow table leg
-            objectId: "yellowLeg",
+            id: "yellowLeg",
+            isObject: true, // <---------- Node represents an object
             position: [-4, -6, 4],
             scale: [1, 3, 1],
             rotation: [0, 0, 0],
@@ -82,7 +116,8 @@ new Node(myViewer.scene, {
         }),
 
         new Mesh(myViewer.scene, { // Purple table top
-            objectId: "tableTop",
+            id: "tableTop",
+            isObject: true, // <---------- Node represents an object
             position: [0, -3, 0],
             scale: [6, 0.5, 6],
             rotation: [0, 0, 0],
@@ -95,20 +130,26 @@ new Node(myViewer.scene, {
 });
 ````
 
-Find scene graph nodes by their model and object IDs
+## Finding Nodes
+
+Since the root Node has ````isModel: true````, we're able to find it by
+ID in ````viewer.scene.models````,  and since the child Nodes (Meshes)
+each have ````isObject; true```` we're able to find them in  ````viewer.scene.objects````.
 
 
 ````javascript
 // Get the whole table model
-var table = viewer.scene.model["table"];
+const table = viewer.scene.model["table"];
 
 // Get some leg objects
-var redLeg = viewer.scene.objects["redLeg"];
-var greenLeg = viewer.scene.objects["greenLeg"];
-var blueLeg = viewer.scene.objects["blueLeg"];
+const redLeg = viewer.scene.objects["redLeg"];
+const greenLeg = viewer.scene.objects["greenLeg"];
+const blueLeg = viewer.scene.objects["blueLeg"];
 ````
 
-Periodically update transforms on our scene nodes
+## Updating Nodes
+
+Let's periodically update transforms on our Nodes (Meshes):
 
 ````javascript
 viewer.scene.on("tick", function() {
@@ -123,3 +164,34 @@ viewer.scene.on("tick", function() {
     table.rotateX(0.3);
 });
 ````
+
+## Bounding Volumes
+
+Each Node can provide its current axis-aligned World-space
+boundary, which dynamically updates as we transform, create or destroy
+Nodes within its subtree.
+
+Get their boundaries like this:
+
+````javascript
+// Get boundaries:
+
+var tableBoundary = table.aabb; // [xmin, ymin, zmax, xmax, ymax, zmax]
+var redLegBoundary = redLeg.aabb;
+
+// Subscribe to boundary updates:
+
+table.on("boundary", function(aabb) {
+    tableBoundary = aabb;
+});
+
+redLeg.on("boundary", function(aabb) {
+    redLegBoundary = aabb;
+});
+````
+
+## Recursively Updating State
+
+Each Node has its own rendering attributes, which it applies recursively
+to its sub-Nodes.
+
