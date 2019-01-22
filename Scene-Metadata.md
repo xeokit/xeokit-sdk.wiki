@@ -1,9 +1,9 @@
 WIP
 
- * See [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) for generic info on scene graphs.
- * See [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) for info on importing models into scene graphs.
- * See [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) for info on how metadata is used when viewing BIM models loaded from the file system.
- * See [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) for info on how metadata is used when viewing models loaded from BIMServer.
+> * See [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) for generic info on scene graphs.
+> * See [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) for generic info on importing models into scene graphs.
+> * See [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) for info on how metadata is used when viewing BIM models loaded from the file system.
+> * See [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) for info on how metadata is used when viewing models loaded from BIMServer.
 
 ## Example
 
