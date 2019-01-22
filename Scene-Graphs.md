@@ -128,7 +128,7 @@ new Node(myViewer.scene, {
 
 Since the root Node has ````isModel: true````, we're able to find it by
 ID in ````viewer.scene.models````,  and since the child Nodes (Meshes)
-each have ````isObject; true```` we're able to find them in  ````viewer.scene.objects````.
+each have ````isObject: true```` we're able to find them in  ````viewer.scene.objects````.
 
 
 ````javascript
@@ -143,7 +143,7 @@ const blueLeg = viewer.scene.objects["blueLeg"];
 
 ## Updating Nodes
 
-Let's periodically update transforms on our Nodes (Meshes):
+Let's animate some transforms on our Nodes:
 
 ````javascript
 viewer.scene.on("tick", function() {
@@ -161,7 +161,7 @@ viewer.scene.on("tick", function() {
 
 ## Bounding Volumes
 
-Each Node can provide its current axis-aligned World-space
+Each Node provides its current axis-aligned World-space
 boundary, which dynamically updates as we transform, create or destroy
 Nodes within its subtree.
 
@@ -187,8 +187,8 @@ redLeg.on("boundary", function(aabb) {
 ## Recursively Updating State
 
 Each Node has its own rendering attributes, which it applies recursively
-to its sub-Nodes. Let's highlight a table leg, then colorize the whole whole
-table and make it less opaque.
+to its sub-Nodes. Let's highlight a table leg, then colorize the whole
+table and make it transparent.
 
 ````javascript
 redLeg.highlighted = true;
@@ -198,11 +198,9 @@ table.opacity = 0.4;
 ````
 
 When we add a child to a parent Node, then the child will inherit rendering
-attributes from the parent by default.
+attributes from the parent by default. We can override that with a flag, as shown below.
 
-We can override that with a flag, as shown below.
-
-If ````table``` was colorized, as shown in the previous code
+If ````table```` was colorized, as shown in the previous code
 snippet, and we wanted to add a sub-Node without inheriting that attribute,
 then we supply a flag param set ````false````, liks this:
 
