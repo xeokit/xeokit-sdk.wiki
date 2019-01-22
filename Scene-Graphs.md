@@ -5,14 +5,11 @@ A Node can represent a model, a 3D object, or just an anonymous grouping of
 child Nodes and Meshes.
 
 Each Node has its own dynamic transformation and rendering attributes, which it
-applies recursively to the Nodes within its subtree.
+applies recursively to the Nodes within its subtree. A Node tree also
+represents a bounding volume hierarchy, where each Node has is dynamic
+World-space boundary, which contains the boundaries of its sub-Nodes.
 
-A Node tree also represents a bounding volume hierarchy, where each Node
-has is dynamic World-space boundary, which contains the boundaries of its
-sub-Nodes.
-
-We can also optionally load metadata into xeokit to apply classification
-schemas to our models and objects.
+We can also create metadata to apply classification schemas to Nodes.
 
  * See [Scene Metadata](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Metadata) for classifying scene content with metadata.
  * See [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) for info on importing models into scene graphs.
@@ -193,5 +190,13 @@ redLeg.on("boundary", function(aabb) {
 ## Recursively Updating State
 
 Each Node has its own rendering attributes, which it applies recursively
-to its sub-Nodes.
+to its sub-Nodes. Let's highlight a table leg, then colorize the whole whole
+table and make it less opaque.
+
+````javascript
+redLeg.highlighted = true;
+
+table.colorize = [1,0,0];
+table.opacity = 0.4;
+````
 
