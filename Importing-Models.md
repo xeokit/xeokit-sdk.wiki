@@ -1,16 +1,18 @@
-WORK IN PROGRESS
+xeokit-sdk can load multiple models from a variety of source formats into
+the same 3D scene.
 
-xeokit-sdk comes with plugins for loading models from a variety of source formats.
-
-A scene graph forms the backbone of xeokit's 3D engine. It consists of [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)
-than can be composed into hierarchies, with [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) at the leaves.
+xeokit represents a 3D scene as a hierarchy of [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html),
+in which [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) are the drawable elements at the leaves.
 
 Each Node has it's own dynamic transformation and rendering attributes, which it applies recursively to the Nodes within its subtree.
 
-A Node can represent a model, a 3D object, or just an anonymous grouping of child Nodes and Meshes.
-
 Each of xeokit's model loader plugins creates a tree of [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)
-in which the root Node represents the model.
+in which the root Node represents the model itself.
+
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#sceneGraph_SceneGraphWithModels).
+
+[![](http://xeokit.io/img/docs/sceneGraphWithModels.png)](http://xeolabs.com/xeokit-sdk/examples/#sceneGraph_SceneGraphWithModels)
+
 
 ```` JavaScript
 import {Node} from "../src/scene/nodes/Node.js";
