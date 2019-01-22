@@ -56,7 +56,7 @@ support Blinn/Phong either by default, or as specified by the model data.
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#loading_OBJ_SportsCar) of a
 CAD model with Blinn/Phong materials.
 
-[![](http://xeokit.io/img/docs/OBJModelsPlugin/sportscarUnexploded.png)](http://xeolabs.com/xeokit-sdk/examples/#loading_OBJ_SportsCar)
+[![](http://xeokit.io/img/docs/OBJLoaderPlugin/sportscarUnexploded.png)](http://xeolabs.com/xeokit-sdk/examples/#loading_OBJ_SportsCar)
 
 ### Lambertian Materials
 
@@ -75,4 +75,4 @@ override the materials specified by model data with Lambert materials.
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan) of a
 BIM model with Lambertian materials.
 
-[![](http://xeokit.io/img/docs/BIMServerModelsPlugin/schependomlaan.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan)
+[![](http://xeokit.io/img/docs/BIMServerLoaderPlugin/schependomlaan.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan)

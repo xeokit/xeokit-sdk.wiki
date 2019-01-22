@@ -17,7 +17,7 @@ the cloud, which may be useful if privacy and data ownership are concerns.
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter).
 
-[![](http://xeokit.io/img/docs/GLTFModelsPlugin/conferenceCenter.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter)
+[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/conferenceCenter.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter)
 
 We load our IFC model from two files:
 
@@ -49,7 +49,7 @@ model.on("loaded", function() {
 });
 ````
 
-The GLTFModelPlugin has created a [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) within
+The GLTFLoaderPlugin has created a [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) within
 the Viewer's [Scene](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html) that represents our model,
 along with a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
 that contains a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for
@@ -73,7 +73,7 @@ const parent = metaObject.parent; // "2SWZMQPyD9pfT9q87pgXa1"
 
 ### Setting Initial States for IFC Types
 
-When loading metadata, GLTFModelPlugin will also by default apply certain
+When loading metadata, GLTFLoaderPlugin will also by default apply certain
 initial states to objects whose types match known standard IFC types. For example,
 setting "IfcSpace" types invisible and unpickable, setting "IfcWindow"
 types blue and transparent, etc.
@@ -84,7 +84,7 @@ the same as the default, except that we'll set "IfcWall" types purple.
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_objectDefaults).
 
-[![](http://xeokit.io/img/docs/GLTFModelsPlugin/objectDefaults.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_objectDefaults)
+[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/objectDefaults.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_objectDefaults)
 
 
 ````javascript
@@ -131,7 +131,7 @@ We can load only those objects that have the specified IFC types. In the example
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_includeTypes_PlanView).
 
-[![](http://xeokit.io/img/docs/GLTFModelsPlugin/planView.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_includeTypes_PlanView)
+[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/planView.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_includeTypes_PlanView)
 
 
 ````javascript

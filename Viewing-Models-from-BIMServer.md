@@ -19,7 +19,7 @@ xeokit can also load BIM models from the file system - see [Viewing BIM Models O
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMServer_Schependomlaan).
 
-[![](http://xeokit.io/img/docs/BIMServerModelsPlugin/bimserver-schependomlaan.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMServer_Schependomlaan)
+[![](http://xeokit.io/img/docs/BIMServerLoaderPlugin/bimserver-schependomlaan.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMServer_Schependomlaan)
 
 The code snippets below show how it's done. We'll create a [Viewer](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html), to which
 we'll add a [BIMServerLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html), with which we'll load our model:
@@ -107,7 +107,7 @@ const parent = metaObject.parent; // "2SWZMQPyD9pfT9q87pgXa1"
 
 ### Setting Initial States for IFC Types
 
-When loading metadata, GLTFModelPlugin will also by default apply certain
+When loading metadata, GLTFLoaderPlugin will also by default apply certain
 initial states to objects whose types match known standard IFC types. For example,
 setting "IfcSpace" types invisible and unpickable, setting "IfcWindow"
 types blue and transparent, etc.
