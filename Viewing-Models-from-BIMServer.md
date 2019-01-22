@@ -155,6 +155,10 @@ const model = gltfLoader.load({
 });
 ````
 
+### Masking what IFC Types are Loaded
+
+In development.
+
 ## BIMServer
 
 The xeokit examples use a dedicated BIMServer instance hosted
