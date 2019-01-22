@@ -9,7 +9,7 @@ by its sub-Nodes. A Node tree also represents a bounding volume hierarchy, where
 has a dynamic World-space boundary, which contains the boundaries of its sub-Nodes.
 
  * See [Scene Metadata](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Metadata) for classifying scene content with metadata.
- * See [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) for info on importing models into scene graphs.
+ * See [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) for details on importing models into scene graphs.
 
 ## Contents
 

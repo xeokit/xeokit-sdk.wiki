@@ -3,8 +3,8 @@ the leading open source IFC data server. Currently, xeokit supports [BIMserver 1
 
 xeokit can also load BIM models from the file system - see [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline).
 
-* See [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) for more general info on loading models.
-* See [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) for info on loading BIM models from the file system.
+> * See [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) for generic details on loading models.
+> * See [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) for details on loading BIM models from the file system.
 
 ## Contents
 
@@ -12,7 +12,7 @@ xeokit can also load BIM models from the file system - see [Viewing BIM Models O
 - [Options](#options)
   * [Setting Initial States for IFC Types](#setting-initial-states-for-ifc-types)
   * [Masking what IFC Types are Loaded](#masking-what-ifc-types-are-loaded)
-- [BIMServer](#bimserver)
+- [BIMServer Instance](#bimserver-instance)
 - [BIMServerClient](#bimserverclient)
 
 ## Example
@@ -150,7 +150,7 @@ const model = gltfLoader.load({
 
 In development.
 
-## BIMServer
+## BIMServer Instance
 
 The xeokit examples use a dedicated BIMServer instance hosted
 at [Clever Cloud](https://www.clever-cloud.com), accessible

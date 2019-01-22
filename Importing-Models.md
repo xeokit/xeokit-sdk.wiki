@@ -7,7 +7,7 @@ in which [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.j
 
 When we use one of xeokit's [Viewer plugins](https://github.com/xeolabs/xeokit-sdk/wiki/Viewer-Plugins) to load a model, we create a sub-graph of Nodes and Meshes that represents the model.
 
-> * See [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) for generic info on scene graphs.
+> * See [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) for generic details on scene graphs.
 > * See [Scene Metadata](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Metadata) for classifying scene content with metadata.
 > * See [Viewer Plugins](https://github.com/xeolabs/xeokit-sdk/wiki/Viewer-Plugins) for plugins to load various models formats.
 
