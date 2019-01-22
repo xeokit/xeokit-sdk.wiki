@@ -1,3 +1,5 @@
+WORK IN PROGRESS
+
 xeokit-sdk comes with plugins for loading models from a variety of source formats.
 
 A scene graph forms the backbone of xeokit's 3D engine. It consists of [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)
