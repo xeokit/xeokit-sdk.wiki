@@ -1,15 +1,12 @@
 A scene graph forms the backbone of xeokit's 3D engine. It consists of [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)
-that composed into hierarchies, with [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) at the leaves. Meshes are Node subtypes.
+composed into hierarchies, with [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) at the leaves. Meshes are Node subtypes.
 
 A Node can represent a model, a 3D object, or just an anonymous grouping of
 child Nodes and Meshes.
 
-Each Node has its own dynamic transformation and rendering attributes, which it
-applies recursively to the Nodes within its subtree. A Node tree also
-represents a bounding volume hierarchy, where each Node has is dynamic
-World-space boundary, which contains the boundaries of its sub-Nodes.
-
-We can also create metadata to apply classification schemas to Nodes.
+Each Node has its own dynamic transformation and rendering attributes, inherited
+by its sub-Nodes. A Node tree also represents a bounding volume hierarchy, where each Node
+has a dynamic World-space boundary, which contains the boundaries of its sub-Nodes.
 
  * See [Scene Metadata](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Metadata) for classifying scene content with metadata.
  * See [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) for info on importing models into scene graphs.
@@ -198,5 +195,18 @@ redLeg.highlighted = true;
 
 table.colorize = [1,0,0];
 table.opacity = 0.4;
+````
+
+When we add a child to a parent Node, then the child will inherit rendering
+attributes from the parent by default.
+
+We can override that with a flag, as shown below.
+
+If ````table``` was colorized, as shown in the previous code
+snippet, and we wanted to add a sub-Node without inheriting that attribute,
+then we supply a flag param set ````false````, liks this:
+
+````javascript
+table.addChild(new Node(myVewer.scene, { /* New Node's attributes */}, false);
 ````
 

@@ -1,5 +1,9 @@
 WIP
 
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#metadata_BasicExample).
+
+[![](http://xeokit.io/img/docs/sceneGraph.png)](http://xeolabs.com/xeokit-sdk/examples/#metadata_BasicExample)
+
 ````json
    //------------------------------------------------------------------------------------------------------------------
     // Import the modules we need for this example
