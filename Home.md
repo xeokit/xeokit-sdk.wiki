@@ -7,7 +7,9 @@ use for non-commercial purposes, with the option to buy a licence for commercial
 
 ## User Guides
 
-* [Features](https://github.com/xeolabs/xeokit-sdk/wiki/Features) - details on the features and capabilities of the xeokit SDK.
+* [Features](https://github.com/xeolabs/xeokit-sdk/wiki/Features) - overview of the features and capabilities of the xeokit SDK.
+* [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) - how to construct scene graphs in xeokit.
+* [Scene Metadata](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Metadata) - how to classify scene graphs with metadata.
 * [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - how to view models loaded from your server's file system.
 * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - how to view models streamed from BIMServer.
 * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - how to import models from various file formats.

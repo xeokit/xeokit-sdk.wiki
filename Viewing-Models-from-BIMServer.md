@@ -1,10 +1,10 @@
 [xeokit](http://xeokit.io) allows us to load BIM models from [BIMServer](http://bimserver.org/),
 the leading open source IFC data server. Currently, xeokit supports [BIMserver 1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120).
 
-xeokit can also load BIM models from the file system - see [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline).
-
-> * See [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) for generic details on loading models.
-> * See [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) for details on loading BIM models from the file system.
+> ***See also:***
+> * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - generic details on loading models
+> * [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - loading BIM models from the file system
+> * [Scene Metadata](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Metadata) - classifying scene content with metadata
 
 ## Contents
 

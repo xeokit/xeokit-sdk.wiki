@@ -8,6 +8,7 @@ and efficient rendering for high-detail models.
 - [Non-Realistic Materials](#non-realistic-materials)
   * [Blinn/Phong Materials](#blinn-phong-materials)
   * [Lambertian Materials](#lambertian-materials)
+- [Replacing Model Materials with LambertMaterials](#replacing-model-materials-with-lambertmaterials)
 
 ## Physically-Based Materials
 
@@ -76,3 +77,57 @@ Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#
 BIM model with Lambertian materials.
 
 [![](http://xeokit.io/img/docs/BIMServerLoaderPlugin/schependomlaan.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan)
+
+
+## Replacing Model Materials with LambertMaterials
+
+When models have many objects, and we only care about what they represent
+in terms of structure, we can optionally replace their
+materials with [LambertMaterials](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/materials/LambertMaterial.js~LambertMaterial.html)
+as we load them, in order to save memory and render them more efficiently.
+
+Here's a portion of the example from [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models), this time
+with materials replaced by [LambertMaterials](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/materials/LambertMaterial.js~LambertMaterial.html):
+
+```` JavaScript
+import {Viewer} from "../src/viewer/Viewer.js";
+import {Node} from "../src/scene/nodes/Node.js";
+import {OBJLoaderPlugin} from "../src/viewer/plugins/OBJLoaderPlugin/OBJLoaderPlugin.js";
+import {GLTFLoaderPlugin} from "../src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js";
+
+ const viewer = new Viewer({
+     canvasId: "myCanvas"
+ });
+
+ const objLoader = new OBJLoaderPlugin(viewer);
+ const gltfLoader = new GLTFLoaderPlugin(viewer);
+
+ new Node(viewer.scene, {
+
+     scale: [.5, .5, .5], // Scale the whole scene down a bit
+
+     children: [
+
+         // Car
+
+         objLoader.load({
+             id: "myCarModel",
+             src: "./models/obj/sportsCar/sportsCar.obj",
+             position: [-5, -1, 0],
+
+             lambertMaterial: true // <<--- Replace materials with LambertMaterial
+         }),
+
+         // House
+
+         gltfLoader.load({
+             id: "myHouseModel",
+             src: "./models/gltf/schependomlaan/scene.gltf",
+             rotation: [0, 50, 0],
+             edges: true,
+
+             lambertMaterial: true // <<--- Replace materials with LambertMaterial
+         })
+     ]
+ });
+````

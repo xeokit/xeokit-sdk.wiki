@@ -5,6 +5,7 @@ the cloud, which may be useful if privacy and data ownership are concerns.
 > ***See also:***
 > * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - generic details on loading models
 > * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - how to load BIM models from BIMServer
+> * [Scene Metadata](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Metadata) - classifying scene content with metadata
 
 ## Contents
 
@@ -51,10 +52,12 @@ model.on("loaded", function() {
 ````
 
 The GLTFLoaderPlugin has created a [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) within
-the Viewer's [Scene](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html) that represents our model,
-along with a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
+the Viewer's [Scene](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html) that represents our model, containing
+sub-Nodes that represent its objects.
+
+For the root Node GLTFLoaderPlugin also created a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
 that contains a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for
-each of our model's IFC elements.
+each of the model's objects.
 
 We can then get metadata on each element like this:
 
