@@ -1,10 +1,11 @@
 xeokit-sdk can load multiple models from a variety of source formats into
-the same 3D scene. xeokit represents a 3D scene as a secene graph, which is
-hierarchy of [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html),
+the same 3D scene.
+
+xeokit represents a 3D scene as a scene graph, which is
+hierarchy of [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)
 in which [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) are the drawable elements at the leaves.
 
-Each of xeokit's model loader plugins creates a tree of [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)
-in which the root Node represents the model itself.
+When we use one of xeokit's [Viewer plugins](https://github.com/xeolabs/xeokit-sdk/wiki/Viewer-Plugins) to load a model, we create a subtree of Nodes and Meshes that represents the model.
 
  * See [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) for more info on scene graphs.
 
