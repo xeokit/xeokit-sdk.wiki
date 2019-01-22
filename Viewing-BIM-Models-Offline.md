@@ -2,7 +2,7 @@
 system. This has the advantage of not needing to store our models in
 the cloud, which may be useful if privacy and data ownership are concerns.
 
-> *See also:*
+> ***See also:***
 > * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - generic details on loading models
 > * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - how to load BIM models from BIMServer
 
