@@ -79,7 +79,8 @@ setting "IfcSpace" types invisible and unpickable, setting "IfcWindow"
 types blue and transparent, etc.
 
 GLTFLoaderPlugin has a default map of these states, but we can override
-that as needed to apply our own states.
+that as needed to apply our own states. In the example below, our map is
+the same as the default, except that we'll set "IfcWall" types purple.
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_objectDefaults).
 
