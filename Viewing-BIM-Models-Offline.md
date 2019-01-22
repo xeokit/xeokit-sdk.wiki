@@ -2,7 +2,16 @@
 system. This has the advantage of not needing to store our models in
 the cloud, which may be useful if privacy and data ownership are concerns.
 
-xeokit can also load BIM models from a BIMServer - see [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer).
+* See [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) for more general info on loading models.
+* See [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) for info on loading BIM models from BIMServer.
+
+## Contents
+
+- [Example](#example)
+- [Options](#options)
+  * [Setting Initial States for IFC Types](#setting-initial-states-for-ifc-types)
+  * [Masking what IFC Types are Loaded](#masking-what-ifc-types-are-loaded)
+- [Creating the Files](#creating-the-files)
 
 ## Example
 
@@ -60,6 +69,8 @@ const type = metaObject.type; // "IfcWindow",
 const parent = metaObject.parent; // "2SWZMQPyD9pfT9q87pgXa1"
 ````
 
+## Options
+
 ### Setting Initial States for IFC Types
 
 When loading metadata, GLTFModelPlugin will also by default apply certain
@@ -113,7 +124,7 @@ const model = gltfLoader.load({
 });
 ````
 
-### Including and Excluding IFC Types
+### Masking what IFC Types are Loaded
 
 We can load only those objects that have the specified IFC types. In the example below, we'll load only the objects that represent walls, in order to create a plan view.
 

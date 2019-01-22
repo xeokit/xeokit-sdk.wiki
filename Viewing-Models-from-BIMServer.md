@@ -3,6 +3,9 @@ the leading open source IFC data server. Currently, xeokit supports [BIMserver 1
 
 xeokit can also load BIM models from the file system - see [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline).
 
+* See [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) for more general info on loading models.
+* See [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) for info on loading BIM models from the file system.
+
 ## Example
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMServer_Schependomlaan).
