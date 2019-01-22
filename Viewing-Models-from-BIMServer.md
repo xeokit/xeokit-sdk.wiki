@@ -155,36 +155,6 @@ const model = gltfLoader.load({
 });
 ````
 
-### Masking what IFC Types are Loaded
-
-We can load only those objects that have the specified IFC types. In the example below, we'll load only the objects that represent walls, in order to create a plan view.
-
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_includeTypes_PlanView).
-
-[![](http://xeokit.io/img/docs/GLTFModelsPlugin/planView.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_includeTypes_PlanView)
-
-
-````javascript
-const model = gltfLoader.load({
-    id: "myModel",
-     src: "./models/gltf/OTCConferenceCenter/scene.gltf",
-     metaModelSrc: "./metaModels/OTCConferenceCenter/metaModel.json",
-     includeTypes: ["IfcWallStandardCase"]
-});
-````
-
- We can also load only those objects that **do not** have the specified IFC types. In the example below, we'll load only the
- objects that do not represent empty spaces.
-
-````javascript
-const model = gltfLoader.load({
-    id: "myModel",
-     src: "./models/gltf/OTCConferenceCenter/scene.gltf",
-     metaModelSrc: "./metaModels/OTCConferenceCenter/metaModel.json",
-     excludeTypes: ["IfcSpace"]
-});
- ````
-
 ## BIMServer
 
 The xeokit examples use a dedicated BIMServer instance hosted
