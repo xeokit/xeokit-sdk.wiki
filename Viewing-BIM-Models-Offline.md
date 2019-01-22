@@ -60,6 +60,89 @@ const type = metaObject.type; // "IfcWindow",
 const parent = metaObject.parent; // "2SWZMQPyD9pfT9q87pgXa1"
 ````
 
+### Setting Initial States for IFC Types
+
+When loading metadata, GLTFModelPlugin will also by default apply certain
+initial states to objects whose types match known standard IFC types. For example,
+setting "IfcSpace" types invisible and unpickable, setting "IfcWindow"
+types blue and transparent, etc.
+
+GLTFLoaderPlugin has a default map of these states, but we can override
+that as needed to apply our own states.
+
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_objectDefaults).
+
+[![](http://xeokit.io/img/docs/GLTFModelsPlugin/objectDefaults.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_objectDefaults)
+
+
+````javascript
+// Define our own custom initial states for objects
+
+ const myObjectDefaults = {
+    IfcSpace: {
+        colorize: [0.137255, 0.403922, 0.870588],
+        pickable: false,
+        visible: false,
+        opacity: 0.5
+    },
+    IfcRoof: {
+        colorize: [0.837255, 0.203922, 0.270588]
+    },
+    IfcSlab: {
+        colorize: [0.837255, 0.603922, 0.670588]
+    },
+    IfcWall: {
+        colorize: [ 0.537255, 0.537255, 0.837255]
+    },
+
+    //...
+
+    DEFAULT: { // All other types get this color
+        colorize: [0.5, 0.5, 0.5]
+    }
+};
+
+// Use our custom initial default states for object Entities
+
+const model = gltfLoader.load({
+    id: "myModel",
+    src: "./models/gltf/duplex/scene.gltf",
+    metaModelSrc: "./metaModels/duplex/metaModel.json",
+
+    objectDefaults: myObjectDefaults
+});
+````
+
+### Including and Excluding IFC Types
+
+We can load only those objects that have the specified IFC types. In the example below, we'll load only the objects that represent walls, in order to create a plan view.
+
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_includeTypes_PlanView).
+
+[![](http://xeokit.io/img/docs/GLTFModelsPlugin/planView.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_includeTypes_PlanView)
+
+
+````javascript
+const model = gltfLoader.load({
+    id: "myModel",
+     src: "./models/gltf/OTCConferenceCenter/scene.gltf",
+     metaModelSrc: "./metaModels/OTCConferenceCenter/metaModel.json",
+     includeTypes: ["IfcWallStandardCase"]
+});
+````
+
+ We can also load only those objects that **do not** have the specified IFC types. In the example below, we'll load only the
+ objects that do not represent empty spaces.
+
+````javascript
+const model = gltfLoader.load({
+    id: "myModel",
+     src: "./models/gltf/OTCConferenceCenter/scene.gltf",
+     metaModelSrc: "./metaModels/OTCConferenceCenter/metaModel.json",
+     excludeTypes: ["IfcSpace"]
+});
+ ````
+
 ## Creating the Files
 
 Potentially, we can generate our glTF and JSON files via some sort of custom
