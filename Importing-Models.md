@@ -4,7 +4,7 @@ the same 3D scene.
 xeokit represents a 3D scene as a secene graph, which is hierarchy of [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html),
 in which [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) are the drawable elements at the leaves.
 
- * See [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) for more info on scene graphs.
+ * See [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) for more info on scene graphs.
 
 Each of xeokit's model loader plugins creates a tree of [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)
 in which the root Node represents the model itself.

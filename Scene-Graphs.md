@@ -1,3 +1,6 @@
+
+ * See [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) for info on importing models into scene graphs.
+
 ## Example
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#sceneGraph_BasicSceneGraph).
