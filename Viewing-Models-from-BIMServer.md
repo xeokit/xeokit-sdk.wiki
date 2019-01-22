@@ -6,6 +6,15 @@ xeokit can also load BIM models from the file system - see [Viewing BIM Models O
 * See [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) for more general info on loading models.
 * See [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) for info on loading BIM models from the file system.
 
+## Contents
+
+- [Example](#example)
+- [Options](#options)
+  * [Setting Initial States for IFC Types](#setting-initial-states-for-ifc-types)
+  * [Masking what IFC Types are Loaded](#masking-what-ifc-types-are-loaded)
+- [BIMServer](#bimserver)
+- [BIMServerClient](#bimserverclient)
+
 ## Example
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMServer_Schependomlaan).
@@ -93,6 +102,88 @@ const name = metaObject.name; // "stelkozijn",
 const type = metaObject.type; // "IfcWindow",
 const parent = metaObject.parent; // "2SWZMQPyD9pfT9q87pgXa1"
 ````
+
+## Options
+
+### Setting Initial States for IFC Types
+
+When loading metadata, GLTFModelPlugin will also by default apply certain
+initial states to objects whose types match known standard IFC types. For example,
+setting "IfcSpace" types invisible and unpickable, setting "IfcWindow"
+types blue and transparent, etc.
+
+GLTFLoaderPlugin has a default map of these states, but we can override
+that as needed to apply our own states. In the example below, our map is
+the same as the default, except that we'll set "IfcCovering" types green
+and "IfcDoor" types crimson.
+
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_objectDefaults).
+
+[![](http://xeokit.io/img/docs/BIMSserverLoaderPlugin/objectDefaults.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMServer_objectDefaults)
+
+
+````javascript
+// Define our own custom initial states for objects
+
+ const myObjectDefaults = {
+
+    IfcDoor: {
+        colorize: [0.837255, 0.203922, 0.270588]
+    },
+
+    //..
+
+    IfcCovering: {
+        colorize: [0.4470588235, 0.727450980392, 0]
+    },
+
+    //...
+
+    DEFAULT: { // All other types get this color
+        colorize: [0.5, 0.5, 0.5]
+    }
+};
+
+// Use our custom initial default states for object Entities
+
+const model = gltfLoader.load({
+    id: "myModel",
+    src: "./models/gltf/duplex/scene.gltf",
+    metaModelSrc: "./metaModels/duplex/metaModel.json",
+
+    objectDefaults: myObjectDefaults
+});
+````
+
+### Masking what IFC Types are Loaded
+
+We can load only those objects that have the specified IFC types. In the example below, we'll load only the objects that represent walls, in order to create a plan view.
+
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_includeTypes_PlanView).
+
+[![](http://xeokit.io/img/docs/GLTFModelsPlugin/planView.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_includeTypes_PlanView)
+
+
+````javascript
+const model = gltfLoader.load({
+    id: "myModel",
+     src: "./models/gltf/OTCConferenceCenter/scene.gltf",
+     metaModelSrc: "./metaModels/OTCConferenceCenter/metaModel.json",
+     includeTypes: ["IfcWallStandardCase"]
+});
+````
+
+ We can also load only those objects that **do not** have the specified IFC types. In the example below, we'll load only the
+ objects that do not represent empty spaces.
+
+````javascript
+const model = gltfLoader.load({
+    id: "myModel",
+     src: "./models/gltf/OTCConferenceCenter/scene.gltf",
+     metaModelSrc: "./metaModels/OTCConferenceCenter/metaModel.json",
+     excludeTypes: ["IfcSpace"]
+});
+ ````
 
 ## BIMServer
 
