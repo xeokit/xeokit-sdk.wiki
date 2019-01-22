@@ -1,6 +1,5 @@
 ## What is xeokit?
 
-
 The xeokit-sdk is a WebGL-based toolkit from [xeolabs](http://xeolabs.com)
 for the development of high-performance Web-based 3D viewers for BIM and
 engineering. xeokit-sdk is the product of ten years experience developing
@@ -9,16 +8,15 @@ WebGL platforms for medical, BIM and CAD visualization.
 ## Which WebGL engine is xeokit built on?
 
 xeokit is built around a custom WebGL library purposely designed for
-viewing large models for engineering and BIM.
-
-The library is derived from [xeogl](http://xeogl.org), and has been significantly reworked
+viewing large models for engineering and BIM. The library is derived
+from [xeogl](http://xeogl.org), and has been significantly reworked
 and extended to focus more efficiently on large-scale model visualization.
 
 ## What's the license?
 
 See [License](https://github.com/xeolabs/xeokit-sdk/wiki/License).
 
-## What can I expect from xeokit
+## What can I expect from xeokit in future?
 
 See the [issues tagged "Roadmap"](https://github.com/xeolabs/xeokit-sdk/labels/type%20-%20roadmap).
 
@@ -32,8 +30,6 @@ Please log it with the xeokit-sdk [issue tracker](https://github.com/xeolabs/xeo
 
 ## How do I pronounce "xeokit"?
 
-Pronounce it "zee-oh kit".
-
-According to the [Urban Dictionary definition](https://www.urbandictionary.com/define.php?term=Xeo) "xeo"
+Pronounce it "zee-oh kit". According to the [Urban Dictionary definition](https://www.urbandictionary.com/define.php?term=Xeo) "xeo"
 means "innovative ideas that have yet to be discovered". This is a kit that you can use to rapidly build innovative Web-based
 visualization solutions for BIM and engineering.
