@@ -119,29 +119,20 @@ and "IfcDoor" types crimson.
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_objectDefaults).
 
-[![](http://xeokit.io/img/docs/BIMSserverLoaderPlugin/objectDefaults.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMServer_objectDefaults)
+[![](http://xeokit.io/img/docs/BIMServerLoaderPlugin/objectDefaults.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMServer_objectDefaults)
 
 
 ````javascript
 // Define our own custom initial states for objects
 
  const myObjectDefaults = {
-
     IfcDoor: {
         colorize: [0.837255, 0.203922, 0.270588]
     },
-
-    //..
-
     IfcCovering: {
         colorize: [0.4470588235, 0.727450980392, 0]
     },
-
     //...
-
-    DEFAULT: { // All other types get this color
-        colorize: [0.5, 0.5, 0.5]
-    }
 };
 
 // Use our custom initial default states for object Entities
