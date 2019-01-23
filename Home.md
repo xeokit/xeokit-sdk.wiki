@@ -13,6 +13,7 @@ use for non-commercial purposes, with the option to buy a licence for commercial
 * [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - how to view models loaded from your server's file system.
 * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - how to view models streamed from BIMServer.
 * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - how to import models from various file formats.
+* [BCF Viewpoints](https://github.com/xeolabs/xeokit-sdk/wiki/BCF-Viewpoints) - how to save and load BCF viewpoints for workflow communication with other BIM tools.
 * [Material-Workflows](https://github.com/xeolabs/xeokit-sdk/wiki/Material-Workflows) - details on the physically-based and non-realistic material workflows.
 * [Camera](https://github.com/xeolabs/xeokit-sdk/wiki/Camera) - details on camera control and animation.
 * [Lights](https://github.com/xeolabs/xeokit-sdk/wiki/Lights) - details on lighting scenes.
