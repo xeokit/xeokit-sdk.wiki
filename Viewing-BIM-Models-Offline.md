@@ -134,7 +134,7 @@ const model = gltfLoader.load({
 
 ### Masking what IFC Types are Loaded
 
-We can load only those objects that have the specified IFC types. In the example below, we'll load only the objects that represent walls, in order to create a plan view.
+We can optionally load only those objects that have the specified IFC types. In the example below, we'll load only the objects that represent walls, in order to create a plan view.
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_includeTypes_PlanView).
 
@@ -150,8 +150,7 @@ const model = gltfLoader.load({
 });
 ````
 
- We can also load only those objects that **do not** have the specified IFC types. In the example below, we'll load only the
- objects that do not represent empty spaces.
+ We can also optionally load only those objects that **do not** have the specified IFC types. In the example below, we'll load only the objects that do not represent empty spaces.
 
 ````javascript
 const model = gltfLoader.load({
@@ -169,6 +168,5 @@ automated server-side pipeline.
 
 However, for the purpose of demonstrating xeokit, I used open source CLI
 tools to convert the IFC into glTF, and my own node.js-based client for BIMServer
-to generate the JSON metadata. Read more about that in the tutorial on
-[Creating Files for Offline BIM](https://github.com/xeolabs/xeokit-sdk/wiki/Creating-Files-for-Offline-BIM).
+to generate the JSON metadata. Read more about that in [Creating Files for Offline BIM](https://github.com/xeolabs/xeokit-sdk/wiki/Creating-Files-for-Offline-BIM).
 
