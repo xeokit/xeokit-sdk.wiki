@@ -20,11 +20,11 @@
     </tr>
     <tr>
         <td nowrap><b>BCF viewpoints</b></td>
-        <td>Save and load viewer state as BCF viewpoints. [<a href="http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html">More info..</a>]</td>
+        <td>Save and load viewer state as BCF viewpoints. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/BCF-Viewpoints">More info..</a>]</td>
     </tr>
     <tr>
         <td nowrap><b>Section planes</b></td>
-        <td>Create cross-section clipping planes to reveal model structures.</td>
+        <td>Create cross-section clipping planes to reveal model structures. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Section-Planes">More info..</a>]</td>
     </tr>
     <tr>
         <td nowrap><b>Scene Metadata</b></td>
