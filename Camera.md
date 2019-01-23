@@ -28,7 +28,8 @@ Find the [Camera](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/camera/Came
 
 ````javascript
 import {Viewer} from "./../src/viewer/Viewer.js";
-import {GLTFLoaderPlugin} from "./../src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js";
+import {GLTFLoaderPlugin} from
+    "./../src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js";
 
 // Create a Viewer
 const viewer = new Viewer({
@@ -40,7 +41,7 @@ const camera = viewer.camera;
 
 The Camera's position is indicated by three properties:
 
-* ````eye``` - position of the user's eye
+* ````eye```` - position of the user's eye
 * ````look```` - the point the user is looking at
 * ````up```` - a unit-length vector indicating the direction of the user's "up"
 
