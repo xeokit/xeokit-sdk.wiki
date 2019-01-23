@@ -6,7 +6,7 @@ to create cross-sectional views of models to reveal inner structures.
 In the example below, we'll use a [GLTFLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html)
 to load the Schependomlaan house model. When the model has loaded, we'll slice it half with a [SectionPlanesPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html).
 
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BCF_SaveViewpoint) of how the viewpoint is saved.
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BCF_SaveViewpoint).
 
 [![](http://xeokit.io/img/docs/BCFViewpointsPlugin/bcfViewpointSave.png)](http://xeolabs.com/xeokit-sdk/examples/#BCF_SaveViewpoint)
 
