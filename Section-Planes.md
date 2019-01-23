@@ -59,7 +59,7 @@ model.on("loaded", function() {
 We can get the [SectionPlanes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/sectionPlane/SectionPlane.js~SectionPlane.html) by their IDs in the [Scene](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html):
 
 ```` javascript
-const sectionPlane1 = viewer.sectionPlanes["mySectionPlane1"];
+const sectionPlane1 = viewer.scene.sectionPlanes["mySectionPlane1"];
 
 sectionPlane1.pos = [0, 10, 0];
 sectionPlane1.dir = [1.0, 0.5, 0.5];
