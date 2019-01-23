@@ -30,6 +30,9 @@ The code snippets below show how it's done. We'll create a [Viewer](http://xeola
 we'll add a [GLTFLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html), with which we'll load our model:
 
 ````javascript
+import {Viewer} from "./../src/viewer/Viewer.js";
+import {GLTFLoaderPlugin} from "./../src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js";
+
 // Create a Viewer
 const viewer = new Viewer({
     canvasId: "myCanvas"
