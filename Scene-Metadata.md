@@ -12,6 +12,14 @@ xeokit allows us to classify models and objects with application-specific metada
 > * [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - details on how metadata is used when viewing BIM models loaded from the file system
 > * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - details on how metadata is used when viewing models loaded from BIMServer
 
+## Contents
+
+- [Example](#example)
+- [Finding Nodes using IDs](#finding-nodes-using-ids)
+- [Classifying Nodes with Metadata](#classifying-nodes-with-metadata)
+- [Finding Metadata](#finding-metadata)
+- [Metadata Structure](#metadata-structure)
+
 ## Example
 
 In the example below we'll build a simple scene graph that
@@ -151,7 +159,7 @@ var blueLegObject = viewer.scene.objects["blueLeg"];
 
 Having created our scene graph, we'll now create metadata to classify it. In the example below, we'll
 create a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) corresponding to
-the model's root [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html), with a
+the model's root [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html), with a
 [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for each Node within its
 subgraph.
 
