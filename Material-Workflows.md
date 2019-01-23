@@ -1,6 +1,6 @@
 xeokit-sdk supports several types of material workflow, from physically-based materials for
 realism, to non-realistic Phong and Lambertian materials for low memory usage
-and efficient rendering for high-detail models.
+and efficient rendering of high-detail models.
 
 ## Contents
 
