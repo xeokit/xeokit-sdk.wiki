@@ -1,4 +1,10 @@
-WIP
+A scene graph forms the backbone of xeokit's 3D engine. It consists of [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)
+composed into hierarchies, with [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) at the leaves. Meshes are Node subtypes.
+
+A Node can represent a model, a 3D object, or just an anonymous grouping of
+child Nodes and Meshes.
+
+xeokit allows us to classify models and objects with application-specific metadata, as described here.
 
 > ***See also:***
 > * [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) - generic details on scene graphs
@@ -7,6 +13,15 @@ WIP
 > * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - details on how metadata is used when viewing models loaded from BIMServer
 
 ## Example
+
+In the example below we'll build a simple scene graph that
+represents a model of a table.
+
+The root  [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) gets ````isModel:true````, which identifies it as a model,
+while each child Node gets ````isObject: true```` to identify them as objects.
+
+We're then able to find the root Node by its ID in ````viewer.scene.models```` and the
+child Nodes by their IDs in ````viewer.scene.objects````.
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#metadata_BasicExample).
 
@@ -117,10 +132,31 @@ new Node(viewer.scene, {
 });
 ````
 
+## Finding Nodes using IDs
+
+Find scene graph nodes by their model and object IDs
+
+````javascript
+
+// Get the whole table model
+var tableModel = viewer.scene.models["furniture"];
+
+// Get some leg objects
+var redLegObject = viewer.scene.objects["redLeg"];
+var greenLegObject = viewer.scene.objects["greenLeg"];
+var blueLegObject = viewer.scene.objects["blueLeg"];
+````
+
 ## Classifying Nodes with Metadata
 
+Having created our scene graph, we'll now create metadata to classify it. In the example below, we'll
+create a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) corresponding to
+the model's root [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html), with a
+[MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for each Node within its
+subgraph.
+
 ```` javascript
-viewer.metaScene                            // This is the MetaScene for the Viewer
+const furnitureMetaModel = viewer.metaScene                            // This is the MetaScene for the Viewer
     .createMetaModel("furniture", {         // Creates a MetaModel in the MetaScene
         "projectId": "myTableProject",
         "revisionId": "V1.0",
@@ -185,20 +221,49 @@ viewer.metaScene                            // This is the MetaScene for the Vie
     });
 ````
 
-## Finding Nodes using IDs
+## Finding Metadata
 
-Find scene graph nodes by their model and object IDs
+We can then find the [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
+and [MetaObjects](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObjects.js~MetaObject.html) by the ID's of their
+corresponding Nodes.
 
-````javascript
+````JavaScript
+const furnitureMetaModel = scene.metaScene.metaModels["furniture"];
 
-// Get the whole table model
-var tableModel = viewer.scene.models["furniture"];
-
-// Get some leg objects
-var redLegObject = viewer.scene.objects["redLeg"];
-var greenLegObject = viewer.scene.objects["greenLeg"];
-var blueLegObject = viewer.scene.objects["blueLeg"];
+const redLegMetaObject = scene.metaModel.metaObjects["redLeg"];
 ````
 
-## Finding Nodes using Metadata
+Recall the mesh [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) class is a [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) subtype. In the
+snippet below, we'll log metadata on each [Mesh](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) we click on:
 
+````JavaScript
+ viewer.scene.input.on("mouseclicked", function (coords) {
+
+        var hit = viewer.scene.pick({
+            canvasPos: coords
+        });
+
+        if (hit) {
+            var mesh = hit.mesh;
+            var metaObject = viewer.metaScene.metaObjects[mesh.id];
+            if (metaObject) {
+                console.log(JSON.stringify(metaObject.getJSON(), null, "\t"));
+            }
+        }
+    });
+````
+
+## Metadata Structure
+
+The MetaModel also has its MetaObjects organized in a tree that describes their structural composition:
+
+````JavaScript
+const tableMetaObject = furnitureMetaModel.rootMetaObject;
+const redLegMetaObject = tableMetaObject.children[0];
+const greenLegMetaObject = tableMetaObject.children[1];
+const blueLegMetaObject = tableMetaObject.children[2];
+const yellowLegMetaObject = tableMetaObject.children[3];
+````
+
+Given a Node, we can find the object or model of which it is a part, or the objects that comprise it. We can also generate UI
+components from the metadata, such as the tree view demonstrated in [this demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter).
