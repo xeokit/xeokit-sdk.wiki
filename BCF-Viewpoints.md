@@ -173,6 +173,9 @@ a [GLTFLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins
 [BCFViewpointsPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html), and load the
 same Schependomlaan house model into it as before.
 
+Note that our second view does not need a [SectionPlanesPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html)
+because the BCFViewpointsPlugin will recreate the [SectionPlane](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/sectionPlane/SectionPlane.js~SectionPlane.html) directly.
+
 
 ````javascript
 import {Viewer} from "../src/viewer/Viewer.js";
