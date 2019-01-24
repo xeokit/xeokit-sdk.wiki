@@ -238,7 +238,7 @@ corresponding Nodes.
 ````JavaScript
 const furnitureMetaModel = scene.metaScene.metaModels["furniture"];
 
-const redLegMetaObject = scene.metaModel.metaObjects["redLeg"];
+const redLegMetaObject = scene.metaScene.metaObjects["redLeg"];
 ````
 
 Recall the mesh [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) class is a [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) subtype. In the
