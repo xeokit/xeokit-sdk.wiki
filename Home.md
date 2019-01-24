@@ -16,8 +16,6 @@ use for non-commercial purposes, with the option to buy a licence for commercial
 * [BCF Viewpoints](https://github.com/xeolabs/xeokit-sdk/wiki/BCF-Viewpoints) - how to communicate workflow with other BIM tools.
 * [Section Planes](https://github.com/xeolabs/xeokit-sdk/wiki/Section-Planes) - creating cross-sectional views of models to reveal inner structures.
 * [Material-Workflows](https://github.com/xeolabs/xeokit-sdk/wiki/Material-Workflows) - details on physically-based and non-realistic material workflows.
-* [Camera](https://github.com/xeolabs/xeokit-sdk/wiki/Camera) - details on camera control and animation.
-* [Lights](https://github.com/xeolabs/xeokit-sdk/wiki/Lights) - details on lighting scenes.
 * [Viewer Plugins](https://github.com/xeolabs/xeokit-sdk/wiki/Viewer-Plugins) - details on bundled viewer plugins.
 
 ## Resources
