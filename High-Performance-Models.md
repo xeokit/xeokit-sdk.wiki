@@ -20,7 +20,8 @@ draw call.
 ## Static Transforms
 
 Transforms within a PerformanceModel are static and cannot be dynamically
-translated, rotated and scaled the way {@link Node}s and {@link Mesh}es can.
+translated, rotated and scaled the way [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)s and
+[Mesh](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html)es can.
 
 ## GPU-Resident Geometry
 
@@ -29,7 +30,8 @@ not readable by JavaScript.
 
 ## Picking
 
-PerformanceModel supports picking of entire {@link Entity}s, but does not yet support picking of 3D positions on their surfaces.
+PerformanceModel supports picking of entire [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)s,
+but does not yet support picking of 3D positions on their surfaces.
 
 ## Emphasis Effects
 
@@ -69,9 +71,9 @@ viewer.scene.camera.up = [0.37, 0.91, -0.11];
 
 // Build a PerformanceModel representing a table with four legs, using geometry instancing
 
-const performanceModel = new PerformanceModel(viewer.scene, { // PerformanceModel is an  Entity
+const performanceModel = new PerformanceModel(viewer.scene, {
     id: "table",
-    isModel: true, // <-------------Registers PerformanceModel by ID on viewer.scene.models
+    isModel: true, // <--- Registers PerformanceModel in viewer.scene.models
     position: [0, 0, 0],
     scale: [1, 1, 1],
     rotation: [0, 0, 0]
@@ -141,7 +143,7 @@ performanceModel.createMesh({
 performanceModel.createEntity({ 
     id: "redLeg",
     meshIds: ["redLegMesh"],
-    isObject: true // <----------------- Represents an object, registers Entity by ID on viewer.scene.objects
+    isObject: true // <---- Registers Entity by ID on viewer.scene.objects
 });
 
 // Green table leg
@@ -158,7 +160,7 @@ performanceModel.createMesh({
 performanceModel.createEntity({ 
     id: "greenLeg",
     meshIds: ["greenLegMesh"],
-    isObject: true // <----------------- Represents an object, registers Entity by ID on viewer.scene.objects
+    isObject: true // <---- Registers Entity by ID on viewer.scene.objects
 });
 
 // Blue table leg
@@ -175,7 +177,7 @@ performanceModel.createMesh({
 performanceModel.createEntity({ 
     id: "blueLeg",
     meshIds: ["blueLegMesh"],
-    isObject: true // <----------------- Represents an object, registers Entity by ID on viewer.scene.objects
+    isObject: true // <---- Registers Entity by ID on viewer.scene.objects
 });
 
 // Yellow table leg
@@ -192,7 +194,7 @@ performanceModel.createMesh({
 performanceModel.createEntity({ 
     id: "yellowLeg",
     meshIds: ["yellowLegMesh"],
-    isObject: true // <----------------- Represents an object, registers Entity by ID on viewer.scene.objects
+    isObject: true // <---- Registers Entity by ID on viewer.scene.objects
 });
 
 // Purple table top
@@ -209,7 +211,7 @@ performanceModel.createMesh({
 performanceModel.createEntity({ 
     id: "purpleTableTop",
     meshIds: ["purpleTableTopMesh"],
-    isObject: true // <----------------- Represents an object, registers Entity by ID on viewer.scene.objects
+    isObject: true // <---- Registers Entity by ID on viewer.scene.objects
 });
 ````
 
@@ -263,7 +265,7 @@ viewer.scene.camera.up = [0.37, 0.91, -0.11];
 // Create a PerformanceModel representing a table with four legs, using geometry batching
 const performanceModel = new PerformanceModel(viewer.scene, {
     id: "table",
-    isModel: true, // <--------------------- Represents a model, registers PerformanceModel by ID on viewer.scene.models
+    isModel: true,  // <--- Registers PerformanceModel in viewer.scene.models
     position: [0, 0, 0],
     scale: [1, 1, 1],
     rotation: [0, 0, 0]
@@ -324,7 +326,7 @@ performanceModel.createMesh({
 performanceModel.createEntity({
     id: "redLeg",
     meshIds: ["redLegMesh"],
-    isObject: true // <----------------- Represents an object, registers Entity by ID on viewer.scene.objects
+    isObject: true // <---- Registers Entity by ID on viewer.scene.objects
 });
 
 // Green table leg
@@ -354,7 +356,7 @@ performanceModel.createMesh({
 performanceModel.createEntity({
     id: "greenLeg",
     meshIds: ["greenLegMesh"],
-    isObject: true // <----------------- Represents a model, registers Entity by ID on viewer.scene.objects
+    isObject: true // <---- Registers Entity by ID on viewer.scene.objects
 });
 
 // Blue table leg
@@ -384,7 +386,7 @@ performanceModel.createMesh({
 performanceModel.createEntity({
     id: "blueLeg",
     meshIds: ["blueLegMesh"],
-    isObject: true // <----------------- Represents an object, registers Entity by ID on viewer.scene.objects
+    isObject: true // <---- Registers Entity by ID on viewer.scene.objects
 });
 
 // Yellow table leg object
@@ -413,7 +415,7 @@ performanceModel.createMesh({
 performanceModel.createEntity({
     id: "yellowLeg",
     meshIds: ["yellowLegMesh"],
-    isObject: true // <----------------- Represents an object, registers Entity by ID on viewer.scene.objects
+    isObject: true // <---- Registers Entity by ID on viewer.scene.objects
 });
 
 // Purple table top
@@ -442,7 +444,7 @@ performanceModel.createMesh({
 performanceModel.createEntity({
     id: "purpleTableTop",
     meshIds: ["purpleTableTopMesh"],
-    isObject: true // <----------------- Represents an object, registers Entity by ID on viewer.scene.objects
+    isObject: true // <---- Registers Entity by ID on viewer.scene.objects
 });
 
 // Finalize the PerformanceModel.
