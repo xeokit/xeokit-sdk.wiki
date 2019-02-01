@@ -1,22 +1,20 @@
-A scene graph forms the backbone of xeokit's 3D engine. It consists of [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)
-composed into hierarchies, with [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) at the leaves. Meshes are Node subtypes.
+The abstract [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) type is the base class for
+components that represent models, objects, or just anonymous visible elements. An Entity has a unique ID and can be individually shown,
+hidden, selected, highlighted, ghosted, culled, picked and clipped, and has its own World-space boundary.
 
-A Node can represent a model, a 3D object, or just an anonymous grouping of
-child Nodes and Meshes.
-
-xeokit allows us to classify models and objects with application-specific metadata, as described here.
+xeokit allows us to classify Entities that represent models and objects with application-specific metadata, as described here.
 
 > ***See also:***
 > * [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) - generic details on scene graphs
-> * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - importing models into scene graphs
+> * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - importing models into a scene
 > * [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - details on how metadata is used when viewing BIM models loaded from the file system
 > * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - details on how metadata is used when viewing models loaded from BIMServer
 
 ## Contents
 
 - [Example](#example)
-- [Finding Nodes using IDs](#finding-nodes-using-ids)
-- [Classifying Nodes with Metadata](#classifying-nodes-with-metadata)
+- [Finding Entities using IDs](#finding-entities-using-ids)
+- [Classifying Entities with Metadata](#classifying-entities-with-metadata)
 - [Finding Metadata](#finding-metadata)
 - [Metadata Structure](#metadata-structure)
 
@@ -25,15 +23,19 @@ xeokit allows us to classify models and objects with application-specific metada
 In the example below we'll build a simple scene graph that
 represents a model of a table.
 
-The root  [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) gets ````isModel:true````, which identifies it as a model,
-while each child Node gets ````isObject: true```` to identify them as objects.
+A scene graph consists of [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)
+composed into hierarchies, with [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) at the leaves. Mesh is a subclass of Node,
+which is an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html).
+
+The root  [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) gets ````isModel:true````, which identifies it as a model,
+while each child Node gets ````isObject: true```` to identify it as an object.
 
 We're then able to find the root Node by its ID in ````viewer.scene.models```` and the
 child Nodes by their IDs in ````viewer.scene.objects````.
 
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#metadata_BasicExample).
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#metadata_SceneGraph).
 
-[![](http://xeokit.io/img/docs/sceneGraph.png)](http://xeolabs.com/xeokit-sdk/examples/#metadata_BasicExample)
+[![](http://xeokit.io/img/docs/sceneGraph.png)](http://xeolabs.com/xeokit-sdk/examples/#metadata_SceneGraph)
 
 ```` javascript
 import {Viewer} from "../src/viewer/Viewer.js";
@@ -57,12 +59,12 @@ import {ReadableGeometry} from "../src/scene/geometry/ReadableGeometry.js";
 
 new Node(viewer.scene, {
     id: "furniture",
-    isModel: true, // <---------- Node represents a model
+    isModel: true, // <---------- This Node represents a model
 
     children: [
         new Node(viewer.scene, {
             id: "table",
-            isObject: true, // <---------- Node represents an object
+            isObject: true, // <---------- This Node represents an object
 
             rotation: [0, 50, 0],
             position: [0, 0, 0],
@@ -72,7 +74,7 @@ new Node(viewer.scene, {
 
                 new Mesh(viewer.scene, { // Red table leg
                     id: "redLeg",
-                    isObject: true, // <---------- Node represents an object
+                    isObject: true, // <---------- This Node represents an object
 
                     position: [-4, -6, -4],
                     scale: [1, 3, 1],
@@ -85,7 +87,7 @@ new Node(viewer.scene, {
 
                 new Mesh(viewer.scene, { // Green table leg
                     id: "greenLeg",
-                    isObject: true, // <---------- Node represents an object
+                    isObject: true, // <---------- This Node represents an object
 
                     position: [4, -6, -4],
                     scale: [1, 3, 1],
@@ -98,7 +100,7 @@ new Node(viewer.scene, {
 
                 new Mesh(viewer.scene, {// Blue table leg
                     id: "blueLeg",
-                    isObject: true, // <---------- Node represents an object
+                    isObject: true, // <---------- This Node represents an object
 
                     position: [4, -6, 4],
                     scale: [1, 3, 1],
@@ -111,7 +113,7 @@ new Node(viewer.scene, {
 
                 new Mesh(viewer.scene, {  // Yellow table leg
                     id: "yellowLeg",
-                    isObject: true, // <---------- Node represents an object
+                    isObject: true, // <---------- This Node represents an object
 
                     position: [-4, -6, 4],
                     scale: [1, 3, 1],
@@ -124,7 +126,7 @@ new Node(viewer.scene, {
 
                 new Mesh(viewer.scene, { // Purple table top
                     id: "tableTop",
-                    isObject: true, // <---------- Node represents an object
+                    isObject: true, // <---------- This Node represents an object
 
                     position: [0, -3, 0],
                     scale: [6, 0.5, 6],
@@ -140,22 +142,22 @@ new Node(viewer.scene, {
 });
 ````
 
-## Finding Nodes using IDs
+## Finding Entities using IDs
 
-Find scene graph nodes by their model and object IDs
+Finding our [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) by their model and object IDs:
 
 ````javascript
 
 // Get the whole table model
-var tableModel = viewer.scene.models["furniture"];
+const tableModel = viewer.scene.models["furniture"];
 
 // Get some leg objects
-var redLegObject = viewer.scene.objects["redLeg"];
-var greenLegObject = viewer.scene.objects["greenLeg"];
-var blueLegObject = viewer.scene.objects["blueLeg"];
+const redLegObject = viewer.scene.objects["redLeg"];
+const greenLegObject = viewer.scene.objects["greenLeg"];
+const blueLegObject = viewer.scene.objects["blueLeg"];
 ````
 
-## Classifying Nodes with Metadata
+## Classifying Entities with Metadata
 
 Having created our scene graph, we'll now create metadata to classify it. In the example below, we'll
 create a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) corresponding to
@@ -241,19 +243,19 @@ const furnitureMetaModel = scene.metaScene.metaModels["furniture"];
 const redLegMetaObject = scene.metaScene.metaObjects["redLeg"];
 ````
 
-Recall the mesh [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) class is a [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) subtype. In the
-snippet below, we'll log metadata on each [Mesh](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) we click on:
+Recall the [Mesh](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) class is a [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) subtype, which is an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html). In the
+snippet below, we'll log metadata on each [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) we click on:
 
 ````JavaScript
  viewer.scene.input.on("mouseclicked", function (coords) {
 
-        var hit = viewer.scene.pick({
+        const hit = viewer.scene.pick({
             canvasPos: coords
         });
 
         if (hit) {
-            var mesh = hit.mesh;
-            var metaObject = viewer.metaScene.metaObjects[mesh.id];
+            const entity = hit.entity;
+            const metaObject = viewer.metaScene.metaObjects[entity.id];
             if (metaObject) {
                 console.log(JSON.stringify(metaObject.getJSON(), null, "\t"));
             }
@@ -273,5 +275,5 @@ const blueLegMetaObject = tableMetaObject.children[2];
 const yellowLegMetaObject = tableMetaObject.children[3];
 ````
 
-Given a Node, we can find the object or model of which it is a part, or the objects that comprise it. We can also generate UI
+Given an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html), we can find the object or model of which it is a part, or the objects that comprise it. We can also generate UI
 components from the metadata, such as the tree view demonstrated in [this demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter).

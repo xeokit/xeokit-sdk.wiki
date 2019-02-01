@@ -47,7 +47,7 @@ const gltfLoader = new GLTFLoaderPlugin(viewer);
 const sectionPlanes = new SectionPlanesPlugin(viewer);
 const bcfViewpoints = new BCFViewpointsPlugin(viewer);
 
-const modelNode = gltfLoader.load({
+const model = gltfLoader.load({
     id: "myModel",
     src: "./models/gltf/schependomlaan/scene.gltf",
     metaModelSrc: "./metaModels/schependomlaan/metaModel.json"
@@ -59,7 +59,7 @@ sectionPlanes.createSectionPlane({
     dir: [0.5, 0.0, 0.5]
 });
 
-modelNode.on("loaded", () => {
+model.on("loaded", () => {
 
     var scene = viewer.scene;
     var camera = scene.camera;
@@ -190,7 +190,7 @@ const viewer = new Viewer({
 const gltfLoader = new GLTFLoaderPlugin(viewer);
 const bcfViewpoints = new BCFViewpointsPlugin(viewer);
 
-const modelNode = gltfLoader.load({
+const model = gltfLoader.load({
     id: "myModel",
     src: "./models/gltf/schependomlaan/scene.gltf",
     metaModelSrc: "./metaModels/schependomlaan/metaModel.json"
@@ -202,7 +202,7 @@ We'll assume that we've got the BCF viewpoint in a variable named ````myViewpoin
 Then, when the model has loaded, we'll use the BCFViewpointsPlugin to load our viewpoint.
 
 ````javascript
-modelNode.on("loaded", () => {
+model.on("loaded", () => {
 
     bcfViewpoints.getViewpoint();
     const viewpointStr = JSON.stringify(viewpoint, null, 4);

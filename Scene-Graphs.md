@@ -1,8 +1,13 @@
-A scene graph forms the backbone of xeokit's 3D engine. It consists of [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)
-composed into hierarchies, with [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) at the leaves. Meshes are Node subtypes.
+A scene graph is a model representation consisting of [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)
+composed into hierarchies, with [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) at the leaves.
 
-A Node can represent a model, a 3D object, or just an anonymous grouping of
-child Nodes and Meshes.
+Mesh is a subclass of Node, which is an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html). The
+abstract Entity type is the base class for components that represent models,
+objects, or anonymous visible elements.
+
+An Entity has a unique ID and can
+be individually shown, hidden, selected, highlighted, ghosted, culled,
+picked and clipped, and has its own World-space boundary.
 
 Each Node has its own dynamic transformation and rendering attributes, inherited
 by its sub-Nodes. A Node tree also represents a bounding volume hierarchy, where each Node
@@ -31,9 +36,9 @@ while each child Node gets ````isObject: true```` to identify them as objects.
 We're then able to find the root Node by its ID in ````viewer.scene.models```` and the
 child Nodes by their IDs in ````viewer.scene.objects````.
 
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#sceneGraph_BasicSceneGraph).
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#sceneRepresentation__SceneGraph).
 
-[![](http://xeokit.io/img/docs/sceneGraph.png)](http://xeolabs.com/xeokit-sdk/examples/#sceneGraph_BasicSceneGraph)
+[![](http://xeokit.io/img/docs/sceneGraph.png)](http://xeolabs.com/xeokit-sdk/examples/#sceneRepresentation__SceneGraph)
 
 ```javascript
 import {Viewer} from "../src/viewer/Viewer.js";
@@ -171,8 +176,8 @@ Get their boundaries like this:
 ````javascript
 // Get boundaries:
 
-var tableBoundary = table.aabb; // [xmin, ymin, zmax, xmax, ymax, zmax]
-var redLegBoundary = redLeg.aabb;
+const tableBoundary = table.aabb; // [xmin, ymin, zmax, xmax, ymax, zmax]
+const redLegBoundary = redLeg.aabb;
 
 // Subscribe to boundary updates:
 
