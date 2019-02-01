@@ -3,7 +3,7 @@ high-performance model representations that render efficiently and use less memo
 
 ## PerformanceModel Structure
 
- * A PerformanceModel is an {@link Entity} that represents a model.
+ * A PerformanceModel is an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) that represents a model.
  * A PerformanceModel represents each of its objects with an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html).
  * Each [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) has one or more meshes that define its shape.
  * Each mesh has either its own unique geometry, or shares a geometry with other meshes.
