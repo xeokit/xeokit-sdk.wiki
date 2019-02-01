@@ -3,29 +3,28 @@ high-performance model representations that render efficiently and use less memo
 
 ## PerformanceModel Structure
 
- * A PerformanceModel represents each of its elements with an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html).
+ * A PerformanceModel is an {@link Entity} that represents a model.
+ * A PerformanceModel represents each of its objects with an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html).
  * Each [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) has one or more meshes that define its shape.
  * Each mesh has either its own unique geometry, or shares a geometry with other meshes.
 
 ## Geometry Batching and Instancing
 
 PerformanceModel uses geometry batching to render unique geometries, combining them
-into a single set of VBOs that it renders in one draw call. The VBOs also contain additional per-vertex attribute arrays to
-feed rendering state (visibility, color, effects etc) for each unique geometry's mesh into the vertex shader.
+into a single set of WebGL buffers that it renders in one draw call.
 
 PerformanceModel uses geometry instancing to render shared geometries. For each shared geometry, PerformanceModel combines per-instance
 rendering state in the same set of instanced attribute arrays, to render all instances of each shared geometry in one
-draw call. Because batching duplicates the rendering state for each vertex, instancing is much more efficient in terms of
-memory and GPU bandwidth usage.
+draw call.
 
 ## Static Transforms
 
-Transforms within a PerformanceModel are static, ie. they cannot be dynamically
+Transforms within a PerformanceModel are static and cannot be dynamically
 translated, rotated and scaled the way {@link Node}s and {@link Mesh}es can.
 
 ## GPU-Resident Geometry
 
-For low memory footprint, PerformanceModel stores its geometries in GPU only. GPU-resident geometry is
+For a low memory footprint, PerformanceModel stores its geometries in GPU only. GPU-resident geometry is
 not readable by JavaScript.
 
 ## Picking
@@ -44,12 +43,12 @@ to build a simple table model using geometry instancing.
 
 We'll start by adding a reusable box-shaped geometry to our PerformanceModel.
 
-Then, for each of the objects in our table we'll add an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)
-that has a mesh that instances our box geometry, with a transform, color and other per-instance properties.
+Then, for each object in our model we'll add an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)
+that has a mesh that instances our box geometry, along with a transform, color and other per-instance properties.
 
-[Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)is the abstract base class for components that represent models,
-objects, or anonymous visible elements. An Entity has a unique ID and can be individually shown, hidden, selected,
-highlighted, ghosted, culled, picked and clipped, and has its own World-space boundary.
+[Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) is the abstract base class for
+the various xeokit components that represent models, objects, or anonymous visible elements. An Entity has a unique ID and can be
+individually shown, hidden, selected, highlighted, ghosted, culled, picked and clipped, and has its own World-space boundary.
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#PerformanceModel_instancing).
 
@@ -69,9 +68,10 @@ viewer.scene.camera.look = [0, -5.75, 0];
 viewer.scene.camera.up = [0.37, 0.91, -0.11];
 
 // Build a PerformanceModel representing a table with four legs, using geometry instancing
-const performanceModel = new PerformanceModel(viewer.scene, {
+
+const performanceModel = new PerformanceModel(viewer.scene, { // PerformanceModel is an  Entity
     id: "table",
-    isModel: true, // <----------------- Represents a model, registers PerformanceModel by ID on viewer.scene.models
+    isModel: true, // <-------------Registers PerformanceModel by ID on viewer.scene.models
     position: [0, 0, 0],
     scale: [1, 1, 1],
     rotation: [0, 0, 0]
@@ -79,13 +79,15 @@ const performanceModel = new PerformanceModel(viewer.scene, {
 
 // Create a reusable geometry within the PerformanceModel
 // We'll instance this geometry by five meshes
+
 performanceModel.createGeometry({
 
     id: "myBoxGeometry",
 
-    // The primitive type - allowed values are "points", "lines", "line-loop", "line-strip",
-    // "triangles", "triangle-strip" and "triangle-fan".
-    // See the OpenGL/WebGL specification docs for how the coordinate arrays are supposed to be laid out.
+    // The primitive type - allowed values are "points", "lines",
+    // "line-loop", "line-strip", "triangles", "triangle-strip"
+    // and "triangle-fan".  See the OpenGL/WebGL specification docs
+    // for how the coordinate arrays are supposed to be laid out.
     primitive: "triangles",
 
     // The vertices - eight for our cube, each
