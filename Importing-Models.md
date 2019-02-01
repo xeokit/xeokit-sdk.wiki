@@ -22,9 +22,9 @@ We'll also add a [Mesh](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/
 to represent the green ground plane, which gets a plane-shaped [Geometry](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/geometry/Geometry.js~Geometry.html)
 created by a [buildPlaneGeometry](http://xeolabs.com/xeokit-sdk/docs/function/index.html#static-function-buildPlaneGeometry) builder function.
 
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#sceneGraph_SceneGraphWithModels).
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#loading_MultipleModels).
 
-[![](http://xeokit.io/img/docs/sceneGraphWithModels.png)](http://xeolabs.com/xeokit-sdk/examples/#sceneGraph_SceneGraphWithModels)
+[![](http://xeokit.io/img/docs/sceneGraphWithModels.png)](http://xeolabs.com/xeokit-sdk/examples/#loading_MultipleModels)
 
 
 ```` JavaScript
