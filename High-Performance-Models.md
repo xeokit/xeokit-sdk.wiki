@@ -22,20 +22,12 @@ which you'll learn about in this user guide.
 
 Internally, PerformanceModel uses two high-performance rendering techniques:
 
- 1. **geometry batching** to render unique geometries, combining those
+ 1. **Geometry batching** to render unique geometries, combining those
 into a single set of WebGL buffers that render in one draw call, and
  2. **geometry instancing** for geometries that are shared by multiple meshes, rendering all instances of each shared geometry in one
 draw call.
 
-PerformanceModel's design allow us exploit these two rendering techniques, while exposing its elements as
-abstract [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) types.
-
- * A PerformanceModel is an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) that represents a model.
- * A PerformanceModel represents each of its objects with an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html).
- * Each [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) has one or more meshes that define its shape.
- * Each mesh has either its own unique geometry, or shares a geometry with other meshes.
-
-These techniques come with certain limitations over xeokit's standard scene graph representation, such as:
+These techniques come with certain limitations:
 
 * **Non-realistic rendering** - while scene graphs can use xeokit's full set of material workflows, PerformanceModel uses simple Lambertian shading without textures.
 * **Static transforms** - transforms within a PerformanceModel are static and cannot be dynamically
@@ -44,6 +36,19 @@ translated, rotated and scaled the way [Node](http://xeolabs.com/xeokit-sdk/docs
 * **Immutable model representation** - while scene graph [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)s and
 [Mesh](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html)es can be dynamically plugged together, PerformanceModel is immutable,
 since it packs its geometries into buffers and instanced arrays.
+
+PerformanceModel's API allows us to exploit batching and instancing, while exposing its elements as
+abstract [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) types.
+
+[Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) is the abstract base class for
+the various xeokit components that represent models, objects, or anonymous visible elements. An Entity has a unique ID and can be
+individually shown, hidden, selected, highlighted, ghosted, culled, picked and clipped, and has its own World-space boundary.
+
+ * A PerformanceModel is an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) that represents a model.
+ * A PerformanceModel represents each of its objects with an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html).
+ * Each [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) has one or more meshes that define its shape.
+ * Each mesh has either its own unique geometry, or shares a geometry with other meshes.
+
 
 #### GPU-Resident Geometry
 
@@ -64,11 +69,9 @@ to build a simple table model using geometry instancing.
 We'll start by adding a reusable box-shaped geometry to our PerformanceModel.
 
 Then, for each object in our model we'll add an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)
-that has a mesh that instances our box geometry, along with a transform, color and other per-instance properties.
+that has a mesh that instances our box geometry, transforming and coloring the instance.
 
-Recall that [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) is the abstract base class for
-the various xeokit components that represent models, objects, or anonymous visible elements. An Entity has a unique ID and can be
-individually shown, hidden, selected, highlighted, ghosted, culled, picked and clipped, and has its own World-space boundary.
+
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#sceneRepresentation_PerformanceModel_instancing).
 
