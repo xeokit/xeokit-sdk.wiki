@@ -1,16 +1,16 @@
-In this user guide you'll learn how to programmatically built a model using
+In this tutorial you'll learn how to programmatically build a model using
 xeokit's **scene graph**  representation, then classify it with metadata,
-which helps us navigate it.
+which helps us to navigate it.
 
 Scene graphs are xeokit's standard method for constructing content,
  involving node trees with dynamic transforms and boundary
 hierarchies, with meshes that can have realistic materials etc.
 
 While scene graphs are great for 3D gizmos and medium-sized models that
-need high-quality rendering, they don't scale up so well in terms of memory
-and GPU performance for huge CAD and BIM models. For those, we have
+need high-quality rendering, they don't scale up in terms of memory
+and GPU performance for huge CAD and BIM models. For huge models, we have
 the [PerformanceModel](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) representation,
-which you can read about in [High Performance Models](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Models).
+which you can read about in the tutorial on [High Performance Models](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Models).
 
 > ***See also:***
 > * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - loading models from files
@@ -34,29 +34,30 @@ A scene graph is a model representation consisting of [Nodes](http://xeolabs.com
 composed into hierarchies, with [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) at the leaves.
 
 Each Node has its own dynamic transformation and rendering attributes, inherited
-by its sub-Nodes. A Node tree also represents a bounding volume hierarchy, where each Node
-has a dynamic World-space boundary, which contains the boundaries of its sub-Nodes.
+by its s child Nodes. A Node tree also represents a bounding volume hierarchy, where each Node
+has a dynamic World-space boundary, which contains the boundaries of its children.
 
 Node and Mesh implement the abstract [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)
-interface. An Entity represents a model, an object, or just ab anonymous
-visible elements. An Entity has a unique ID and can
+interface. An Entity represents a model, an object, or just an anonymous
+visible element. An Entity has a unique ID and can
 be individually shown, hidden, selected, highlighted, ghosted, culled,
 picked and clipped, and has its own World-space boundary.
 
-As mentioned earlier, an alternative method to build scene content is the
+As mentioned earlier, xeokit provides an alternative method to build scene content via its
 [PerformanceModel](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html)
-component, which also represents its model and objects as [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) types. The Entity type provides an abstract
-interface through which we can treat differently-implemented scene content uniformly.
+component, which also represents its model and objects as [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) types. Though these two
+representations implement the inner workins of their scene representations differently,
+the Entity type provides us with an abstract interface through which we
+can treat content uniformly.
 
 ## Creating a Scene Graph
 
 In the example below we'll build a simple scene graph that
 represents a model of a table.
 
-The root Node gets ````isModel:true````, which identifies it as a model,
-while each child Node gets ````isObject: true```` to identify them as objects.
-
-We're then able to find the root Node by its ID in ````viewer.scene.models```` and the
+Our root Node gets ````isModel:true````, which identifies it as a model,
+while each child Node gets ````isObject: true```` to identify them as objects. We're then
+able to find the root Node by its ID in ````viewer.scene.models```` and the
 child Nodes by their IDs in ````viewer.scene.objects````.
 
 Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#sceneRepresentation__SceneGraph).
@@ -155,7 +156,7 @@ new Node(myViewer.scene, {
 
 ## Finding Entities
 
-[Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) is
+As mentioned earlier, [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) is
 the abstract base class for components that represent models, objects, or just
 anonymous visible elements. An Entity has a unique ID, and can be individually shown,
 hidden, selected, highlighted, ghosted, culled, picked and clipped, and queried for
@@ -182,9 +183,10 @@ const blueLeg = viewer.scene.objects["blueLeg"];
 ## Animating Entities
 
 Since our particular Entities are Nodes, which allow us to update their transforms, we'll go ahead and
-animate some transforms on them:
+animate some transforms on them, which also dynamically updates their boundaries.
 
 ````javascript
+// Periodically update transforms on some of our Nodes
 viewer.scene.on("tick", function() {
 
     // Rotate legs
@@ -225,7 +227,7 @@ redLeg.on("boundary", function(aabb) {
 
 ## Updating State
 
-Each Node Entity has its own rendering attributes, which it applies recursively
+Each Node Entity has its own rendering properties, which it applies recursively
 to its sub-Nodes. Let's highlight a table leg, then colorize the whole
 table and make it transparent.
 
@@ -236,8 +238,9 @@ table.colorize = [1,0,0];
 table.opacity = 0.4;
 ````
 
-When we add a child to a parent Node, then the child will inherit rendering
-attributes from the parent by default. We can override that with a flag, as shown below.
+Nodes and Mesh hierarchies can be dynamically modified. When we add a child to a parent Node,
+then the child will inherit its initial rendering properties from the parent by default. We
+can override that with a flag, as shown below.
 
 If ````table```` was colorized, as shown in the previous code
 snippet, and we wanted to add a sub-Node without inheriting that attribute,
@@ -249,15 +252,15 @@ table.addChild(new Node(myVewer.scene, { /* New Node's attributes */}, false);
 
 ## Classifying with Metadata
 
-Having created our scene graph, we'll now classify it with metadata.
+Having created our scene graph (see previous sections), we'll now classify it with metadata.
 
-We'll now create a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) for our model,
-which will contain a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for each of it's objects.
+We'll create a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) for our model,
+which will also create a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for each of it's objects.
 
-The MetaModel and MetaObjects will have the same IDs as the [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) that represent their model and objects within our scene.
+The MetaModel and MetaObjects get the same IDs as the [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) they correspond to.
 
 ```` javascript
-const furnitureMetaModel = viewer.metaScene // This is the MetaScene for the Viewer
+const furnitureMetaModel = viewer.metaScene // MetaScene for the Viewer
 
     .createMetaModel("furniture", {         // Creates a MetaModel in the MetaScene
 
@@ -327,8 +330,8 @@ const furnitureMetaModel = viewer.metaScene // This is the MetaScene for the Vie
 
 ## Querying Metadata
 
-Having created and classified our scene graph, we can now find the [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
-and [MetaObjects](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObjects.js~MetaObject.html) using the IDs of their
+Having created our scene graph and classified it with metadata, we can now find its [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
+and [MetaObjects](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) using the IDs of their
 corresponding [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)'s.
 
 ````JavaScript
@@ -337,31 +340,36 @@ const furnitureMetaModel = scene.metaScene.metaModels["furniture"];
 const redLegMetaObject = scene.metaScene.metaObjects["redLeg"];
 ````
 
-In the snippet below, we'll log metadata on each [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) we click on:
+To illustrate a common use case for metadata, we'll log information on each [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) we click on:
 
 ````JavaScript
- viewer.scene.input.on("mouseclicked", function (coords) {
+viewer.scene.input.on("mouseclicked", function (coords) {
 
-        const hit = viewer.scene.pick({
-            canvasPos: coords
-        });
-
-        if (hit) {
-            const entity = hit.entity;
-            const metaObject = viewer.metaScene.metaObjects[entity.id];
-            if (metaObject) {
-                console.log(JSON.stringify(metaObject.getJSON(), null, "\t"));
-            }
-        }
+    const hit = viewer.scene.pick({
+        canvasPos: coords
     });
+
+    if (hit) {
+        const entity = hit.entity;
+        const metaObject = viewer.metaScene.metaObjects[entity.id];
+        if (metaObject) {
+            console.log(JSON.stringify(metaObject.getJSON(), null, "\t"));
+        }
+    }
+});
 ````
 
 ## Metadata Structure
 
-The MetaModel also has its MetaObjects organized in a tree that describes their structural composition:
+The [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
+organizes its [MetaObjects](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) in
+a tree that describes their structural composition:
 
 ````JavaScript
+// Get metadata on the root object
 const tableMetaObject = furnitureMetaModel.rootMetaObject;
+
+// Get metadata on the leg objects
 const redLegMetaObject = tableMetaObject.children[0];
 const greenLegMetaObject = tableMetaObject.children[1];
 const blueLegMetaObject = tableMetaObject.children[2];
@@ -370,3 +378,10 @@ const yellowLegMetaObject = tableMetaObject.children[3];
 
 Given an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html), we can find the object or model of which it is a part, or the objects that comprise it. We can also generate UI
 components from the metadata, such as the tree view demonstrated in [this demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter).
+
+This hierarchy allows us to express the hierarchical structure of a model while representing it in
+various ways in the 3D scene (such as with [PerformanceModel](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html), which
+has a non-hierarchical scene representation).
+
+Note also that a [MetaObjects](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) does not need to have a corresponding
+[Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) and vice-versa.

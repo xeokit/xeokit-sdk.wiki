@@ -76,7 +76,8 @@ Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#
 
 ````javascript
 import {Viewer} from "../src/viewer/Viewer.js";
-import {PerformanceModel} from "../src/scene/PerformanceModels/PerformanceModel.js";
+import {PerformanceModel} from
+    "../src/scene/PerformanceModels/PerformanceModel.js";
 
 const viewer = new Viewer({
     canvasId: "myCanvas",
@@ -87,7 +88,8 @@ viewer.scene.camera.eye = [-21.80, 4.01, 6.56];
 viewer.scene.camera.look = [0, -5.75, 0];
 viewer.scene.camera.up = [0.37, 0.91, -0.11];
 
-// Build a PerformanceModel representing a table with four legs, using geometry instancing
+// Build a PerformanceModel representing a table
+// with four legs, using geometry instancing
 
 const performanceModel = new PerformanceModel(viewer.scene, {
     id: "table",
@@ -235,7 +237,7 @@ performanceModel.createEntity({
 
 ## Finalizing a PerformanceModel
 
-Before we can start viewing our PerformanceModel, we need to **finalize** it. Internally, this causes the PerformanceModel to build the
+Before we can view and interact with our PerformanceModel, we need to **finalize** it. Internally, this causes the PerformanceModel to build the
 vertex buffer objects (VBOs) that support our geometry instances. When using geometry batching (see next example),
 this causes PerformanceModel to build the VBOs that combine the batched geometries. Note that you can do both instancing and
 batching within the same PerformanceModel.
@@ -248,11 +250,21 @@ performanceModel.finalize();
 
 ## Finding Entities
 
+As mentioned earlier, [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) is
+the abstract base class for components that represent models, objects, or just
+anonymous visible elements.
+
+Since we created configured our PerformanceModel with ````isModel: true````,
+we're able to find it as an Entity by ID in ````viewer.scene.models````. Likewise, since
+we configured each of its Entities with ````isObject: true````, we're able to
+find them in  ````viewer.scene.objects````.
+
+
 ````javascript
-// Get the whole table model
+// Get the whole table model Entity
 const table = viewer.scene.models["table"];
 
-// Get some leg objects
+// Get some leg object Entities
 const redLeg = viewer.scene.objects["redLeg"];
 const greenLeg = viewer.scene.objects["greenLeg"];
 const blueLeg = viewer.scene.objects["blueLeg"];
@@ -417,7 +429,7 @@ to represent their models and objects. The abstract Entity type is, after all, i
 
 To create the metadata, we'll create a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) for our model,
 with a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for each of it's objects. The MetaModel and MetaObjects
-will have the same IDs as the [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) that represent their model and objects within our scene.
+get the same IDs as the [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) that represent their model and objects within our scene.
 
 ```` javascript
 const furnitureMetaModel = viewer.metaScene // This is the MetaScene for the Viewer
@@ -491,7 +503,7 @@ const furnitureMetaModel = viewer.metaScene // This is the MetaScene for the Vie
 ## Querying Metadata
 
 Having created and classified our model (either the instancing or batching example), we can now find the [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
-and [MetaObjects](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObjects.js~MetaObject.html) using the IDs of their
+and [MetaObjects](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObjectjs~MetaObject.html) using the IDs of their
 corresponding [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)'s.
 
 ````JavaScript
@@ -521,10 +533,15 @@ In the snippet below, we'll log metadata on each [Entity](http://xeolabs.com/xeo
 
 ## Metadata Structure
 
-The MetaModel also has its MetaObjects organized in a tree that describes their structural composition:
+The [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
+organizes its [MetaObjects](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) in
+a tree that describes their structural composition:
 
 ````JavaScript
+// Get metadata on the root object
 const tableMetaObject = furnitureMetaModel.rootMetaObject;
+
+// Get metadata on the leg objects
 const redLegMetaObject = tableMetaObject.children[0];
 const greenLegMetaObject = tableMetaObject.children[1];
 const blueLegMetaObject = tableMetaObject.children[2];
@@ -533,3 +550,10 @@ const yellowLegMetaObject = tableMetaObject.children[3];
 
 Given an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html), we can find the object or model of which it is a part, or the objects that comprise it. We can also generate UI
 components from the metadata, such as the tree view demonstrated in [this demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter).
+
+This hierarchy allows us to express the hierarchical structure of a model while representing it in
+various ways in the 3D scene (such as with [PerformanceModel](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html), which
+has a non-hierarchical scene representation).
+
+Note also that a [MetaObjects](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) does not need to have a corresponding
+[Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) and vice-versa.
