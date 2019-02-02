@@ -253,7 +253,7 @@ Having created our scene graph, we'll now classify it with metadata.
 We'll now create a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) for our model,
 which will contain a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for each of it's objects.
 
-The MetaModel and MetaObjects will have the same IDs as the [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)s that represent their model and objects within our scene.
+The MetaModel and MetaObjects will have the same IDs as the [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) that represent their model and objects within our scene.
 
 ```` javascript
 const furnitureMetaModel = viewer.metaScene // This is the MetaScene for the Viewer

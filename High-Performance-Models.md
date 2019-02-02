@@ -1,42 +1,48 @@
-Use xeokit's [PerformanceModel](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) to construct
-high-performance model representations that render efficiently and use less memory.
+While xeokit's standard [scene graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) are great for gizmos and medium-sized models,
+their memory and GPU performance doesn't scale up for huge models with millions of objects.
 
-## PerformanceModel Structure
+For huge models, we have
+the [PerformanceModel](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) representation,
+which you'll learn about in this user guide.
+
+
+## PerformanceModel
+
+Internally, PerformanceModel uses two high-performance rendering techniques:
+
+ 1. **geometry batching** to render unique geometries, combining those
+into a single set of WebGL buffers that render in one draw call, and
+ 2. **geometry instancing** for geometries that are shared by multiple meshes, rendering all instances of each shared geometry in one
+draw call.
+
+PerformanceModel's design allow us exploit these two rendering techniques, while exposing its elements as
+abstract [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) types.
 
  * A PerformanceModel is an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) that represents a model.
  * A PerformanceModel represents each of its objects with an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html).
  * Each [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) has one or more meshes that define its shape.
  * Each mesh has either its own unique geometry, or shares a geometry with other meshes.
 
-## Geometry Batching and Instancing
+These techniques come with certain limitations over xeokit's standard scene graph representation, such as:
 
-PerformanceModel uses geometry batching to render unique geometries, combining them
-into a single set of WebGL buffers that it renders in one draw call.
-
-PerformanceModel uses geometry instancing to render shared geometries. For each shared geometry, PerformanceModel combines per-instance
-rendering state in the same set of instanced attribute arrays, to render all instances of each shared geometry in one
-draw call.
-
-## Static Transforms
-
-Transforms within a PerformanceModel are static and cannot be dynamically
+* **Non-realistic rendering** - while scene graphs can use xeokit's full set of material workflows, PerformanceModel uses simple Lambertian shading without textures.
+* **Static transforms** - transforms within a PerformanceModel are static and cannot be dynamically
 translated, rotated and scaled the way [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)s and
-[Mesh](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html)es can.
+[Mesh](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html)es in scene graphs can.
+* **Immutable model representation** - while scene graph [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)s and
+[Mesh](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html)es can be dynamically plugged together, PerformanceModel is immutable,
+since it packs its geometries into buffers and instanced arrays.
 
-## GPU-Resident Geometry
+#### GPU-Resident Geometry
 
-For a low memory footprint, PerformanceModel stores its geometries in GPU only. GPU-resident geometry is
+For a low memory footprint, PerformanceModel stores its geometries in GPU memory only, compressed (quantized) as integers. Unfortunately, GPU-resident geometry is
 not readable by JavaScript.
 
-## Picking
+#### Picking
 
-PerformanceModel supports picking of entire [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)s,
-but does not yet support picking of 3D positions on their surfaces.
-
-## Emphasis Effects
-
-PerformanceModel uses the {@link Scene}'s {@link Scene#ghostMaterial}, {@link Scene#highlightMaterial},
-{@link Scene#selectedMaterial} and {@link Scene#edgeMaterial} to define the appearance of their {@link Entity}s when emphasised.
+PerformanceModel supports picking of individual [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html),
+but does not yet support picking of 3D positions on their surfaces, the way [Mesh](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html)es
+in scene graphs can.
 
 ## Example 1: Geometry Instancing
 
@@ -48,13 +54,13 @@ We'll start by adding a reusable box-shaped geometry to our PerformanceModel.
 Then, for each object in our model we'll add an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)
 that has a mesh that instances our box geometry, along with a transform, color and other per-instance properties.
 
-[Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) is the abstract base class for
+Recall that [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) is the abstract base class for
 the various xeokit components that represent models, objects, or anonymous visible elements. An Entity has a unique ID and can be
 individually shown, hidden, selected, highlighted, ghosted, culled, picked and clipped, and has its own World-space boundary.
 
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#PerformanceModel_instancing).
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#sceneRepresentation_PerformanceModel_instancing).
 
-[![](http://xeokit.io/img/docs/sceneGraph.png)](http://xeolabs.com/xeokit-sdk/examples/#PerformanceModel_instancing)
+[![](http://xeokit.io/img/docs/sceneGraph.png)](http://xeolabs.com/xeokit-sdk/examples/#sceneRepresentation_PerformanceModel_instancing)
 
 ````javascript
 import {Viewer} from "../src/viewer/Viewer.js";
@@ -217,7 +223,7 @@ performanceModel.createEntity({
 
 ### Finalizing a PerformanceModel
 
-Before we can use our PerformanceModel, we need to **finalize** it. Internally, this causes the PerformanceModel to build the
+Before we can start viewing our PerformanceModel, we need to **finalize** it. Internally, this causes the PerformanceModel to build the
 vertex buffer objects (VBOs) that support our geometry instances. When using geometry batching (see next example),
 this causes PerformanceModel to build the VBOs that combine the batched geometries. Note that you can do both instancing and
 batching within the same PerformanceModel.
@@ -243,11 +249,11 @@ const blueLeg = viewer.scene.objects["blueLeg"];
 ## Example 2: Geometry Batching
 
 Let's once more use a [PerformanceModel](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html)
-to build the simple table model, this time using geometry batching.
+to build the simple table model, this time exploiting geometry batching.
 
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#PerformanceModel_batching).
+Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#sceneRepresentation_PerformanceModel_batching).
 
-[![](http://xeokit.io/img/docs/sceneGraph.png)](http://xeolabs.com/xeokit-sdk/examples/#PerformanceModel_batching)
+[![](http://xeokit.io/img/docs/sceneGraph.png)](http://xeolabs.com/xeokit-sdk/examples/#sceneRepresentation_PerformanceModel_batching)
 
 ````javascript
 import {Viewer} from "../src/viewer/Viewer.js";
@@ -276,47 +282,11 @@ const performanceModel = new PerformanceModel(viewer.scene, {
 performanceModel.createMesh({
     id: "redLegMesh",
 
-    // The primitive type - allowed values are "points", "lines", "line-loop", "line-strip",
-    // "triangles", "triangle-strip" and "triangle-fan".
-    // See the OpenGL/WebGL specification docs for how the coordinate arrays are supposed to be laid out.
+    // Geometry arrays are same as for the earlier batching example
     primitive: "triangles",
-
-    // The vertices - eight for our cube, each
-    // one spanning three array elements for X,Y and Z
-    positions: [
-        1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1, // v0-v1-v2-v3 front
-        1, 1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, // v0-v3-v4-v1 right
-        1, 1, 1, 1, 1, -1, -1, 1, -1, -1, 1, 1, // v0-v1-v6-v1 top
-        -1, 1, 1, -1, 1, -1, -1, -1, -1, -1, -1, 1, // v1-v6-v7-v2 left
-        -1, -1, -1, 1, -1, -1, 1, -1, 1, -1, -1, 1, // v7-v4-v3-v2 bottom
-        1, -1, -1, -1, -1, -1, -1, 1, -1, 1, 1, -1 // v4-v7-v6-v1 back
-    ],
-
-    // Normal vectors, one for each vertex
-    normals: [
-        0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, // v0-v1-v2-v3 front
-        1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, // v0-v3-v4-v5 right
-        0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, // v0-v5-v6-v1 top
-        -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, // v1-v6-v7-v2 left
-        0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, // v7-v4-v3-v2 bottom
-        0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1 // v4-v7-v6-v5 back
-    ],
-
-    // Indices - these organise the positions and and normals
-    // into geometric primitives in accordance with the "primitive" parameter,
-    // in this case a set of three indices for each triangle.
-    //
-    // Note that each triangle is specified in counter-clockwise winding order.
-    //
-    indices: [
-        0, 1, 2, 0, 2, 3, // front
-        4, 5, 6, 4, 6, 7, // right
-        8, 9, 10, 8, 10, 11, // top
-        12, 13, 14, 12, 14, 15, // left
-        16, 17, 18, 16, 18, 19, // bottom
-        20, 21, 22, 20, 22, 23
-    ],
-
+    positions: [ 1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1 ... ],
+    normals: [ 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, ... ],
+    indices: [ 0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, ... ],
     position: [-4, -6, -4],
     scale: [1, 3, 1],
     rotation: [0, 0, 0],
@@ -334,19 +304,10 @@ performanceModel.createEntity({
 performanceModel.createMesh({
     id: "greenLegMesh",
     primitive: "triangles",
-    positions: [
-        1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1, 1, 1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1,
-        1, 1, 1, 1, 1, -1, -1, 1, -1, -1, 1, 1, -1, 1, 1, -1, 1, -1, -1, -1, -1, -1, -1, 1,
-        -1, -1, -1, 1, -1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, -1, -1, -1, -1, 1, -1, 1, 1, -1
-    ],
-    normals: [
-        0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0,
-        -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1
-    ],
-    indices: [
-        0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, 8, 9, 10, 8, 10, 11, 12, 13, 14, 12, 14, 15,
-        16, 17, 18, 16, 18, 19, 20, 21, 22, 20, 22, 23
-    ],
+    primitive: "triangles",
+    positions: [ 1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1 ... ],
+    normals: [ 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, ... ],
+    indices: [ 0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, ... ],
     position: [4, -6, -4],
     scale: [1, 3, 1],
     rotation: [0, 0, 0],
@@ -363,20 +324,10 @@ performanceModel.createEntity({
 
 performanceModel.createMesh({
     id: "blueLegMesh",
-    positions: [
-        1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1, 1, 1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1, 1, 1, 1, 1, -1, -1, 1,
-        -1, -1, 1, 1, -1, 1, 1, -1, 1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, 1, -1, -1, 1, -1, 1, -1, -1, 1, 1,
-        -1, -1, -1, -1, -1, -1, 1, -1, 1, 1, -1
-    ],
-    normals: [
-        0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0,
-        -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0,
-        -1, 0, 0, -1
-    ],
-    indices: [
-        0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, 8, 9, 10, 8, 10, 11, 12, 13, 14, 12, 14, 15, 16, 17, 18, 16, 18, 19,
-        20, 21, 22, 20, 22, 23
-    ],
+    primitive: "triangles",
+    positions: [ 1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1 ... ],
+    normals: [ 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, ... ],
+    indices: [ 0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, ... ],
     position: [4, -6, 4],
     scale: [1, 3, 1],
     rotation: [0, 0, 0],
@@ -393,19 +344,9 @@ performanceModel.createEntity({
 
 performanceModel.createMesh({
     id: "yellowLegMesh",
-    positions: [
-        1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1, 1, 1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1, 1, 1, 1, 1, -1, -1, 1,
-        -1, -1, 1, 1, -1, 1, 1, -1, 1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, 1, -1, -1, 1, -1, 1, -1, -1, 1, 1,
-        -1, -1, -1, -1, -1, -1, 1, -1, 1, 1, -1
-    ],
-    normals: [
-        0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0,
-        -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1
-    ],
-    indices: [
-        0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, 8, 9, 10, 8, 10, 11, 12, 13, 14, 12, 14, 15, 16, 17, 18, 16, 18, 19,
-        20, 21, 22, 20, 22, 23
-    ],
+    positions: [ 1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1 ... ],
+    normals: [ 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, ... ],
+    indices: [ 0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, ... ],
     position: [-4, -6, 4],
     scale: [1, 3, 1],
     rotation: [0, 0, 0],
@@ -422,19 +363,9 @@ performanceModel.createEntity({
 
 performanceModel.createMesh({
     id: "purpleTableTopMesh",
-    positions: [
-        1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1, 1, 1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1, 1, 1, 1, 1, -1, -1, 1,
-        -1, -1, 1, 1, -1, 1, 1, -1, 1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, 1, -1, -1, 1, -1, 1, -1, -1, 1, 1,
-        -1, -1, -1, -1, -1, -1, 1, -1, 1, 1, -1
-    ],
-    normals: [
-        0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0,
-        -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1
-    ],
-    indices: [
-        0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, 8, 9, 10, 8, 10, 11, 12, 13, 14, 12, 14, 15, 16, 17, 18, 16, 18, 19,
-        20, 21, 22, 20, 22, 23
-    ],
+    positions: [ 1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1 ... ],
+    normals: [ 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, ... ],
+    indices: [ 0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, ... ],
     position: [0, -3, 0],
     scale: [6, 0.5, 6],
     rotation: [0, 0, 0],
@@ -461,3 +392,132 @@ const redLeg = viewer.scene.objects["redLeg"];
 const greenLeg = viewer.scene.objects["greenLeg"];
 const blueLeg = viewer.scene.objects["blueLeg"];
 ````
+
+## Classifying with Metadata
+
+In the previous examples, we used [PerformanceModel](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) to build
+two versions of the same table model, to demonstrate geometry batching and geometry instancing.
+
+We'll now classify our [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) with metadata. This metadata
+will work the same for both our examples, since they create the exact same structure of [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)
+to represent their models and objects. The abstract Entity type is, after all, intended to provide an abstract interface through which differently-implemented scene content can be accessed uniformly.
+
+
+To create the metadata, we'll create a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) for our model,
+with a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for each of it's objects. The MetaModel and MetaObjects
+will have the same IDs as the [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) that represent their model and objects within our scene.
+
+```` javascript
+const furnitureMetaModel = viewer.metaScene // This is the MetaScene for the Viewer
+
+    .createMetaModel("furniture", {         // Creates a MetaModel in the MetaScene
+
+        "projectId": "myTableProject",
+        "revisionId": "V1.0",
+
+        "metaObjects": [
+            {                               // Creates a MetaObject in the MetaModel
+                "id": "table",
+                "name": "Table",            // Same ID as an object Entity
+                "type": "furniture",        // Arbitrary type, could be IFC type
+                "properties": {             // Arbitrary properties, could be IfcPropertySet
+                    "cost": "200"
+                }
+            },
+            {
+                "id": "redLeg",
+                "name": "Red table Leg",
+                "type": "leg",
+                "parent": "table",           // References first MetaObject as parent
+                "properties": {
+                    "material": "wood"
+                }
+            },
+            {
+                "id": "greenLeg",           // Node with corresponding id does not need to exist
+                "name": "Green table leg",  // and MetaObject does not need to exist for Node with an id
+                "type": "leg",
+                "parent": "table",
+                "properties": {
+                    "material": "wood"
+                }
+            },
+            {
+                "id": "blueLeg",
+                "name": "Blue table leg",
+                "type": "leg",
+                "parent": "table",
+                "properties": {
+                    "material": "wood"
+                }
+            },
+            {
+                "id": "yellowLeg",
+                "name": "Yellow table leg",
+                "type": "leg",
+                "parent": "table",
+                "properties": {
+                    "material": "wood"
+                }
+            },
+            {
+                "id": "tableTop",
+                "name": "Purple table top",
+                "type": "surface",
+                "parent": "table",
+                "properties": {
+                    "material": "formica",
+                    "width": "60",
+                    "depth": "60",
+                    "thickness": "5"
+                }
+            }
+        ]
+    });
+````
+
+## Querying Metadata
+
+Having created and classified our model (either the instancing or batching example), we can now find the [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
+and [MetaObjects](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObjects.js~MetaObject.html) using the IDs of their
+corresponding [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)'s.
+
+````JavaScript
+const furnitureMetaModel = scene.metaScene.metaModels["furniture"];
+
+const redLegMetaObject = scene.metaScene.metaObjects["redLeg"];
+````
+
+In the snippet below, we'll log metadata on each [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) we click on:
+
+````JavaScript
+ viewer.scene.input.on("mouseclicked", function (coords) {
+
+        const hit = viewer.scene.pick({
+            canvasPos: coords
+        });
+
+        if (hit) {
+            const entity = hit.entity;
+            const metaObject = viewer.metaScene.metaObjects[entity.id];
+            if (metaObject) {
+                console.log(JSON.stringify(metaObject.getJSON(), null, "\t"));
+            }
+        }
+    });
+````
+
+## Metadata Structure
+
+The MetaModel also has its MetaObjects organized in a tree that describes their structural composition:
+
+````JavaScript
+const tableMetaObject = furnitureMetaModel.rootMetaObject;
+const redLegMetaObject = tableMetaObject.children[0];
+const greenLegMetaObject = tableMetaObject.children[1];
+const blueLegMetaObject = tableMetaObject.children[2];
+const yellowLegMetaObject = tableMetaObject.children[3];
+````
+
+Given an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html), we can find the object or model of which it is a part, or the objects that comprise it. We can also generate UI
+components from the metadata, such as the tree view demonstrated in [this demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter).

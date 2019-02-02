@@ -28,7 +28,7 @@
     </tr>
     <tr>
         <td nowrap><b>Scene Metadata</b></td>
-        <td>A flexible IFC metadata graph to classify 3D scene content. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Metadata">More info..</a>]</td>
+        <td>A flexible IFC metadata graph to classify 3D scene content. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs">More info..</a>]</td>
     </tr>
     <tr>
         <td nowrap><b>Extensible with plugins</b></td>

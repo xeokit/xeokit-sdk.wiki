@@ -1,5 +1,16 @@
-[xeokit](http://xeokit.io) allows us to load BIM models from [BIMServer](http://bimserver.org/),
-the leading open source IFC data server. Currently, xeokit supports [BIMserver 1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120).
+Use xeokit's [BIMServerLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) to load models from [BIMserver 1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120).
+
+
+This plugin can load multiple models into the same scene.  For each model the plugin
+creates a tree of {@link Entity}s within its {@link Viewer}'s {@link Scene},
+in which the root {@link Entity} represents the model and the
+sub-{@link Entity}s represent objects.
+
+
+The root {@link Entity} will have {@link Entity#isModel} set ````true```` and will be registered by {@link Entity#id} in {@link Scene#models}.
+                                                           * * Each sub-{@link Entity} that represents an object will have {@link Entity#isObject} set ````true```` and will be registered by {@link Entity#id} in {@link Scene#objects}.
+                                                           * * When loading a model, we can specify a World-space transformation to position and orient it, along with initial rendering states to recursively apply to the Entity tree.
+                                                           *
 
 > ***See also:***
 > * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - generic details on loading models
@@ -21,7 +32,11 @@ Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#
 
 [![](http://xeokit.io/img/docs/BIMServerLoaderPlugin/bimserver-schependomlaan.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMServer_Schependomlaan)
 
-The code snippets below show how it's done. We'll create a [Viewer](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html), to which
+The code snippets below show how it's done.
+
+## Loading the Model
+
+We'll create a [Viewer](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html), to which
 we'll add a [BIMServerLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html), with which we'll load our model:
 
 ````javascript
@@ -32,7 +47,7 @@ import BimServerClient from "./../src/viewer/utils/BIMServerClient/bimserverclie
 const bimServerAddress = "https://xeokit.cleverapps.io/";
 const username = "lindsay@biodigital.com";
 const password = "password";
-const poid = 196609;
+const poid = 131073;
 
 // Create a Viewer
 const viewer = new Viewer({
@@ -83,9 +98,11 @@ bimServerClient.init(() => {
 });
 ````
 
-The BIMServerLoaderPlugin has created a [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) within
-the Viewer's [Scene](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html) that represents our model,
-along with a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
+## Model Representation
+
+Having loaded our model, the BIMServerLoaderPlugin has created an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) with a corresponding [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) loaded from our metadata JSON file.
+
+
 that contains a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for
 each of our model's IFC elements.
 

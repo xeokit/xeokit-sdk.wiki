@@ -21,6 +21,8 @@ Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#
 
 [![](http://xeokit.io/img/docs/GLTFLoaderPlugin/conferenceCenter.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter)
 
+## Loading a Model
+
 We load our IFC model from two files:
 
 * a JSON file containing metadata about each IFC element, and
@@ -54,21 +56,54 @@ model.on("loaded", function() {
 });
 ````
 
-The GLTFLoaderPlugin has created a [Node](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) within
-the Viewer's [Scene](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html) that represents our model, containing
-sub-Nodes that represent its objects.
 
-For the root Node GLTFLoaderPlugin also created a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
-that contains a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for
-each of the model's objects.
+## Accessing Objects
 
-We can then get metadata on each element like this:
+After loading, the GLTFLoaderPlugin has created [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)'s to represent our model
+and its objects, which we can find by ID.
+
+Through the Entity's, we can control the objects, updating their visibilities, enabling effects, querying boundaries, and so on.
+
+We can find our model and object [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)'s like this:
+
+````javascript
+const theModel = viewer.scene.models["myModel"];
+const anObject = viewer.scene.objects["3NI6Sp$yf87eKCx0T$FWj3"];
+````
+
+Let's update the state of our model and one of its objects:
+
+````javascript
+
+// Controlling model visibility
+theModel.visibility = false;
+theModel.visibility = true;
+
+// Controlling object visibility
+theObject.visibility = false;
+theObject.visibility = true;
+
+// Highlight an object
+theObject.highlighted = true;
+
+// Get an object's axis-aligned World-space boundary
+const boundary = theObject.aabb;
+
+// Fly camera to an object
+viewer.cameraFlight.flyTo(theObject);
+````
+
+## Getting Metadata
+
+The plugin has also created a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) that provides IFC metadata for our model, along with with a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for each object.
+
+We can get IFC metadata for the model and its objects like this:
 
 ````javascript
 // Get matadata on our model
 const metaModel = viewer.metaScene.metaModels["myModel"];
 
-// Get metadata on an element
+// Get metadata on an object
 const metaObject = metaModel.metaObjects["3NI6Sp$yf87eKCx0T$FWj3"];
 
 const name = metaObject.name; // "stelkozijn",
