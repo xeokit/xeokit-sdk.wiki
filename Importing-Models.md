@@ -95,6 +95,7 @@ const carWheelObject = viewer.scene.objects["3yjlObltnCpO3ehdiY7mcZ"];
 const houseWindowObject = viewer.scene.objects["3yjlObltnCpO3ehdiY7mcZ"];
 ````
 
+
 ## Destroying a model
 
 To destroy a model, just destroy its Entity:
