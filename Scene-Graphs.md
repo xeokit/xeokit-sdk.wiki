@@ -18,13 +18,14 @@ which you can read about in [High Performance Models](https://github.com/xeolabs
 
 ## Contents
 
+- [Scene Graph Components](#scene-graph-components)
 - [Creating a Scene Graph](#creating-a-scene-graph)
 - [Finding Entities](#finding-entities)
 - [Animating Entities](#animating-entities)
 - [Getting Boundaries](#getting-boundaries)
 - [Updating State](#updating-state)
-- [Classifying with Metadata](#classifying-scene-graphs-with-metadata)
-- [Querying Scene Graph Metadata](#querying-scene-graph-metadata)
+- [Classifying with Metadata](#classifying-with-metadata)
+- [Querying Metadata](#querying-metadata)
 - [Metadata Structure](#metadata-structure)
 
 ## Scene Graph Components
