@@ -5,6 +5,18 @@ For huge models, we have
 the [PerformanceModel](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) representation,
 which you'll learn about in this user guide.
 
+## Contents
+
+- [PerformanceModel](#performancemodel)
+    + [GPU-Resident Geometry](#gpu-resident-geometry)
+    + [Picking](#picking)
+- [Example 1: Geometry Instancing](#example-1--geometry-instancing)
+- [Finalizing a PerformanceModel](#finalizing-a-performancemodel)
+- [Finding Entities](#finding-entities)
+- [Example 2: Geometry Batching](#example-2--geometry-batching)
+- [Classifying with Metadata](#classifying-with-metadata)
+- [Querying Metadata](#querying-metadata)
+- [Metadata Structure](#metadata-structure)
 
 ## PerformanceModel
 
@@ -221,7 +233,7 @@ performanceModel.createEntity({
 });
 ````
 
-### Finalizing a PerformanceModel
+## Finalizing a PerformanceModel
 
 Before we can start viewing our PerformanceModel, we need to **finalize** it. Internally, this causes the PerformanceModel to build the
 vertex buffer objects (VBOs) that support our geometry instances. When using geometry batching (see next example),
@@ -234,7 +246,7 @@ Once finalized, we can't add anything more to our PerformanceModel.
 performanceModel.finalize();
 ````
 
-### Finding Nodes
+## Finding Entities
 
 ````javascript
 // Get the whole table model
