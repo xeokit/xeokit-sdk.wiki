@@ -507,7 +507,7 @@ const furnitureMetaModel = viewer.metaScene // This is the MetaScene for the Vie
 
 Having created and classified our model (either the instancing or batching example), we can now find the [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
 and [MetaObjects](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObjectjs~MetaObject.html) using the IDs of their
-corresponding [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)'s.
+corresponding [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html).
 
 ````JavaScript
 const furnitureMetaModel = scene.metaScene.metaModels["furniture"];

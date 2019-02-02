@@ -59,12 +59,12 @@ model.on("loaded", function() {
 
 ## Accessing Objects
 
-After loading, the GLTFLoaderPlugin has created [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)'s to represent our model
+After loading, the GLTFLoaderPlugin has created [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) to represent our model
 and its objects, which we can find by ID.
 
 Through the Entity's, we can control the objects, updating their visibilities, enabling effects, querying boundaries, and so on.
 
-We can find our model and object [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)'s like this:
+We can find our model and object [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) like this:
 
 ````javascript
 const theModel = viewer.scene.models["myModel"];

@@ -2,11 +2,11 @@ In this tutorial you'll learn how to programmatically build a model using
 xeokit's **scene graph**  representation, then classify it with metadata,
 which helps us to navigate it.
 
-Scene graphs are xeokit's standard method for constructing content,
+Scene graphs are xeokit's standard mechanism for representing content,
  involving node trees with dynamic transforms and boundary
-hierarchies, with meshes that can have realistic materials etc.
+hierarchies, with meshes at the leaves.
 
-While scene graphs are great for 3D gizmos and medium-sized models that
+While scene graphs are great for building 3D gizmos and representing medium-sized models that
 need high-quality rendering, they don't scale up in terms of memory
 and GPU performance for huge CAD and BIM models. For huge models, we have
 the [PerformanceModel](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) representation,
@@ -33,13 +33,13 @@ which you can read about in the tutorial on [High Performance Models](https://gi
 A scene graph is a model representation consisting of [Nodes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)
 composed into hierarchies, with [Meshes](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) at the leaves.
 
-Each Node has its own dynamic transformation and rendering attributes, inherited
-by its s child Nodes. A Node tree also represents a bounding volume hierarchy, where each Node
+Each Node has its own dynamic transformation and rendering attributes, which are inherited
+by its child Nodes. A Node tree also represents a bounding volume hierarchy, in which each Node
 has a dynamic World-space boundary, which contains the boundaries of its children.
 
-Node and Mesh implement the abstract [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)
-interface. An Entity represents a model, an object, or just an anonymous
-visible element. An Entity has a unique ID and can
+The Node and Mesh components implement the abstract [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)
+interface, which represents a model, an object, or just an anonymous
+scene element. An Entity has a unique ID and can
 be individually shown, hidden, selected, highlighted, ghosted, culled,
 picked and clipped, and has its own World-space boundary.
 
@@ -156,7 +156,7 @@ new Node(myViewer.scene, {
 
 ## Finding Entities
 
-As mentioned earlier, [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) is
+As mentioned, [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) is
 the abstract base class for components that represent models, objects, or just
 anonymous visible elements. An Entity has a unique ID, and can be individually shown,
 hidden, selected, highlighted, ghosted, culled, picked and clipped, and queried for
@@ -252,10 +252,10 @@ table.addChild(new Node(myVewer.scene, { /* New Node's attributes */}, false);
 
 ## Classifying with Metadata
 
-Having created our scene graph (see previous sections), we'll now classify it with metadata.
+Having created our scene graph, we'll now classify it with metadata.
 
-We'll create a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) for our model,
-which will also create a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for each of it's objects.
+We'll create a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) for our model, along with
+ a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for each of it's objects.
 
 The MetaModel and MetaObjects get the same IDs as the [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) they correspond to.
 
@@ -332,7 +332,7 @@ const furnitureMetaModel = viewer.metaScene // MetaScene for the Viewer
 
 Having created our scene graph and classified it with metadata, we can now find its [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
 and [MetaObjects](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) using the IDs of their
-corresponding [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)'s.
+corresponding [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html).
 
 ````JavaScript
 const furnitureMetaModel = scene.metaScene.metaModels["furniture"];
