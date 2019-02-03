@@ -1,6 +1,6 @@
 [xeolabs](http://xeolabs.com) aims to support high-performance 3D model viewing in the browser through an open source toolkit built on ten years experience visualizing STEM on the Web.
 
-The toolkit's first priority is to load large models quickly and render them
+[xeokit's](http://xeokit.io) first priority is to load large models quickly and render them
 interactively, with the minimum memory footprint and best possible GPU
 performance.
 
@@ -27,7 +27,7 @@ Scale up performance, faster loading, more plugins.
 - [ ] Migrate to TypeScript
 - [ ] Open source funding
 
-## Medium-term goals
+### Medium-term goals
 
 Apply PBR capabilities to IFC, more integration.
 
@@ -40,7 +40,7 @@ Adapt to new Web technologies.
 
 - [ ] Run on other Web 3D graphics APIs (eg. WebGPU)
 
-### Resources
+## Resources
 
 * [BIM Roadmap](https://github.com/xeolabs/xeokit-sdk/issues/5)
 * [3D Renderer Roadmap](https://github.com/xeolabs/xeokit-sdk/issues/4)
