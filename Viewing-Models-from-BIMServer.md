@@ -36,8 +36,22 @@ The code snippets below show how it's done.
 
 ## Loading the Model
 
-We'll create a [Viewer](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html), to which
-we'll add a [BIMServerLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html), with which we'll load our model:
+Let's load the latest revision of a project from BIMSserver. We'll assume that we have
+our demo BIMServer instance running, with a model loaded for project ID ````131073````, and a user who is authorized to download that project.
+
+First, we'll create a [Viewer](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html).
+
+Then we'll initialize a BimServerClient, which is a JSON-RPC client through which we can talk to
+BIMServer's service interface.
+
+We'll then add a [BIMServerLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html),
+ which we'll configure with the BimServerClient, so that it can download models through a BIMServer WebSocket.
+
+Next, we'll log into to our BIMServer through the client, get the latest
+ revision number of our project, tthen instruct the BIMServerLoaderPlugin to load that revision.
+
+Since xeokit's default World "up" direction is +Y, while the model's "up" is +Z, we'll rotate the
+model 90 degrees about the X-axis as we load it. Note that we could also instead configure xeokit to use +Z as "up".
 
 ````javascript
 import {Viewer} from "./../src/viewer/Viewer.js";
@@ -84,7 +98,7 @@ bimServerClient.init(() => {
                 id: "myModel",                   // Assigned to Node#id, and Node#isModel will also be set true
                 poid: poid,
                 roid: roid,
-                schema: schema,
+                schema: schema,                 // Load the schema that's available for our project
                 scale: [0.001, 0.001, 0.001],   // Scale the model
                 rotation: [-90, 0, 0]           // Rotate the model
             });
@@ -93,7 +107,14 @@ bimServerClient.init(() => {
             model.on("loaded", function() {
                 viewer.cameraFlight.jumpTo(model);
             });
+
+            model.on("error", function (errMsg) {
+                console.error("Loading failed: " + errMsg);
+            });
         });
+
+    }, (error) => {
+         console.log("Error logging in: " + error.message);
     });
 });
 ````
@@ -101,7 +122,6 @@ bimServerClient.init(() => {
 ## Model Representation
 
 Having loaded our model, the BIMServerLoaderPlugin has created an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) with a corresponding [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) loaded from our metadata JSON file.
-
 
 that contains a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for
 each of our model's IFC elements.
@@ -124,12 +144,12 @@ const parent = metaObject.parent; // "2SWZMQPyD9pfT9q87pgXa1"
 
 ### Setting Initial States for IFC Types
 
-When loading metadata, GLTFLoaderPlugin will also by default apply certain
+When loading IFC metadata, BIMServerLoaderPlugin will by default apply certain
 initial states to objects whose types match known standard IFC types. For example,
 setting "IfcSpace" types invisible and unpickable, setting "IfcWindow"
 types blue and transparent, etc.
 
-GLTFLoaderPlugin has a default map of these states, but we can override
+BIMServerLoaderPlugin has a default map of these states, but we can override
 that as needed to apply our own states. In the example below, our map is
 the same as the default, except that we'll set "IfcCovering" types green
 and "IfcDoor" types crimson.
