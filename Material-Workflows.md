@@ -1,6 +1,8 @@
 > ***See also:***
 > * [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) - how to construct scene content
 
+## Introduction
+
 xeokit supports several types of material workflow, from physically-based materials for realism, to non-realistic Phong and Lambertian materials for low memory usage
 and efficient rendering for high-detail models.
 

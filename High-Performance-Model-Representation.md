@@ -1,5 +1,5 @@
 > ***See also:***
-> * [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) - - how to construct scene graphs
+> * [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) - standard scene graph representation
 
 ## Introduction
 
