@@ -1,5 +1,5 @@
 > ***See also:***
-> * [Features](https://github.com/xeolabs/xeokit-sdk/wiki/Features) - what xeokit can do so far
+> * [Features](https://github.com/xeolabs/xeokit-sdk/wiki/Features) - What xeokit can do so far.
 
 [xeolabs](http://xeolabs.com) aims to support high-performance 3D model viewing in the browser through an open source toolkit built on ten years experience visualizing STEM on the Web. [xeokit's](http://xeokit.io) first priority is to load large models quickly and render them interactively, with the minimum memory footprint and best possible GPU performance.
 
