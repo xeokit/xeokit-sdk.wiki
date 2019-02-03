@@ -41,14 +41,14 @@ our demo BIMServer instance running, with a model loaded for project ID ````1310
 
 First, we'll create a [Viewer](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html).
 
-Then we'll initialize a BimServerClient, which is a JSON-RPC client through which we can talk to
+Then we'll create an initialize a BimServerClient, which is a JSON-RPC client through which we can talk to
 BIMServer's service interface.
 
 We'll then add a [BIMServerLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html),
- which we'll configure with the BimServerClient, so that it can download models through a BIMServer WebSocket.
+ which we'll configure with the BimServerClient, through which it will download our model.
 
-Next, we'll log into to our BIMServer through the client, get the latest
- revision number of our project, tthen instruct the BIMServerLoaderPlugin to load that revision.
+Next, we'll log into to our BIMServer through the client, get the number of the latest
+model revision for our project, then instruct the BIMServerLoaderPlugin to load that revision.
 
 Since xeokit's default World "up" direction is +Y, while the model's "up" is +Z, we'll rotate the
 model 90 degrees about the X-axis as we load it. Note that we could also instead configure xeokit to use +Z as "up".
@@ -100,7 +100,8 @@ bimServerClient.init(() => {
                 roid: roid,
                 schema: schema,                 // Load the schema that's available for our project
                 scale: [0.001, 0.001, 0.001],   // Scale the model
-                rotation: [-90, 0, 0]           // Rotate the model
+                rotation: [-90, 0, 0],          // Rotate the model
+                edges: true                     // Emphasise edges
             });
 
             // Fit camera to model when loaded
