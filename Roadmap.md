@@ -4,6 +4,9 @@
 interactively, with the minimum memory footprint and best possible GPU
 performance.
 
+> ***See also:***
+> * [Features](https://github.com/xeolabs/xeokit-sdk/wiki/Features) - what xeokit can do so far
+
 ### Completed goals
 
 Core SDK with enough functionality to start building production apps.
