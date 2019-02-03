@@ -4,8 +4,7 @@
 While xeokit's standard [scene graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) are great for gizmos and medium-sized models,
 their memory and GPU performance doesn't scale up for huge models with millions of objects.
 
-For huge models, we have
-the [PerformanceModel](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) representation,
+For huge models, we have the [PerformanceModel](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) representation,
 which you'll learn about in this user guide.
 
 ## Contents

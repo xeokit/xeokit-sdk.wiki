@@ -1,6 +1,6 @@
 > ***See also:***
 > * [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - loading BIM models from the file system
-> * [High-Performance-Models](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Models) - high-detail scene representation in xeokit
+> * [High-Performance-Model-Representation](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Model-Representation) - high-detail scene representation in xeokit
 > * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - loading models from other formats
 
 ## Introduction

@@ -1,6 +1,6 @@
 > ***See also:***
 > * [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) - details on scene graphs and metadata
-> * [High Performance Models](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Models) - high-performance representations for huge models
+> * [High Performance Models](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Model-Representation) - high-performance representations for huge models
 > * [Viewer Plugins](https://github.com/xeolabs/xeokit-sdk/wiki/Viewer-Plugins) - list of available viewer plugins
 
 ## Introduction
