@@ -1,8 +1,10 @@
 
+> ***See also:***
+> * [Roadmap](https://github.com/xeolabs/xeokit-sdk/wiki/Roadmap) - where we are going
 
 <table style="width:100%; border-width:0;">
     <tr>
-        <td colspan="2"><h3>xeokit Software Development Kit</h3>An extensible open source JavaScript SDK to accelerate the development of Web-based BIM and CAD viewers.<br><br></td>
+        <td colspan="2"><h3>xeokit SDK</h3>An extensible open source JavaScript SDK to accelerate the development of Web-based BIM and CAD viewers.<br><br></td>
     </tr>
     <tr>
         <td nowrap><b>Offline BIM viewing</b></td>
@@ -35,7 +37,7 @@
         <td>A growing library of bundled plugins to accelerate viewer development. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Viewer-Plugins">More info..</a>]</td>
     </tr>
     <tr>
-        <td colspan="2"><h3>xeokit Core 3D Library</h3>xeokit has a complete WebGL-based 3D engine API at its core, designed for large-scale model viewing. Uses WebGL 1 for compatibility across a wide range of devices.<br><br>
+        <td colspan="2"><h3>xeokit 3D Renderer</h3>xeokit has a complete WebGL-based 3D engine API at its core, designed for large-scale model viewing. Uses WebGL 1 for compatibility across a wide range of devices.<br><br>
         </td>
     </tr>
      <tr>
