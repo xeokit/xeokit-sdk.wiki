@@ -1,9 +1,11 @@
-xeokit-sdk can load multiple models from a variety of source formats into the same 3D scene.
-
 > ***See also:***
 > * [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) - details on scene graphs and metadata
 > * [High Performance Models](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Models) - high-performance representations for huge models
 > * [Viewer Plugins](https://github.com/xeolabs/xeokit-sdk/wiki/Viewer-Plugins) - list of available viewer plugins
+
+## Introduction
+
+xeokit-sdk can load multiple models from a variety of source formats into the same 3D scene.
 
 ## Contents
 

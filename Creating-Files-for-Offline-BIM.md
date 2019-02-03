@@ -1,3 +1,8 @@
+> ***See also:***
+> * [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - loading BIM models from the file system
+> * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - loading IFC models from BIMServer
+
+## Introduction
 
 ## Creating a glTF Model
 

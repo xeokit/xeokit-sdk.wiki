@@ -1,3 +1,10 @@
+> ***See also:***
+> * [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - loading BIM models from the file system
+> * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - loading IFC models from BIMServer
+> * [Section Planes](https://github.com/xeolabs/xeokit-sdk/wiki/Section-Planes) - slicing models with section planes to reveal inner structures
+
+## Introduction
+
 BCF is an open standard that enables workflow communications between BIM software
 tools. An XML schema, called Building Collaboration Format (BCF), encodes messages
 that inform one BIM tool of issues found by another.
@@ -7,11 +14,6 @@ can then be loaded by another viewer to examine the issue.
 
 The xeokit-sdk provides a [BCFViewpointsPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html)
 component that saves and loads JSON-encoded viewpoints that conform to the <a href="https://github.com/buildingSMART/BCF-API">BCF Version 2.1</a> specification.
-
-> ***See also:***
-> * [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) - generic details on scene graphs
-> * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - generic details on loading models
-> * [Section Planes](https://github.com/xeolabs/xeokit-sdk/wiki/Section-Planes) - slicing models with section planes to reveal inner structures
 
 ## Contents
 

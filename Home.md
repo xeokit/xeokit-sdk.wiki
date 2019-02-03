@@ -19,7 +19,7 @@ use for non-commercial purposes, with the option to buy a licence for commercial
 
 * [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - how to view models loaded from your server's file system.
 * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - how to view models streamed from BIMServer.
-* [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) - how to construct scene graphs in xeokit.
+* [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) - how to construct scene graphs.
 * [High-Performance Models](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Models) - a lightweight scene representation for high performance model viewing.
 * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - how to import models from various file formats.
 * [BCF Viewpoints](https://github.com/xeolabs/xeokit-sdk/wiki/BCF-Viewpoints) - how to communicate workflow with other BIM tools.

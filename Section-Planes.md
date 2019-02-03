@@ -1,3 +1,6 @@
+> ***See also:***
+* [BCF Viewpoints](https://github.com/xeolabs/xeokit-sdk/wiki/BCF-Viewpoints) - capturing section planes in BCF viewpoints
+
 Use xeokit's [SectionPlanesPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html)
 to create cross-sectional views of models to reveal inner structures.
 

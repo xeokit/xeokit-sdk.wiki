@@ -1,18 +1,19 @@
-[xeokit](http://xeokit.io) allows us to load BIM models with IFC metadata from the file
+> ***See also:***
+> * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - loading IFC models from BIMServer
+> * [High-Performance-Models](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Models) - high-detail scene representation in xeokit
+> * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - loading models from other formats
+
+## Introduction
+
+xeokit allows us to load BIM models with IFC metadata from the file
 system. This has the advantage of not needing to store our models in
 the cloud, which may be useful if privacy and data ownership are concerns.
-
-> ***See also:***
-> * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - generic details on loading models
-> * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - how to load BIM models from BIMServer
-> * [Scene Metadata](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Metadata) - classifying scene content with metadata
 
 ## Contents
 
 - [Example](#example)
-- [Options](#options)
-  * [Setting Initial States for IFC Types](#setting-initial-states-for-ifc-types)
-  * [Masking what IFC Types are Loaded](#masking-what-ifc-types-are-loaded)
+- [Setting Initial States for IFC Types](#setting-initial-states-for-ifc-types)
+- [Masking what IFC Types are Loaded](#masking-what-ifc-types-are-loaded)
 - [Creating the Files](#creating-the-files)
 
 ## Example
@@ -111,9 +112,7 @@ const type = metaObject.type; // "IfcWindow",
 const parent = metaObject.parent; // "2SWZMQPyD9pfT9q87pgXa1"
 ````
 
-## Options
-
-### Setting Initial States for IFC Types
+## Setting Initial States for IFC Types
 
 When loading metadata, GLTFLoaderPlugin will also by default apply certain
 initial states to objects whose types match known standard IFC types. For example,
@@ -167,7 +166,7 @@ const model = gltfLoader.load({
 });
 ````
 
-### Masking what IFC Types are Loaded
+## Masking what IFC Types are Loaded
 
 We can optionally load only those objects that have the specified IFC types. In the example below, we'll load only the objects that represent walls, in order to create a plan view.
 

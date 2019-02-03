@@ -1,3 +1,6 @@
+> ***See also:***
+> * [Roadmap](https://github.com/xeolabs/xeokit-sdk/wiki/Roadmap) - where we are going
+
 The xeogl-sdk [Viewer]() can be extended via a library of bundled plugins.
 
 So far, we have the following plugins:

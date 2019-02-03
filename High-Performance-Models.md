@@ -1,3 +1,6 @@
+> ***See also:***
+> * [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) - - how to construct scene graphs
+
 While xeokit's standard [scene graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) are great for gizmos and medium-sized models,
 their memory and GPU performance doesn't scale up for huge models with millions of objects.
 

@@ -1,3 +1,10 @@
+> ***See also:***
+> * [High Performance Models](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Models) - an alternative high-performance scene representation for huge models
+> * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - loading models from files
+> * [Material Workflows](https://github.com/xeolabs/xeokit-sdk/wiki/Material-Workflows) - physically-based and non-realistic material workflows
+
+## Introduction
+
 In this tutorial you'll learn how to programmatically build a model using
 xeokit's **scene graph**  representation, then classify it with metadata,
 which helps us to navigate it.
@@ -11,10 +18,6 @@ need high-quality rendering, they don't scale up in terms of memory
 and GPU performance for huge CAD and BIM models. For huge models, we have
 the [PerformanceModel](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) representation,
 which you can read about in the tutorial on [High Performance Models](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Models).
-
-> ***See also:***
-> * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - loading models from files
-> * [High Performance Models](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Models) - an alternative high-performance scene representation for huge models
 
 ## Contents
 
