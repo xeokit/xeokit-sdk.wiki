@@ -1,3 +1,4 @@
+
 > ***See also:***
 > * [Roadmap](https://github.com/xeolabs/xeokit-sdk/wiki/Roadmap) - where we are going
 
@@ -36,7 +37,7 @@
         <td>A growing library of bundled plugins to accelerate viewer development. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Viewer-Plugins">More info..</a>]</td>
     </tr>
     <tr>
-        <td colspan="2"><h3>xeokit 3D Renderer</h3>xeokit has a complete WebGL-based 3D engine API at its core, designed for large-scale model viewing. Uses WebGL 1 for compatibility across a wide range of devices.<br><br>
+        <td colspan="2"><h3>xeokit Core 3D Renderer</h3>xeokit has a complete WebGL-based 3D engine API at its core, designed for large-scale model viewing. Uses WebGL 1 for compatibility across a wide range of devices.<br><br>
         </td>
     </tr>
      <tr>
@@ -45,6 +46,10 @@
                 sources and formats. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs">More info..</a>]
             </td>
         </tr>
+         <tr>
+             <td nowrap><b>High-detail rendering</b></td>
+                    <td>High-performance model representation for huge models. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Model-Representation">More info..</a>]</td>
+                </tr>
     <tr>
         <td nowrap><b>Physically-based materials</b></td>
         <td>Physically-based rendering for realistic previews. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Material-Workflows">More info..</a>]</td>
@@ -68,10 +73,6 @@
     <tr>
         <td nowrap><b>Low memory footprint</b></td>
         <td>GPU-resident geometry types to reduce browser memory footprint; automatic geometry compression. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Geometry">More info..</a>]</td>
-    </tr>
-    <tr>
-        <td nowrap><b>Efficient rendering</b></td>
-        <td>Optimized rendering for huge models, using state-sorting, geometry batching and instancing.</td>
     </tr>
     <tr>
         <td nowrap><b>Picking</b></td>

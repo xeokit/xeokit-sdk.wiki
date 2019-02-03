@@ -1,6 +1,6 @@
 > ***See also:***
 > * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - loading IFC models from BIMServer
-> * [High-Performance-Model-Representation](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Model-Representation) - high-detail scene representation in xeokit
+> * [High-Performance-Model-Representation](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Model-Representation) - high performance scene representation for huge models
 > * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - loading models from other formats
 
 ## Introduction
