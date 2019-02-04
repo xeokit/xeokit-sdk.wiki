@@ -14,7 +14,8 @@ and extended to focus more efficiently on large-scale model visualization.
 
 ## What's the license?
 
-GPL V3 - See [License](https://github.com/xeolabs/xeokit-sdk/wiki/License).
+The SDK is released under a [GPL V3](https://github.com/xeolabs/xeokit.io/wiki/License) dual-license, which allows free
+use for non-commercial purposes, with the option to buy a licence for commercial use.
 
 ## What can I expect from xeokit in future?
 

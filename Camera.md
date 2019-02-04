@@ -1,6 +1,8 @@
 > ***See also:***
 > * [BCF Viewpoints](https://github.com/xeolabs/xeokit-sdk/wiki/BCF-Viewpoints) - capturing camera positions in BCF viewpoints
 
+## Introduction
+
 Each xeokit [Scene](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html) has
 a [Camera](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/camera/Camera.js~Camera.html) that
 can be dynamically animated and switched between different projection types.

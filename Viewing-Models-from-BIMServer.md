@@ -5,7 +5,7 @@
 
 ## Introduction
 
-Use xeokit's [BIMServerLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) to load models from [BIMserver 1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120).
+In this tutorial we'll use xeokit's [BIMServerLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) to load models from [BIMserver 1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120).
 
 This plugin can load multiple models into the same scene.  For each model the plugin
 creates a tree of {@link Entity}s within its {@link Viewer}'s {@link Scene},
