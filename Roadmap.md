@@ -12,7 +12,7 @@ Core SDK with enough functionality to start building production apps.
 - [x] Load glTF with IFC metadata
 - [x] Load models from BIMServer
 - [x] BCF viewpoints
-- [x]  [Feb 2019]  Release [v0.1.0-beta](https://github.com/xeolabs/xeokit-sdk/releases/tag/v0.1.0)
+- [x] [Feb 2019]  Release [v0.1.0-beta](https://github.com/xeolabs/xeokit-sdk/releases/tag/v0.1.0)
 
 ### Immediate goals
 
@@ -20,8 +20,9 @@ Scale up performance, faster loading, more plugins.
 
 - [ ] Load Draco-compressed geometry from glTF
 - [ ] Load compressed geometry from BIMSurfer
+- [ ] 2D plan view navigation plugin
+- [ ] WebVR plugin
 - [ ] Shadows
-- [ ] Support WebVR
 - [ ] Solid cross sections
 - [ ] Migrate to TypeScript
 - [ ] Open source funding
