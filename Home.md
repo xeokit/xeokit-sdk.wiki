@@ -1,6 +1,4 @@
-[xeokit](http://xeokit.io) is a software development kit from [xeolabs](http://xeolabs.com) for rendering BIM and engineering models in the browser.
-
-Load models with IFC metadata from a range of sources including glTF and BIMServer. Render large numbers of objects interactively using a WebGL-based 3D renderer designed for large scale model visualization.
+[xeokit](http://xeokit.io) is a software development kit from [xeolabs](http://xeolabs.com) for viewing large 3D BIM and engineering models in the browser.
 
 The SDK is released under a [GPL V3](https://github.com/xeolabs/xeokit.io/wiki/License) dual-license, which allows free
 use for non-commercial purposes, with the option to buy a licence for commercial use.
