@@ -48,8 +48,8 @@ picked and clipped, and has its own World-space boundary.
 
 As mentioned earlier, xeokit provides an alternative method to build scene content via its
 [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html)
-component, which also represents its model and objects as [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) types. Though these two
-representations implement the inner workins of their scene representations differently,
+component, which also represents its model and objects as [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) types. Although these two
+representations implement the inner workings of their scene representations differently,
 the Entity type provides us with an abstract interface through which we
 can treat content uniformly.
 

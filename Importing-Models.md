@@ -7,6 +7,13 @@
 
 xeokit-sdk can load multiple models from a variety of source formats into the same 3D scene.
 
+Source formats (so far) include glTF, OBJ, STL, 3DXML
+and BIMServer. Regardless of where models were loaded from, xeokit exposes
+their objects via an abstract interface through which we can access them uniformly.
+
+In this tutorial, you'll load two models from different formats into the
+same scene, then update rendering states on a couple of their objects.
+
 ## Contents
 
 - [Example](#example)
@@ -97,6 +104,24 @@ const carWheelObject = viewer.scene.objects["3yjlObltnCpO3ehdiY7mcZ"];
 const houseWindowObject = viewer.scene.objects["3yjlObltnCpO3ehdiY7mcZ"];
 ````
 
+Just to get a taste of what we can do with our objects, let's hide the car wheel and highlight the window:
+
+````javascript
+carWheelObject.visible = false;
+houseWindowObject.highlighted = false;
+````
+
+Let's get the 3D boundary of the window:
+
+````javascript
+const aabb = houseWindowObject.aabb; // [xmin,ymin,zmin,xmax,ymax,zmax]
+````
+
+Let's fly the camera to look at the window:
+
+````javascript
+viewer.cameraFlight.flyTo(window);
+````
 
 ## Destroying a model
 

@@ -7,7 +7,7 @@
 
 In this tutorial we'll use xeokit's [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) to load BIM models with IFC metadata from the file system.
 
-This gives us theadvantage of not having to store our models in the cloud, which may be useful if privacy and data ownership are concerns.
+This gives us the advantage of not having to store our models in the cloud, which may be useful if privacy and data ownership are concerns.
 
 We'll provide our model as a glTF file containing geometry for each element, along with a JSON file containing IFC metadata for each element.
 

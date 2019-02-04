@@ -3,8 +3,11 @@
 
 ## Introduction
 
-Use xeokit's [SectionPlanesPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html)
+In this tutorial you'll learn how to use xeokit's [SectionPlanesPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html)
 to create cross-sectional views of models to reveal inner structures.
+
+xeokit lets us create an unlimited number of section planes. We can also
+dynamically update them, as well as save and load them with BCF viewpoints.
 
 ## Example
 
@@ -65,9 +68,27 @@ We can get the [SectionPlanes](https://xeokit.github.io/xeokit-sdk/docs/class/sr
 
 ```` javascript
 const sectionPlane1 = viewer.scene.sectionPlanes["mySectionPlane1"];
+````
 
+We can also dynamically update them:
+
+```` javascript
 sectionPlane1.pos = [0, 10, 0];
 sectionPlane1.dir = [1.0, 0.5, 0.5];
+````
+
+## Selective Clipping
+
+Each [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) within our model allows us to set whether or not it is
+clipped by [SectionPlanes](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/sectionPlane/SectionPlane.js~SectionPlane.html).
+
+Let's set one of the windows in our house unclippable, so that even if we
+clip away all the objects around it, the window will remain visible:
+
+````javascript
+const houseWindowObject = viewer.scene.objects["3yjlObltnCpO3ehdiY7mcZ"];
+
+houseWindow.object.clippable = false;
 ````
 
 Destroy a SectionPlane like this:

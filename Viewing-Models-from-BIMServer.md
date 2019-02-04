@@ -12,12 +12,9 @@ creates a tree of {@link Entity}s within its {@link Viewer}'s {@link Scene},
 in which the root {@link Entity} represents the model and the
 sub-{@link Entity}s represent objects.
 
-
 The root {@link Entity} will have {@link Entity#isModel} set ````true```` and will be registered by {@link Entity#id} in {@link Scene#models}.
                                                            * * Each sub-{@link Entity} that represents an object will have {@link Entity#isObject} set ````true```` and will be registered by {@link Entity#id} in {@link Scene#objects}.
                                                            * * When loading a model, we can specify a World-space transformation to position and orient it, along with initial rendering states to recursively apply to the Entity tree.
-                                                           *
-
 
 ## Contents
 
@@ -43,8 +40,7 @@ our demo BIMServer instance running, with a model loaded for project ID ````1310
 
 First, we'll create a [Viewer](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html).
 
-Then we'll create an initialize a BimServerClient, which is a JSON-RPC client through which we can talk to
-BIMServer's service interface.
+Then we'll create an initialize a BimServerClient, which is a JSON-RPC client through which we can talk to BIMServer's service interface.
 
 We'll then add a [BIMServerLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html),
  which we'll configure with the BimServerClient, through which it will download our model.
