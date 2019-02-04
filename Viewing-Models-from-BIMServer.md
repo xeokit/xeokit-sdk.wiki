@@ -5,7 +5,7 @@
 
 ## Introduction
 
-In this tutorial we'll use xeokit's [BIMServerLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) to load models from [BIMserver 1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120).
+In this tutorial we'll use xeokit's [BIMServerLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) to load models from [BIMserver 1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120).
 
 This plugin can load multiple models into the same scene.  For each model the plugin
 creates a tree of {@link Entity}s within its {@link Viewer}'s {@link Scene},
@@ -30,9 +30,9 @@ The root {@link Entity} will have {@link Entity#isModel} set ````true```` and wi
 
 ## Example
 
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMServer_Schependomlaan).
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMServer_Schependomlaan).
 
-[![](http://xeokit.io/img/docs/BIMServerLoaderPlugin/bimserver-schependomlaan.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMServer_Schependomlaan)
+[![](http://xeokit.io/img/docs/BIMServerLoaderPlugin/bimserver-schependomlaan.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMServer_Schependomlaan)
 
 The code snippets below show how it's done.
 
@@ -41,12 +41,12 @@ The code snippets below show how it's done.
 Let's load the latest revision of a project from BIMSserver. We'll assume that we have
 our demo BIMServer instance running, with a model loaded for project ID ````131073````, and a user who is authorized to download that project.
 
-First, we'll create a [Viewer](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html).
+First, we'll create a [Viewer](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html).
 
 Then we'll create an initialize a BimServerClient, which is a JSON-RPC client through which we can talk to
 BIMServer's service interface.
 
-We'll then add a [BIMServerLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html),
+We'll then add a [BIMServerLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html),
  which we'll configure with the BimServerClient, through which it will download our model.
 
 Next, we'll log into to our BIMServer through the client, get the number of the latest
@@ -124,9 +124,9 @@ bimServerClient.init(() => {
 
 ## Model Representation
 
-Having loaded our model, the BIMServerLoaderPlugin has created an [Entity](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) with a corresponding [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) loaded from our metadata JSON file.
+Having loaded our model, the BIMServerLoaderPlugin has created an [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) with a corresponding [MetaModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) loaded from our metadata JSON file.
 
-that contains a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for
+that contains a [MetaObject](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for
 each of our model's IFC elements.
 
 We can then get metadata on each element like this:
@@ -157,9 +157,9 @@ that as needed to apply our own states. In the example below, our map is
 the same as the default, except that we'll set "IfcCovering" types green
 and "IfcDoor" types crimson.
 
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_objectDefaults).
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_objectDefaults).
 
-[![](http://xeokit.io/img/docs/BIMServerLoaderPlugin/objectDefaults.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMServer_objectDefaults)
+[![](http://xeokit.io/img/docs/BIMServerLoaderPlugin/objectDefaults.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMServer_objectDefaults)
 
 
 ````javascript

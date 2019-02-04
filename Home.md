@@ -9,8 +9,8 @@ use for non-commercial purposes, with the option to buy a licence for commercial
 
 * [Features](https://github.com/xeolabs/xeokit-sdk/wiki/Features) - overview of xeokit SDK capabilities.
 * [Viewer Plugins](https://github.com/xeolabs/xeokit-sdk/wiki/Viewer-Plugins) - details on bundled viewer plugins.
-* [Examples](http://xeolabs.com/xeokit-sdk/examples/) - live demos.
-* [API Documentation](http://xeolabs.com/xeokit-sdk/docs/) - developer documentation.
+* [Examples](https://xeokit.github.io/xeokit-sdk/examples/) - live demos.
+* [API Documentation](https://xeokit.github.io/xeokit-sdk/docs/) - developer documentation.
 * [Roadmap](https://github.com/xeolabs/xeokit-sdk/wiki/Roadmap) - where we are going.
 
 ## User Guides

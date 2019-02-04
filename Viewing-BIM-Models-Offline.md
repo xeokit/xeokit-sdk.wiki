@@ -5,7 +5,7 @@
 
 ## Introduction
 
-In this tutorial we'll use xeokit's [GLTFLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) to load BIM models with IFC metadata from the file system.
+In this tutorial we'll use xeokit's [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) to load BIM models with IFC metadata from the file system.
 
 This gives us theadvantage of not having to store our models in the cloud, which may be useful if privacy and data ownership are concerns.
 
@@ -22,9 +22,9 @@ xeokit agnostic of how these files are generated, since that can be done by any 
 
 ## Example
 
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter).
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter).
 
-[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/conferenceCenter.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter)
+[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/conferenceCenter.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter)
 
 ## Loading a Model
 
@@ -33,8 +33,8 @@ We load our IFC model from two files:
 * a JSON file containing metadata about each IFC element, and
 * a [glTF](https://www.khronos.org/gltf/) file containing objects with IDs matching the elements in the IFC JSON.
 
-The code snippets below show how it's done. We'll create a [Viewer](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html), to which
-we'll add a [GLTFLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html), with which we'll load our model:
+The code snippets below show how it's done. We'll create a [Viewer](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html), to which
+we'll add a [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html), with which we'll load our model:
 
 ````javascript
 import {Viewer} from "./../src/viewer/Viewer.js";
@@ -64,12 +64,12 @@ model.on("loaded", function() {
 
 ## Accessing Objects
 
-After loading, the GLTFLoaderPlugin has created [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) to represent our model
+After loading, the GLTFLoaderPlugin has created [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) to represent our model
 and its objects, which we can find by ID.
 
 Through the Entity's, we can control the objects, updating their visibilities, enabling effects, querying boundaries, and so on.
 
-We can find our model and object [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) like this:
+We can find our model and object [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) like this:
 
 ````javascript
 const theModel = viewer.scene.models["myModel"];
@@ -100,7 +100,7 @@ viewer.cameraFlight.flyTo(theObject);
 
 ## Getting Metadata
 
-The plugin has also created a [MetaModel](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) that provides IFC metadata for our model, along with with a [MetaObject](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for each object.
+The plugin has also created a [MetaModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) that provides IFC metadata for our model, along with with a [MetaObject](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for each object.
 
 We can get IFC metadata for the model and its objects like this:
 
@@ -127,9 +127,9 @@ GLTFLoaderPlugin has a default map of these states, but we can override
 that as needed to apply our own states. In the example below, our map is
 the same as the default, except that we'll set "IfcWall" types purple.
 
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_objectDefaults).
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_objectDefaults).
 
-[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/objectDefaults.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_objectDefaults)
+[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/objectDefaults.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_objectDefaults)
 
 
 ````javascript
@@ -174,9 +174,9 @@ const model = gltfLoader.load({
 
 We can optionally load only those objects that have the specified IFC types. In the example below, we'll load only the objects that represent walls, in order to create a plan view.
 
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_includeTypes_PlanView).
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_includeTypes_PlanView).
 
-[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/planView.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_includeTypes_PlanView)
+[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/planView.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_includeTypes_PlanView)
 
 
 ````javascript

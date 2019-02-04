@@ -15,17 +15,17 @@ xeokit-sdk can load multiple models from a variety of source formats into the sa
 
 ## Example
 
-In the example below, we'll use a [GLTFLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html)
-to load the Schependomlaan house model and a [OBJLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/OBJLoaderPlugin/OBJLoaderPlugin.js~OBJLoaderPlugin.html)
+In the example below, we'll use a [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html)
+to load the Schependomlaan house model and a [OBJLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/OBJLoaderPlugin/OBJLoaderPlugin.js~OBJLoaderPlugin.html)
 to load a model of a car.
 
-We'll also add a [Mesh](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html)
-to represent the green ground plane, which gets a plane-shaped [Geometry](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/geometry/Geometry.js~Geometry.html)
-created by a [buildPlaneGeometry](http://xeolabs.com/xeokit-sdk/docs/function/index.html#static-function-buildPlaneGeometry) builder function.
+We'll also add a [Mesh](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html)
+to represent the green ground plane, which gets a plane-shaped [Geometry](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/geometry/Geometry.js~Geometry.html)
+created by a [buildPlaneGeometry](https://xeokit.github.io/xeokit-sdk/docs/function/index.html#static-function-buildPlaneGeometry) builder function.
 
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#loading_MultipleModels).
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#loading_MultipleModels).
 
-[![](http://xeokit.io/img/docs/sceneGraphWithModels.png)](http://xeolabs.com/xeokit-sdk/examples/#loading_MultipleModels)
+[![](http://xeokit.io/img/docs/sceneGraphWithModels.png)](https://xeokit.github.io/xeokit-sdk/examples/#loading_MultipleModels)
 
 
 ```` JavaScript
@@ -82,8 +82,8 @@ const ground =  new Mesh(viewer.scene, {
 
 ## Finding Models and Objects by ID
 
-[GLTFLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) and [OBJLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/OBJLoaderPlugin/OBJLoaderPlugin.js~OBJLoaderPlugin.html) each created [Entities](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)
-within the Viewer's [Scene](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html) to represent the models and their objects.
+[GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) and [OBJLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/OBJLoaderPlugin/OBJLoaderPlugin.js~OBJLoaderPlugin.html) each created [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)
+within the Viewer's [Scene](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html) to represent the models and their objects.
 
 Each model is loaded with ````isModel:true```` so is represented by an Entity registered in ````viewer.scene.models````, while each model object is represented by an Entity registered in ````viewer.scene.objects````.
 

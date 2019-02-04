@@ -29,17 +29,17 @@ while specular-glossiness is best for rendering dielectric materials, such as gl
 and plastic. In practice, however, metallic-roughness is usually expressive enough
 for all purposes.
 
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#materials_MetallicMaterial) of xeokit's physically-based *metallic* material workflow.
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#materials_MetallicMaterial) of xeokit's physically-based *metallic* material workflow.
 
-[![](http://xeokit.io/img/pbr300x200.png)](http://xeolabs.com/xeokit-sdk/examples/#materials_MetallicMaterial)
+[![](http://xeokit.io/img/pbr300x200.png)](https://xeokit.github.io/xeokit-sdk/examples/#materials_MetallicMaterial)
 
 At the lowest level within the SDK, xeokit's 3D engine supports these workflows with
-its [MetallicMaterial](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/materials/MetallicMaterial.js~MetallicMaterial.html) and
-[SpecularcMaterial](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/materials/SpecularMaterial.js~SpecularMaterial.html)
+its [MetallicMaterial](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/materials/MetallicMaterial.js~MetallicMaterial.html) and
+[SpecularcMaterial](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/materials/SpecularMaterial.js~SpecularMaterial.html)
 components.
 
 At a higher level, xeokit loads glTF 2.0 models containing these workflows via
-its [GLTFLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html).
+its [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html).
 
 ## Non-Realistic Materials
 
@@ -54,14 +54,14 @@ smoothly-shaded surfaces or textures, xeokit supports the non-realistic
 Blinn/Phong rendering model.
 
 At the lowest level within the SDK, xeokit's 3D engine supports Blinn/Phong
-with its [PhongMaterial](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/materials/PhongMaterial.js~PhongMaterial.html)
+with its [PhongMaterial](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/materials/PhongMaterial.js~PhongMaterial.html)
 component, while at a higher level most of its model loading plugins
 support Blinn/Phong either by default, or as specified by the model data.
 
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#loading_OBJ_SportsCar) of a
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#loading_OBJ_SportsCar) of a
 CAD model with Blinn/Phong materials.
 
-[![](http://xeokit.io/img/docs/OBJLoaderPlugin/sportscarUnexploded.png)](http://xeolabs.com/xeokit-sdk/examples/#loading_OBJ_SportsCar)
+[![](http://xeokit.io/img/docs/OBJLoaderPlugin/sportscarUnexploded.png)](https://xeokit.github.io/xeokit-sdk/examples/#loading_OBJ_SportsCar)
 
 ### Lambertian Materials
 
@@ -73,25 +73,25 @@ for each material, a Lambertian material has only an RGBA color. These use less 
 and a very simple shader within xeogl's core 3D engine.
 
 At the lowest level within the SDK, xeokit's 3D engine supports Lambertian
-materials with its [LambertMaterial](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/materials/LambertMaterial.js~LambertMaterial.html)
+materials with its [LambertMaterial](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/materials/LambertMaterial.js~LambertMaterial.html)
 component, while at the higher level most of its model loading plugins are able to
 override the materials specified by model data with Lambert materials.
 
-Click the image below for a [live demo](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan) of a
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_Schependomlaan) of a
 BIM model with Lambertian materials.
 
-[![](http://xeokit.io/img/docs/BIMServerLoaderPlugin/schependomlaan.png)](http://xeolabs.com/xeokit-sdk/examples/#BIMOffline_Schependomlaan)
+[![](http://xeokit.io/img/docs/BIMServerLoaderPlugin/schependomlaan.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_Schependomlaan)
 
 
 ## Replacing Model Materials with LambertMaterials
 
 When models have many objects, and we only care about what they represent
 in terms of structure, we can optionally replace their
-materials with [LambertMaterials](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/materials/LambertMaterial.js~LambertMaterial.html)
+materials with [LambertMaterials](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/materials/LambertMaterial.js~LambertMaterial.html)
 as we load them, in order to save memory and render them more efficiently.
 
 Here's a portion of the example from [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models), this time
-with materials replaced by [LambertMaterials](http://xeolabs.com/xeokit-sdk/docs/class/src/scene/materials/LambertMaterial.js~LambertMaterial.html):
+with materials replaced by [LambertMaterials](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/materials/LambertMaterial.js~LambertMaterial.html):
 
 ```` JavaScript
 import {Viewer} from "../src/viewer/Viewer.js";
