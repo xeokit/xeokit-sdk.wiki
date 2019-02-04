@@ -5,11 +5,13 @@
 
 ## Introduction
 
-xeokit enables us to load BIM models with IFC metadata from the file
-system. This has the advantage of not needing to store our models in
-the cloud, which may be useful if privacy and data ownership are concerns.
+In this tutorial we'll use xeokit's [GLTFLoaderPlugin](http://xeolabs.com/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) to load BIM models with IFC metadata from the file system.
 
-We provide a model as a glTF file containing geometry for each element, along with a JSON file containing IFC metadata for each element. xeokit doesn't care where how these files are generated, since that can be done by any proprietary pipeline, but for the purpose of demonstrating xeokit, I used a set of open source tools to generate them from IFC STEP files, which I'll describe here.
+This gives us theadvantage of not having to store our models in the cloud, which may be useful if privacy and data ownership are concerns.
+
+We'll provide our model as a glTF file containing geometry for each element, along with a JSON file containing IFC metadata for each element.
+
+xeokit agnostic of how these files are generated, since that can be done by any proprietary pipeline, but for the purpose of demonstrating xeokit, I used a set of open source tools to generate them from IFC STEP files, which I'll describe at the end of this tutorial.
 
 ## Contents
 
