@@ -5,16 +5,9 @@
 
 ## Introduction
 
-In this tutorial we'll use xeokit's [BIMServerLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) to load models from [BIMserver 1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120).
+In this tutorial you'll learn how to use xeokit's [BIMServerLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) to load models from [BIMserver 1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120).
 
-This plugin can load multiple models into the same scene.  For each model the plugin
-creates a tree of {@link Entity}s within its {@link Viewer}'s {@link Scene},
-in which the root {@link Entity} represents the model and the
-sub-{@link Entity}s represent objects.
-
-The root {@link Entity} will have {@link Entity#isModel} set ````true```` and will be registered by {@link Entity#id} in {@link Scene#models}.
-                                                           * * Each sub-{@link Entity} that represents an object will have {@link Entity#isObject} set ````true```` and will be registered by {@link Entity#id} in {@link Scene#objects}.
-                                                           * * When loading a model, we can specify a World-space transformation to position and orient it, along with initial rendering states to recursively apply to the Entity tree.
+You'll also learn how to use IFC types to selectively load portions of models and set the initial appearance of objects.
 
 ## Contents
 
@@ -35,7 +28,7 @@ The code snippets below show how it's done.
 
 ## Loading the Model
 
-Let's load the latest revision of a project from BIMSserver. We'll assume that we have
+Let's load the latest revision of a project from BIMServer. We'll assume that we have
 our demo BIMServer instance running, with a model loaded for project ID ````131073````, and a user who is authorized to download that project.
 
 First, we'll create a [Viewer](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html).
@@ -57,9 +50,11 @@ import {BIMServerLoaderPlugin} from "./../src/viewer/plugins/BIMServerLoaderPlug
 import BimServerClient from "./../src/viewer/utils/BIMServerClient/bimserverclient.js";
 
 const bimServerAddress = "https://xeokit.cleverapps.io/";
-const username = "lindsay@biodigital.com";
-const password = "password";
-const poid = 131073;
+
+const username = "kevin.flynn@en.com";
+const password = "secretPassword";
+
+const poid = 196609;
 
 // Create a Viewer
 const viewer = new Viewer({
