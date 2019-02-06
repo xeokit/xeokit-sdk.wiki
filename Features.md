@@ -71,10 +71,6 @@
         <td>Point and directional lights, light maps, reflection maps and skyboxes. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Lights">More info..</a>]</td>
     </tr>
     <tr>
-        <td nowrap><b>Low memory footprint</b></td>
-        <td>GPU-resident geometry types to reduce browser memory footprint; automatic geometry compression. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Geometry">More info..</a>]</td>
-    </tr>
-    <tr>
         <td nowrap><b>Picking</b></td>
         <td>Pick objects and surfaces with pointers and rays.</td>
     </tr>
