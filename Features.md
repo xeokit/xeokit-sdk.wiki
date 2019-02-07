@@ -12,11 +12,11 @@
     </tr>
     <tr>
         <td nowrap><b>Load models from BIMServer</b></td>
-        <td>View BIM models loaded from the leading open source IFC file server. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer">More info..</a>]</td>
+        <td>View BIM models loaded from BIMServer. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer">More info..</a>]</td>
     </tr>
     <tr>
         <td nowrap><b>Import multiple formats</b></td>
-        <td>Load multiple models into the same 3D scene, from various source formats, including glTF, OBJ, 3DXML, STL,
+        <td>Load multiple models into the same 3D scene, from source formats including glTF, OBJ, 3DXML, STL,
             3DS and BIMServer. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models">More info..</a>]
         </td>
     </tr>
@@ -37,13 +37,12 @@
         <td>A growing library of bundled plugins to accelerate viewer development. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Viewer-Plugins">More info..</a>]</td>
     </tr>
     <tr>
-        <td colspan="2"><h3>xeokit Core 3D Renderer</h3>xeokit has a complete WebGL-based 3D engine API at its core, designed for large-scale model viewing. Uses WebGL 1 for compatibility across a wide range of devices.<br><br>
+        <td colspan="2"><h3>xeokit Core 3D Renderer</h3>A complete WebGL-based 3D library at the core, capable of rendering high-detail models and quality previews.<br><br>
         </td>
     </tr>
      <tr>
             <td nowrap><b>3D Scene graph</b></td>
-            <td>Scene graph with dynamic transform and bounding volume hierarchy. Can contain models loaded from multiple
-                sources and formats. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs">More info..</a>]
+            <td>Scene graph with dynamic transforms and bounding volume hierarchies. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs">More info..</a>]
             </td>
         </tr>
          <tr>
@@ -68,10 +67,10 @@
     </tr>
     <tr>
         <td nowrap><b>Dynamic light sources</b></td>
-        <td>Point and directional lights, light maps, reflection maps and skyboxes. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Lights">More info..</a>]</td>
+        <td>Positional and directional lights, light maps, reflection maps and skyboxes. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Lights">More info..</a>]</td>
     </tr>
     <tr>
         <td nowrap><b>Picking</b></td>
-        <td>Pick objects and surfaces with pointers and rays.</td>
+        <td>Interactively pick objects and surfaces with pointers and rays. Get metadata on picked objects.</td>
     </tr>
 </table>
