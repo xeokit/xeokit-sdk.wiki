@@ -12,7 +12,7 @@ Core SDK with enough functionality to start building production apps.
 - [x] Load glTF with IFC metadata
 - [x] Load models from BIMServer
 - [x] BCF viewpoints
-- [x] [Feb 2019]  Release [v0.1.0-beta](https://github.com/xeolabs/xeokit-sdk/releases/tag/v0.1.0)
+- [x] [Feb 2019]  Release [v0.1.2-beta](https://github.com/xeokit/xeokit-sdk/releases)
 
 ### Immediate goals
 
