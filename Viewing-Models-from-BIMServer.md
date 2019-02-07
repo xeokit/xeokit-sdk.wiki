@@ -12,9 +12,10 @@ You'll also learn how to use IFC types to selectively load portions of models an
 ## Contents
 
 - [Example](#example)
-- [Options](#options)
-  * [Setting Initial States for IFC Types](#setting-initial-states-for-ifc-types)
-  * [Masking what IFC Types are Loaded](#masking-what-ifc-types-are-loaded)
+- [Loading the Model](#loading-the-model)
+- [Model Representation](#model-representation)
+- [Setting Initial States for IFC Types](#setting-initial-states-for-ifc-types)
+- [Masking what IFC Types are Loaded](#masking-what-ifc-types-are-loaded)
 - [BIMServer Instance](#bimserver-instance)
 - [BIMServerClient](#bimserverclient)
 
@@ -134,9 +135,7 @@ const type = metaObject.type; // "IfcWindow",
 const parent = metaObject.parent; // "2SWZMQPyD9pfT9q87pgXa1"
 ````
 
-## Options
-
-### Setting Initial States for IFC Types
+## Setting Initial States for IFC Types
 
 When loading IFC metadata, BIMServerLoaderPlugin will by default apply certain
 initial states to objects whose types match known standard IFC types. For example,
@@ -177,7 +176,7 @@ const model = gltfLoader.load({
 });
 ````
 
-### Masking what IFC Types are Loaded
+## Masking what IFC Types are Loaded
 
 In development.
 
