@@ -30,7 +30,7 @@ The code snippets below show how it's done.
 ## Loading the Model
 
 Let's load the latest revision of a project from BIMServer. We'll assume that we have
-our demo BIMServer instance running, with a model loaded for project ID ````131073````, and a user who is authorized to download that project.
+our demo BIMServer instance running, with a model loaded for project ID ````196609````, and a user who is authorized to download that project.
 
 First, we'll create a [Viewer](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html).
 
