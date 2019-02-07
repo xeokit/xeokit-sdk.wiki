@@ -7,6 +7,11 @@ While xeokit's standard [scene graph](https://github.com/xeolabs/xeokit-sdk/wiki
 
 For huge models, we have the [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) representation, which is optimized to pack large amounts of geometry into memory and render it efficiently using WebGL.
 
+PerformanceModel is the default representation loaded by
+[GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) and [BIMServerLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html).
+
+In this tutorial you'll learn how to use PerformanceModel to create high-detail content programmatically.
+
 ## Contents
 
 - [PerformanceModel](#performancemodel)
