@@ -3,20 +3,15 @@
 
 ## Introduction
 
-While xeokit's standard [scene graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) are great for gizmos and medium-sized models,
-their memory and GPU performance doesn't scale up for huge models with millions of objects.
+While xeokit's standard [scene graph](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) is great for gizmos and medium-sized models, it doesn't scale up to millions of objects in terms of memory and rendering efficiency.
 
-For huge models, we have the [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) representation, which uses a number of optimizations to pack large amounts of geometry into memory and render
-them efficiently using WebGL V1.
-
-In this tutorial, you'll learn how to use the PerformanceModel representation to construct scene content that will
-render efficiently while using the minimum amount of memory.
+For huge models, we have the [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) representation, which is optimized to pack large amounts of geometry into memory and render it efficiently using WebGL.
 
 ## Contents
 
 - [PerformanceModel](#performancemodel)
-    + [GPU-Resident Geometry](#gpu-resident-geometry)
-    + [Picking](#picking)
+- [GPU-Resident Geometry](#gpu-resident-geometry)
+- [Picking](#picking)
 - [Example 1: Geometry Instancing](#example-1--geometry-instancing)
 - [Finalizing a PerformanceModel](#finalizing-a-performancemodel)
 - [Finding Entities](#finding-entities)
@@ -27,20 +22,18 @@ render efficiently while using the minimum amount of memory.
 
 ## PerformanceModel
 
-Internally, PerformanceModel uses two high-performance rendering techniques:
+PerformanceModel uses two rendering techniques internally:
 
- 1. **Geometry batching** to render unique geometries, combining those
-into a single set of WebGL buffers that render in one draw call, and
- 2. **geometry instancing** for geometries that are shared by multiple meshes, rendering all instances of each shared geometry in one
-draw call.
+ 1. *Geometry batching* for unique geometries, combining those into a single WebGL geometry buffer, to render in one draw call, and
+ 2. *geometry instancing* for geometries that are shared by multiple meshes, rendering all instances of each shared geometry in one draw call.
 
 These techniques come with certain limitations:
 
-* **Non-realistic rendering** - while scene graphs can use xeokit's full set of material workflows, PerformanceModel uses simple Lambertian shading without textures.
-* **Static transforms** - transforms within a PerformanceModel are static and cannot be dynamically
+* Non-realistic rendering - while scene graphs can use xeokit's full set of material workflows, PerformanceModel uses simple Lambertian shading without textures.
+* Static transforms - transforms within a PerformanceModel are static and cannot be dynamically
 translated, rotated and scaled the way [Node](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)s and
 [Mesh](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html)es in scene graphs can.
-* **Immutable model representation** - while scene graph [Node](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)s and
+* Immutable model representation - while scene graph [Node](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)s and
 [Mesh](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html)es can be dynamically plugged together, PerformanceModel is immutable,
 since it packs its geometries into buffers and instanced arrays.
 
@@ -56,13 +49,12 @@ individually shown, hidden, selected, highlighted, ghosted, culled, picked and c
  * Each [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) has one or more meshes that define its shape.
  * Each mesh has either its own unique geometry, or shares a geometry with other meshes.
 
-
-#### GPU-Resident Geometry
+## GPU-Resident Geometry
 
 For a low memory footprint, PerformanceModel stores its geometries in GPU memory only, compressed (quantized) as integers. Unfortunately, GPU-resident geometry is
 not readable by JavaScript.
 
-#### Picking
+## Picking
 
 PerformanceModel supports picking of individual [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html),
 but does not yet support picking of 3D positions on their surfaces, the way [Mesh](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html)es
