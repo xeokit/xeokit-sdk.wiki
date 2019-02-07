@@ -36,9 +36,12 @@ Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/exam
 
 ````javascript
 import {Viewer} from "../src/viewer/Viewer.js";
-import {GLTFLoaderPlugin} from "../src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js";
-import {SectionPlanesPlugin} from "../src/viewer/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js";
-import {BCFViewpointsPlugin} from "../src/viewer/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js";
+import {GLTFLoaderPlugin} from
+    "../src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js";
+import {SectionPlanesPlugin} from
+    "../src/viewer/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js";
+import {BCFViewpointsPlugin} from
+    "../src/viewer/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js";
 
 const viewer = new Viewer({
     canvasId: "myCanvas",
@@ -99,7 +102,6 @@ projections, but in xeokit it's in the same position),
 we created with our [SectionPlanesPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html),
 * the visibility and selection status of all the [Nodes](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) in the scene that represent objects (see [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) for how Nodes can be objects), and
 * a data URI containing a PNG snapshot of the canvas.
-
 
 ````json
 {
@@ -177,7 +179,6 @@ same Schependomlaan house model into it as before.
 
 Note that our second view does not need a [SectionPlanesPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html)
 because the BCFViewpointsPlugin will recreate the [SectionPlane](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/sectionPlane/SectionPlane.js~SectionPlane.html) directly.
-
 
 ````javascript
 import {Viewer} from "../src/viewer/Viewer.js";
