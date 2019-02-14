@@ -85,17 +85,17 @@ theModel.visibility = false;
 theModel.visibility = true;
 
 // Controlling object visibility
-theObject.visibility = false;
-theObject.visibility = true;
+myObject.visibility = false;
+myObject.visibility = true;
 
 // Highlight an object
-theObject.highlighted = true;
+myObject.highlighted = true;
 
 // Get an object's axis-aligned World-space boundary
-const boundary = theObject.aabb;
+const boundary = myObject.aabb;
 
 // Fly camera to an object
-viewer.cameraFlight.flyTo(theObject);
+viewer.cameraFlight.flyTo(myObject);
 ````
 
 ## Getting Metadata
