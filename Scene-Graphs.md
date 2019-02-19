@@ -63,9 +63,9 @@ while each child Node gets ````isObject: true```` to identify them as objects. W
 able to find the root Node by its ID in ````viewer.scene.models```` and the
 child Nodes by their IDs in ````viewer.scene.objects````.
 
-Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#sceneRepresentation__SceneGraph).
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#sceneRepresentation_SceneGraph).
 
-[![](http://xeokit.io/img/docs/sceneGraph.png)](https://xeokit.github.io/xeokit-sdk/examples/#sceneRepresentation__SceneGraph)
+[![](http://xeokit.io/img/docs/sceneGraph.png)](https://xeokit.github.io/xeokit-sdk/examples/#sceneRepresentation_SceneGraph)
 
 ```javascript
 import {Viewer} from "../src/viewer/Viewer.js";
