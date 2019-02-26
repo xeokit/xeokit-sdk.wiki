@@ -10,14 +10,14 @@
   <tr>
     <td style="border: solid 1px; border-top: 0; ;"></td>
     <td style="border: solid 1px; border-top: 0;  border-left: 0;">
-    <ul style="padding-left: 7px"><li><a href="https://github.com/xeokit/xeokit-sdk/wiki/License">GPLV3 license terms</a></li>
+    <ul style="padding-left: 7px;"><li><a href="https://github.com/xeokit/xeokit-sdk/wiki/License">GPLV3 license terms</a></li>
     <li>No commercial distribution</li>
             <li>No web/SaaS use</li>
             <li>No affiliate/subsidiary use</li>
             <li>Source code</li></ul>
     </td>
     <td style="border: solid 1px;  border-top: 0;  border-left: 0;vertical-align: top;">
-        <ul style="padding-left: 7px"><li>Commercial distribution</li>
+        <ul style="padding-left: 7px;"><li>Commercial distribution</li>
         <li>100-seat limit</li>
         <li>No web/SaaS use</li>
         <li>No affiliate/subsidiary use</li>
@@ -25,7 +25,7 @@
         <li>Source code</li></ul>
     </td>
     <td style="border: solid 1px;  border-top: 0; border-left: 0;vertical-align: top;">
-    <ul style="padding-left: 7px"><li>Unlimited commercial use</li>
+    <ul style="padding-left: 7px;"><li>Unlimited commercial use</li>
     <li>Web/SaaS use permitted</li>
     <li>No affiliate/subsidiary use</li>
     <li>Premium support</li>
