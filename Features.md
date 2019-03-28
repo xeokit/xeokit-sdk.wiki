@@ -32,6 +32,10 @@
             <td nowrap><b>Section planes</b></td>
             <td>Create cross-section clipping planes to reveal model structures. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Section-Planes">More info..</a>]</td>
         </tr>
+        <tr>
+                    <td nowrap><b>NavCube</b></td>
+                    <td>Jump or fly the camera to look at the 3D scene along each axis or diagonal. [<a href="https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/NavCubePlugin/NavCubePlugin.js~NavCubePlugin.html">More info..</a>]</td>
+                </tr>
     <tr>
         <td nowrap><b>Extensible with plugins</b></td>
         <td>A growing library of bundled plugins to accelerate viewer development. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Viewer-Plugins">More info..</a>]</td>
