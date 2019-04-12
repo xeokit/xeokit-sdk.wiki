@@ -1,6 +1,6 @@
 > ***See also:***
-> * [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - loading BIM models from the file system
-> * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - loading IFC models from BIMServer
+> * [Viewing BIM Models Offline](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - loading BIM models from the file system
+> * [Viewing Models from BIMServer](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - loading IFC models from BIMServer
 
 ## Introduction
 
@@ -77,4 +77,4 @@ Run the utility, which will write out a file of JSON metadata for the confgured 
 ## Conclusion
 
 Now we have a glTF file with an accompanying JSON file that specifies
-metadata for it. We can now load a BIM model from those two files as described in [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline).
+metadata for it. We can now load a BIM model from those two files as described in [Viewing BIM Models Offline](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline).

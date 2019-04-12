@@ -1,6 +1,6 @@
 
 > ***See also:***
-> * [Roadmap](https://github.com/xeolabs/xeokit-sdk/wiki/Roadmap) - where we are going
+> * [Roadmap](https://github.com/xeokit/xeokit-sdk/wiki/Roadmap) - where we are going
 
 <table style="width:100%; border-width:0;">
     <tr>
@@ -8,29 +8,29 @@
     </tr>
     <tr>
         <td nowrap><b>Offline BIM viewing</b></td>
-        <td>View BIM models and IFC metadata loaded from the file system. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline">More info..</a>]</td>
+        <td>View BIM models and IFC metadata loaded from the file system. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline">More info..</a>]</td>
     </tr>
     <tr>
         <td nowrap><b>Load models from BIMServer</b></td>
-        <td>View BIM models loaded from BIMServer. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer">More info..</a>]</td>
+        <td>View BIM models loaded from BIMServer. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Viewing-Models-from-BIMServer">More info..</a>]</td>
     </tr>
     <tr>
         <td nowrap><b>Import multiple formats</b></td>
         <td>Load multiple models into the same 3D scene, from source formats including glTF, OBJ, 3DXML, STL,
-            3DS and BIMServer. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models">More info..</a>]
+            3DS and BIMServer. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Importing-Models">More info..</a>]
         </td>
     </tr>
     <tr>
         <td nowrap><b>Scene Metadata</b></td>
-        <td>A flexible IFC metadata graph to classify 3D scene content. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs">More info..</a>]</td>
+        <td>A flexible IFC metadata graph to classify 3D scene content. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Scene-Graphs">More info..</a>]</td>
     </tr>
     <tr>
             <td nowrap><b>BCF viewpoints</b></td>
-            <td>Save and load viewer state as BCF viewpoints. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/BCF-Viewpoints">More info..</a>]</td>
+            <td>Save and load viewer state as BCF viewpoints. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/BCF-Viewpoints">More info..</a>]</td>
         </tr>
         <tr>
             <td nowrap><b>Section planes</b></td>
-            <td>Create cross-section clipping planes to reveal model structures. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Section-Planes">More info..</a>]</td>
+            <td>Create cross-section clipping planes to reveal model structures. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Section-Planes">More info..</a>]</td>
         </tr>
         <tr>
                     <td nowrap><b>NavCube</b></td>
@@ -38,7 +38,7 @@
                 </tr>
     <tr>
         <td nowrap><b>Extensible with plugins</b></td>
-        <td>A growing library of bundled plugins to accelerate viewer development. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Viewer-Plugins">More info..</a>]</td>
+        <td>A growing library of bundled plugins to accelerate viewer development. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Viewer-Plugins">More info..</a>]</td>
     </tr>
     <tr>
         <td colspan="2"><h3>xeokit Core 3D Renderer</h3>A complete WebGL-based 3D library at the core, capable of rendering high-detail models and quality previews.<br><br>
@@ -46,16 +46,16 @@
     </tr>
      <tr>
             <td nowrap><b>3D Scene graph</b></td>
-            <td>Scene graph with dynamic transforms and bounding volume hierarchies. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs">More info..</a>]
+            <td>Scene graph with dynamic transforms and bounding volume hierarchies. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Scene-Graphs">More info..</a>]
             </td>
         </tr>
          <tr>
              <td nowrap><b>High-detail rendering</b></td>
-                    <td>High-performance model representation for huge models. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Model-Representation">More info..</a>]</td>
+                    <td>High-performance model representation for huge models. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/High-Performance-Model-Representation">More info..</a>]</td>
                 </tr>
     <tr>
         <td nowrap><b>Physically-based materials</b></td>
-        <td>Physically-based rendering for realistic previews. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Material-Workflows">More info..</a>]</td>
+        <td>Physically-based rendering for realistic previews. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Material-Workflows">More info..</a>]</td>
     </tr>
     <tr>
         <td nowrap><b>Emphasis effects</b></td>
@@ -63,7 +63,7 @@
     </tr>
     <tr>
         <td nowrap><b>Dynamic camera</b></td>
-        <td>Camera with orbit and first-person modes, perspective and orthographic projections. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Camera">More info..</a>]</td>
+        <td>Camera with orbit and first-person modes, perspective and orthographic projections. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Camera">More info..</a>]</td>
     </tr>
     <tr>
         <td nowrap><b>Camera animation</b></td>
@@ -71,7 +71,7 @@
     </tr>
     <tr>
         <td nowrap><b>Dynamic light sources</b></td>
-        <td>Positional and directional lights, light maps, reflection maps and skyboxes. [<a href="https://github.com/xeolabs/xeokit-sdk/wiki/Lights">More info..</a>]</td>
+        <td>Positional and directional lights, light maps, reflection maps and skyboxes. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Lights">More info..</a>]</td>
     </tr>
     <tr>
         <td nowrap><b>Picking</b></td>

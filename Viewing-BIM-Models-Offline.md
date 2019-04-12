@@ -1,7 +1,7 @@
 > ***See also:***
-> * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - loading IFC models from BIMServer
-> * [High-Performance-Model-Representation](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Model-Representation) - high performance scene representation for huge models
-> * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - loading models from other formats
+> * [Viewing Models from BIMServer](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - loading IFC models from BIMServer
+> * [High-Performance-Model-Representation](https://github.com/xeokit/xeokit-sdk/wiki/High-Performance-Model-Representation) - high performance scene representation for huge models
+> * [Importing Models](https://github.com/xeokit/xeokit-sdk/wiki/Importing-Models) - loading models from other formats
 
 ## Introduction
 
@@ -206,5 +206,5 @@ automated server-side pipeline.
 
 However, for the purpose of demonstrating xeokit, I used open source CLI
 tools to convert the IFC into glTF, and my own node.js-based client for BIMServer
-to generate the JSON metadata. Read more about that in [Creating Files for Offline BIM](https://github.com/xeolabs/xeokit-sdk/wiki/Creating-Files-for-Offline-BIM).
+to generate the JSON metadata. Read more about that in [Creating Files for Offline BIM](https://github.com/xeokit/xeokit-sdk/wiki/Creating-Files-for-Offline-BIM).
 

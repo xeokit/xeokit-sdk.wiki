@@ -12,6 +12,17 @@ viewing large models for engineering and BIM. The library is derived
 from [xeogl](http://xeogl.org), and has been significantly reworked
 and extended to focus more efficiently on large-scale model visualization.
 
+## What's the difference between xeokit and xeogl?
+
+xeokit is derived from the xeogl 3D library, and therefore inherits most xeogl
+features, such as physically-based rendering.
+
+xeokit adds many more capabilities, however, such as:
+
+ * support for much larger models,
+ * classification of models using IFC metadata
+ * a library of viewer plugins for BIM and CAD
+
 ## What's the license?
 
 The SDK is released under a [GPL V3](https://github.com/xeolabs/xeokit.io/wiki/License) dual-license, which allows free

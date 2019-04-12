@@ -1,7 +1,7 @@
 > ***See also:***
-> * [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - loading BIM models from the file system
-> * [Viewing Models from BIMServer](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - loading IFC models from BIMServer
-> * [Section Planes](https://github.com/xeolabs/xeokit-sdk/wiki/Section-Planes) - slicing models with section planes to reveal inner structures
+> * [Viewing BIM Models Offline](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - loading BIM models from the file system
+> * [Viewing Models from BIMServer](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - loading IFC models from BIMServer
+> * [Section Planes](https://github.com/xeokit/xeokit-sdk/wiki/Section-Planes) - slicing models with section planes to reveal inner structures
 
 ## Introduction
 
@@ -100,7 +100,7 @@ perspective and orthographic projections (in BCF, the camera can be in a differe
 projections, but in xeokit it's in the same position),
 * the position and orientation of the [SectionPlane](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/sectionPlane/SectionPlane.js~SectionPlane.html) that
 we created with our [SectionPlanesPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html),
-* the visibility and selection status of all the [Nodes](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) in the scene that represent objects (see [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) for how Nodes can be objects), and
+* the visibility and selection status of all the [Nodes](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) in the scene that represent objects (see [Scene Graphs](https://github.com/xeokit/xeokit-sdk/wiki/Scene-Graphs) for how Nodes can be objects), and
 * a data URI containing a PNG snapshot of the canvas.
 
 ````json

@@ -1,9 +1,9 @@
 > ***See also:***
-> * [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) - standard scene graph representation
+> * [Scene Graphs](https://github.com/xeokit/xeokit-sdk/wiki/Scene-Graphs) - standard scene graph representation
 
 ## Introduction
 
-While xeokit's standard [scene graph](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) is great for gizmos and medium-sized models, it doesn't scale up to millions of objects in terms of memory and rendering efficiency.
+While xeokit's standard [scene graph](https://github.com/xeokit/xeokit-sdk/wiki/Scene-Graphs) is great for gizmos and medium-sized models, it doesn't scale up to millions of objects in terms of memory and rendering efficiency.
 
 For huge models, we have the [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) representation, which is optimized to pack large amounts of geometry into memory and render it efficiently using WebGL.
 

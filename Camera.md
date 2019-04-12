@@ -1,5 +1,5 @@
 > ***See also:***
-> * [BCF Viewpoints](https://github.com/xeolabs/xeokit-sdk/wiki/BCF-Viewpoints) - capturing camera positions in BCF viewpoints
+> * [BCF Viewpoints](https://github.com/xeokit/xeokit-sdk/wiki/BCF-Viewpoints) - capturing camera positions in BCF viewpoints
 
 ## Introduction
 

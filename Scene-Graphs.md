@@ -1,7 +1,7 @@
 > ***See also:***
-> * [High Performance Model Representation](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Model-Representation) - performance scene representation for huge models
-> * [Importing Models](https://github.com/xeolabs/xeokit-sdk/wiki/Importing-Models) - loading models from files
-> * [Material Workflows](https://github.com/xeolabs/xeokit-sdk/wiki/Material-Workflows) - physically-based and non-realistic material workflows
+> * [High Performance Model Representation](https://github.com/xeokit/xeokit-sdk/wiki/High-Performance-Model-Representation) - performance scene representation for huge models
+> * [Importing Models](https://github.com/xeokit/xeokit-sdk/wiki/Importing-Models) - loading models from files
+> * [Material Workflows](https://github.com/xeokit/xeokit-sdk/wiki/Material-Workflows) - physically-based and non-realistic material workflows
 
 ## Introduction
 
@@ -17,7 +17,7 @@ While scene graphs are great for building 3D gizmos and representing medium-size
 need high-quality rendering, they don't scale up in terms of memory
 and GPU performance for huge CAD and BIM models. For huge models, we have
 the [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) representation,
-which you can read about in the tutorial on [High Performance Model Representation](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Model-Representation).
+which you can read about in the tutorial on [High Performance Model Representation](https://github.com/xeokit/xeokit-sdk/wiki/High-Performance-Model-Representation).
 
 ## Contents
 

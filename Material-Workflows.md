@@ -1,6 +1,6 @@
 > ***See also:***
-> * [Scene Graphs](https://github.com/xeolabs/xeokit-sdk/wiki/Scene-Graphs) - using the standard scene graph representation
-> * [High Performance Model Representation](https://github.com/xeolabs/xeokit-sdk/wiki/High-Performance-Model-Representation) - performance scene representation for huge models
+> * [Scene Graphs](https://github.com/xeokit/xeokit-sdk/wiki/Scene-Graphs) - using the standard scene graph representation
+> * [High Performance Model Representation](https://github.com/xeokit/xeokit-sdk/wiki/High-Performance-Model-Representation) - performance scene representation for huge models
 
 ## Introduction
 
