@@ -41,7 +41,7 @@
         <td>A growing library of bundled plugins to accelerate viewer development. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Viewer-Plugins">More info..</a>]</td>
     </tr>
     <tr>
-        <td colspan="2"><h3>xeokit Core 3D Renderer</h3>A complete WebGL-based 3D library at the core, capable of rendering high-detail models and quality previews.<br><br>
+        <td colspan="2" background-color="white"><h3>xeokit Core 3D Renderer</h3>A complete WebGL-based 3D library at the core, capable of rendering high-detail models and quality previews.<br><br>
         </td>
     </tr>
      <tr>
