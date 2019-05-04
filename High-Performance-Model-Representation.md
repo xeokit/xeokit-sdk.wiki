@@ -562,5 +562,5 @@ This hierarchy allows us to express the hierarchical structure of a model while 
 various ways in the 3D scene (such as with [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html), which
 has a non-hierarchical scene representation).
 
-Note also that a [MetaObjects](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) does not need to have a corresponding
+Note also that a [MetaObject](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) does not need to have a corresponding
 [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) and vice-versa.
