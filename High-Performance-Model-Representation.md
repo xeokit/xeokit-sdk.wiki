@@ -7,10 +7,10 @@ While xeokit's standard [scene graph](https://github.com/xeokit/xeokit-sdk/wiki/
 
 For huge models, we have the [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) representation, which is optimized to pack large amounts of geometry into memory and render it efficiently using WebGL.
 
-PerformanceModel is the default representation loaded by
-[GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) and [BIMServerLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html).
+PerformanceModel is the default model representation loaded by
+[GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) and [BIMServerLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html). 
 
-In this tutorial you'll learn how to use PerformanceModel to create high-detail content programmatically.
+In this tutorial you'll learn how to use PerformanceModel to create high-detail content programmatically. Ordinarily you'd be learning about PerformanceModel if you were writing your own model loader plugins. 
 
 ## Contents
 
@@ -24,6 +24,7 @@ In this tutorial you'll learn how to use PerformanceModel to create high-detail 
 - [Classifying with Metadata](#classifying-with-metadata)
 - [Querying Metadata](#querying-metadata)
 - [Metadata Structure](#metadata-structure)
+- [Streaming Support](#streaming-support)
 
 ## PerformanceModel
 
@@ -564,3 +565,164 @@ has a non-hierarchical scene representation).
 
 Note also that a [MetaObject](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) does not need to have a corresponding
 [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) and vice-versa.
+
+## Streaming Support
+
+PerformanceModel supports incremental loading using the concept of *tiles*. These allow
+us to build a PerformanceModel one tile at a time, finalizing and rendering each tile as soon
+as we've built it. This is often preferable to only rendering the model once
+the whole thing has loaded. Using tiles, we might load the most visually-interesting
+features (like walls, floor and roof) into the first tile, then finalize
+and begin rendering that tile and allow the user to explore its entities, while
+we concurrently load less visually-important features (eg. power outlets, furniture) in the next tile, and so on.
+
+In the example below, we'll create another PerformanceModel representing
+our table, this time partitioning the entities into two tiles, with two
+legs in the first tile, and the other two legs and table top in the
+second tile.
+
+We'll finalize each tile as soon as we've built it, which will cause it
+to be immediately added to the scene and begin rendering. While not shown in
+this minimal example, tiles are useful when we're loading large models and
+need to be able to interact with the 3D scene while they are still loading.
+
+````javascript
+const performanceModel2 = new PerformanceModel(viewer.scene, {
+    id: "table2",
+    isModel: true,  // <--- Registers PerformanceModel in viewer.scene.models
+    position: [0, 0, 0],
+    scale: [1, 1, 1],
+    rotation: [0, 0, 0]
+});
+
+// Create a tile in our PerformanceModel
+
+performanceModel2.createTile({
+    id: "myTile"
+});
+
+// Add a red table leg entity to our tile
+
+performanceModel2.createMesh({
+    id: "redLegMesh",
+    tileId: "myTile", // <<----- Create mesh in tile
+    // Geometry arrays are same as for the earlier batching example
+    primitive: "triangles",
+    positions: [ 1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1 ... ],
+    normals: [ 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, ... ],
+    indices: [ 0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, ... ],
+    position: [-4, -6, -4],
+    scale: [1, 3, 1],
+    rotation: [0, 0, 0],
+    color: [1, 0.3, 0.3]
+});
+
+performanceModel2.createEntity({
+    id: "redLeg",
+    tileId: "myTile", // <<----- Create entity in tile
+    meshIds: ["redLegMesh"],
+    isObject: true // <---- Registers Entity by ID on viewer.scene.objects
+});
+
+// Add a green table leg entity to our tile
+
+performanceModel2.createMesh({
+    id: "greenLegMesh",
+    tileId: "myTile", // <<----- Create mesh in tile
+    primitive: "triangles",
+    primitive: "triangles",
+    positions: [ 1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1 ... ],
+    normals: [ 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, ... ],
+    indices: [ 0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, ... ],
+    position: [4, -6, -4],
+    scale: [1, 3, 1],
+    rotation: [0, 0, 0],
+    color: [0.3, 1.0, 0.3]
+});
+
+performanceModel2.createEntity({
+    id: "greenLeg",
+    tileId: "myTile2", // <<----- Create entity in tile
+    meshIds: ["greenLegMesh"],
+    isObject: true // <---- Registers Entity by ID on viewer.scene.objects
+});
+
+// Finalize our tile, which starts rendering it
+
+performanceModel2.finalizeTile("myTile");
+
+// Create a second tile
+
+performanceModel2.createTile({
+    id: "myTile2"
+});
+
+// Add a blue table leg entity to our second tile
+
+performanceModel2.createMesh({
+    id: "blueLegMesh",
+    tileId: "myTile2", // <<----- Create mesh in tile
+    primitive: "triangles",
+    positions: [ 1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1 ... ],
+    normals: [ 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, ... ],
+    indices: [ 0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, ... ],
+    position: [4, -6, 4],
+    scale: [1, 3, 1],
+    rotation: [0, 0, 0],
+    color: [0.3, 0.3, 1.0]
+});
+
+performanceModel2.createEntity({
+    id: "blueLeg",
+    tileId: "myTile2", // <<----- Create entity in tile
+    meshIds: ["blueLegMesh"],
+    isObject: true // <---- Registers Entity by ID on viewer.scene.objects
+});
+
+// Add a Yellow table leg entity to our second tile
+
+performanceModel2.createMesh({
+    id: "yellowLegMesh",
+    tileId: "myTile2", // <<----- Create mesh in tile
+    positions: [ 1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1 ... ],
+    normals: [ 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, ... ],
+    indices: [ 0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, ... ],
+    position: [-4, -6, 4],
+    scale: [1, 3, 1],
+    rotation: [0, 0, 0],
+    color: [1.0, 1.0, 0.0]
+});
+
+performanceModel2.createEntity({
+    id: "yellowLeg",
+    tileId: "myTile2", // <<----- Create entity in tile
+    meshIds: ["yellowLegMesh"],
+    isObject: true // <---- Registers Entity by ID on viewer.scene.objects
+});
+
+// Add a purple table top entity to our second tile
+
+performanceModel2.createMesh({
+    id: "purpleTableTopMesh",
+    tileId: "myTile2", // <<----- Create mesh in tile
+    positions: [ 1, 1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1 ... ],
+    normals: [ 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, ... ],
+    indices: [ 0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, ... ],
+    position: [0, -3, 0],
+    scale: [6, 0.5, 6],
+    rotation: [0, 0, 0],
+    color: [1.0, 0.3, 1.0]
+});
+
+performanceModel2.createEntity({
+    id: "purpleTableTop",
+    tileId: "myTile2", // <<----- Create entity in tile
+    meshIds: ["purpleTableTopMesh"],
+    isObject: true // <---- Registers Entity by ID on viewer.scene.objects
+});
+
+// Finalize the PerformanceModel. This finalizes tiles that have not yet
+// been finalized. In this case, that's "myTile2", which now begins
+// rendering alongside "tile1".
+
+performanceModel2.finalize();
