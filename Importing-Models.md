@@ -92,7 +92,7 @@ const ground =  new Mesh(viewer.scene, {
 [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) and [OBJLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/OBJLoaderPlugin/OBJLoaderPlugin.js~OBJLoaderPlugin.html) each created [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)
 within the Viewer's [Scene](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html) to represent the models and their objects.
 
-Each model is loaded with ````isModel:true```` so is represented by an Entity registered in ````viewer.scene.models````, while each model object is represented by an Entity registered in ````viewer.scene.objects````.
+Each model is represented by an Entity registered in ````viewer.scene.models````, while each model object is represented by an Entity registered in ````viewer.scene.objects````.
 
 We can then find the model and object Entities like this:
 
@@ -108,7 +108,7 @@ Just to get a taste of what we can do with our objects, let's hide the car wheel
 
 ````javascript
 carWheelObject.visible = false;
-houseWindowObject.highlighted = false;
+houseWindowObject.highlighted = true;
 ````
 
 Let's get the 3D boundary of the window:
