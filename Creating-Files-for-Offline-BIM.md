@@ -29,10 +29,10 @@ We'll use IFC models from the [Schependomlaan](https://github.com/openBIMstandar
 
 We'll use these CLI tools to transform IFC into glTF:
 
-* [ifcConvert](http://ifcopenshell.org/ifcconvert.html) to convert IFC files to DAE
+* [ifcConvert](https://github.com/IfcOpenShell/IfcOpenShell) to convert IFC files to DAE
 * [COLLADA2GLTF](https://github.com/KhronosGroup/COLLADA2GLTF) to convert DAE to glTF
 
-We'll assume that these are installed relative to the current working directory.
+We'll assume that these are installed relative to the current working directory. Note that currently you need to compile the latest master branch of the ifcConvert/IfcOpenShell repository.
 
 ### 3. Convert IFC to COLLADA
 
