@@ -5,7 +5,7 @@
 
 ## Introduction
 
-In this tutorial we'll use xeokit's [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) to load BIM models with IFC metadata from the file system.
+In this tutorial we'll use xeokit's [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) to load BIM models with IFC metadata from the file system.
 
 This gives us the advantage of not having to store our models in the cloud, which may be useful if privacy and data ownership are concerns.
 
@@ -34,11 +34,11 @@ We load our IFC model from two files:
 * a [glTF](https://www.khronos.org/gltf/) file containing objects with IDs matching the elements in the IFC JSON.
 
 The code snippets below show how it's done. We'll create a [Viewer](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html), to which
-we'll add a [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html), with which we'll load our model:
+we'll add a [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html), with which we'll load our model:
 
 ````javascript
 import {Viewer} from "./../src/viewer/Viewer.js";
-import {GLTFLoaderPlugin} from "./../src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js";
+import {GLTFLoaderPlugin} from "./../src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js";
 
 // Create a Viewer
 const viewer = new Viewer({

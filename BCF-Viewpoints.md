@@ -12,7 +12,7 @@ that inform one BIM tool of issues found by another.
 A BCF viewpoint captures a viewpoint of a model that highlights an issue. The viewpoint
 can then be loaded by another viewer to examine the issue.
 
-The xeokit-sdk provides a [BCFViewpointsPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html)
+The xeokit-sdk provides a [BCFViewpointsPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html)
 component that saves and loads JSON-encoded viewpoints that conform to the <a href="https://github.com/buildingSMART/BCF-API">BCF Version 2.1</a> specification.
 
 ## Contents
@@ -23,12 +23,12 @@ component that saves and loads JSON-encoded viewpoints that conform to the <a hr
 
 ## Example
 
-In the example below, we'll use a [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html)
+In the example below, we'll use a [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html)
 to load the Schependomlaan house model.
 
-When the model has loaded, we'll slice it half with a [SectionPlanesPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html),
+When the model has loaded, we'll slice it half with a [SectionPlanesPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html),
 position the [Camera](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/camera/Camera.js~Camera.html),
-select some objects, then save a BCF viewpoint using a [BCFViewpointsPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html).
+select some objects, then save a BCF viewpoint using a [BCFViewpointsPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html).
 
 Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BCF_SaveViewpoint) of how the viewpoint is saved.
 
@@ -37,11 +37,11 @@ Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/exam
 ````javascript
 import {Viewer} from "../src/viewer/Viewer.js";
 import {GLTFLoaderPlugin} from
-    "../src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js";
+    "../src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js";
 import {SectionPlanesPlugin} from
-    "../src/viewer/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js";
+    "../src/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js";
 import {BCFViewpointsPlugin} from
-    "../src/viewer/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js";
+    "../src/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js";
 
 const viewer = new Viewer({
     canvasId: "myCanvas",
@@ -99,7 +99,7 @@ the [Camera](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/camera/Cam
 perspective and orthographic projections (in BCF, the camera can be in a different position for each of these
 projections, but in xeokit it's in the same position),
 * the position and orientation of the [SectionPlane](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/sectionPlane/SectionPlane.js~SectionPlane.html) that
-we created with our [SectionPlanesPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html),
+we created with our [SectionPlanesPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html),
 * the visibility and selection status of all the [Nodes](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html) in the scene that represent objects (see [Scene Graphs](https://github.com/xeokit/xeokit-sdk/wiki/Scene-Graphs) for how Nodes can be objects), and
 * a data URI containing a PNG snapshot of the canvas.
 
@@ -173,17 +173,17 @@ we created with our [SectionPlanesPlugin](https://xeokit.github.io/xeokit-sdk/do
 ## Loading a BCF Viewpoint
 
 Now let's load our BCF viewpoint. We'll set up another viewer with
-a [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) and a
-[BCFViewpointsPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html), and load the
+a [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) and a
+[BCFViewpointsPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html), and load the
 same Schependomlaan house model into it as before.
 
-Note that our second view does not need a [SectionPlanesPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html)
+Note that our second view does not need a [SectionPlanesPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html)
 because the BCFViewpointsPlugin will recreate the [SectionPlane](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/sectionPlane/SectionPlane.js~SectionPlane.html) directly.
 
 ````javascript
 import {Viewer} from "../src/viewer/Viewer.js";
-import {GLTFLoaderPlugin} from "../src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js";
-import {BCFViewpointsPlugin} from "../src/viewer/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js";
+import {GLTFLoaderPlugin} from "../src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js";
+import {BCFViewpointsPlugin} from "../src/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js";
 
 const viewer = new Viewer({
     canvasId: "myCanvas",

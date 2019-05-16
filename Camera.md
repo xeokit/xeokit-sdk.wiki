@@ -34,7 +34,7 @@ Find the [Camera](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/camer
 ````javascript
 import {Viewer} from "./../src/viewer/Viewer.js";
 import {GLTFLoaderPlugin} from
-    "./../src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js";
+    "./../src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js";
 
 // Create a Viewer
 const viewer = new Viewer({

@@ -41,7 +41,7 @@ its [MetallicMaterial](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/
 components.
 
 At a higher level, xeokit loads glTF 2.0 models containing these workflows via
-its [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html).
+its [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html).
 
 ## Non-Realistic Materials
 

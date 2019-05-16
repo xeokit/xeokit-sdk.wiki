@@ -5,7 +5,7 @@
 
 ## Introduction
 
-In this tutorial you'll learn how to use xeokit's [BIMServerLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) to load models from [BIMserver 1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120).
+In this tutorial you'll learn how to use xeokit's [BIMServerLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) to load models from [BIMserver 1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120).
 
 You'll also learn how to use IFC types to selectively load portions of models and set the initial appearance of objects.
 
@@ -36,7 +36,7 @@ First, we'll create a [Viewer](https://xeokit.github.io/xeokit-sdk/docs/class/sr
 
 Then we'll create an initialize a BimServerClient, which is a JSON-RPC client through which we can talk to BIMServer's service interface.
 
-We'll then add a [BIMServerLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html),
+We'll then add a [BIMServerLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html),
  which we'll configure with the BimServerClient, through which it will download our model.
 
 Next, we'll log into to our BIMServer through the client, get the number of the latest
@@ -47,7 +47,7 @@ model 90 degrees about the X-axis as we load it. Note that we could also instead
 
 ````javascript
 import {Viewer} from "./../src/viewer/Viewer.js";
-import {BIMServerLoaderPlugin} from "./../src/viewer/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js";
+import {BIMServerLoaderPlugin} from "./../src/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js";
 import BimServerClient from "./../src/viewer/utils/BIMServerClient/bimserverclient.js";
 
 const bimServerAddress = "https://xeokit.cleverapps.io/";
