@@ -3,17 +3,17 @@
 
 ## Introduction
 
-Each xeokit [Scene](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html) has
-a [Camera](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/camera/Camera.js~Camera.html) that
+Each xeokit [Scene](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/scene/Scene.js~Scene.html) has
+a [Camera](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/camera/Camera.js~Camera.html) that
 can be dynamically animated and switched between different projection types.
 
-xeokit also provides a [CameraControl](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/camera/CameraControl.js~CameraControl.html) to interact with the
+xeokit also provides a [CameraControl](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/camera/CameraControl.js~CameraControl.html) to interact with the
 Camera using mouse and touch input, which supports various navigation modes, including first-person navigation.
 
-Using a [CameraFlightAnimation](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/camera/CameraFlightAnimation.js~CameraFlightAnimation.html) we can fly or jump the camera to fit
+Using a [CameraFlightAnimation](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/camera/CameraFlightAnimation.js~CameraFlightAnimation.html) we can fly or jump the camera to fit
 target models and objects in view.
 
-Using a [CameraPathAnimation](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/camera/CameraPathAnimation.js~CameraPathAnimation.html) we can interpolate the Camera along paths,
+Using a [CameraPathAnimation](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/camera/CameraPathAnimation.js~CameraPathAnimation.html) we can interpolate the Camera along paths,
  to create architectural walk-throughs.
 
 ## Contents
@@ -29,7 +29,7 @@ Using a [CameraPathAnimation](https://xeokit.github.io/xeokit-sdk/docs/class/src
 
 ## Positioning the Camera
 
-Find the [Camera](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/camera/Camera.js~Camera.html) on the [Viewer](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html):
+Find the [Camera](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/camera/Camera.js~Camera.html) on the [Viewer](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html):
 
 ````javascript
 import {Viewer} from "./../src/viewer/Viewer.js";

@@ -13,7 +13,7 @@ dynamically update them, as well as save and load them with BCF viewpoints.
 
 In the example below, we'll use a [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html)
 to load the Schependomlaan house model. When the model has loaded, we'll slice it half with a [SectionPlanesPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html),
-which creates two [SectionPlanes](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/sectionPlane/SectionPlane.js~SectionPlane.html) in the [Viewer](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html)'s [Scene](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html).
+which creates two [SectionPlanes](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/sectionPlane/SectionPlane.js~SectionPlane.html) in the [Viewer](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html)'s [Scene](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/scene/Scene.js~Scene.html).
 
 Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BCF_SaveViewpoint).
 
@@ -64,7 +64,7 @@ model.on("loaded", function() {
 });
 ````
 
-We can get the [SectionPlanes](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/sectionPlane/SectionPlane.js~SectionPlane.html) by their IDs in the [Scene](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html):
+We can get the [SectionPlanes](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/sectionPlane/SectionPlane.js~SectionPlane.html) by their IDs in the [Scene](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/scene/Scene.js~Scene.html):
 
 ```` javascript
 const sectionPlane1 = viewer.scene.sectionPlanes["mySectionPlane1"];
@@ -79,8 +79,8 @@ sectionPlane1.dir = [1.0, 0.5, 0.5];
 
 ## Selective Clipping
 
-Each [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) within our model allows us to set whether or not it is
-clipped by [SectionPlanes](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/sectionPlane/SectionPlane.js~SectionPlane.html).
+Each [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) within our model allows us to set whether or not it is
+clipped by [SectionPlanes](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/sectionPlane/SectionPlane.js~SectionPlane.html).
 
 Let's set one of the windows in our house unclippable, so that even if we
 clip away all the objects around it, the window will remain visible:

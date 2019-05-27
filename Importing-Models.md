@@ -26,8 +26,8 @@ In the example below, we'll use a [GLTFLoaderPlugin](https://xeokit.github.io/xe
 to load the Schependomlaan house model and a [OBJLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/OBJLoaderPlugin/OBJLoaderPlugin.js~OBJLoaderPlugin.html)
 to load a model of a car.
 
-We'll also add a [Mesh](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html)
-to represent the green ground plane, which gets a plane-shaped [Geometry](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/geometry/Geometry.js~Geometry.html)
+We'll also add a [Mesh](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/mesh/Mesh.js~Mesh.html)
+to represent the green ground plane, which gets a plane-shaped [Geometry](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/geometry/Geometry.js~Geometry.html)
 created by a [buildPlaneGeometry](https://xeokit.github.io/xeokit-sdk/docs/function/index.html#static-function-buildPlaneGeometry) builder function.
 
 Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#loading_MultipleModels).
@@ -37,13 +37,13 @@ Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/exam
 
 ```` JavaScript
 import {Viewer} from "../src/viewer/Viewer.js";
-import {Node} from "../src/scene/nodes/Node.js";
+import {Node} from "../src/viewer/scene/nodes/Node.js";
 import {OBJLoaderPlugin} from "../src/plugins/OBJLoaderPlugin/OBJLoaderPlugin.js";
 import {GLTFLoaderPlugin} from "../src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js";
-import {Mesh} from "../src/scene/mesh/Mesh.js";
-import {buildPlaneGeometry} from "../src/scene/geometry/builders/buildPlaneGeometry.js";
-import {ReadableGeometry} from "../src/scene/geometry/ReadableGeometry.js";
-import {PhongMaterial} from "../src/scene/materials/PhongMaterial.js";
+import {Mesh} from "../src/viewer/scene/mesh/Mesh.js";
+import {buildPlaneGeometry} from "../src/viewer/scene/geometry/builders/buildPlaneGeometry.js";
+import {ReadableGeometry} from "../src/viewer/scene/geometry/ReadableGeometry.js";
+import {PhongMaterial} from "../src/viewer/scene/materials/PhongMaterial.js";
 
 const viewer = new Viewer({
     canvasId: "myCanvas"
@@ -89,8 +89,8 @@ const ground =  new Mesh(viewer.scene, {
 
 ## Finding Models and Objects by ID
 
-[GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) and [OBJLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/OBJLoaderPlugin/OBJLoaderPlugin.js~OBJLoaderPlugin.html) each created [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)
-within the Viewer's [Scene](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/scene/Scene.js~Scene.html) to represent the models and their objects.
+[GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) and [OBJLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/OBJLoaderPlugin/OBJLoaderPlugin.js~OBJLoaderPlugin.html) each created [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html)
+within the Viewer's [Scene](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/scene/Scene.js~Scene.html) to represent the models and their objects.
 
 Each model is represented by an Entity registered in ````viewer.scene.models````, while each model object is represented by an Entity registered in ````viewer.scene.objects````.
 

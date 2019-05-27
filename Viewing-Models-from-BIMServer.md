@@ -116,7 +116,7 @@ bimServerClient.init(() => {
 
 ## Model Representation
 
-Having loaded our model, the BIMServerLoaderPlugin has created an [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) with a corresponding [MetaModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) loaded from our metadata JSON file.
+Having loaded our model, the BIMServerLoaderPlugin has created an [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) with a corresponding [MetaModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) loaded from our metadata JSON file.
 
 that contains a [MetaObject](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for
 each of our model's IFC elements.

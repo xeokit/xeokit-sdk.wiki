@@ -16,7 +16,7 @@ hierarchies, with meshes at the leaves.
 While scene graphs are great for building 3D gizmos and representing medium-sized models that
 need high-quality rendering, they don't scale up in terms of memory
 and GPU performance for huge CAD and BIM models. For huge models, we have
-the [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) representation,
+the [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) representation,
 which you can read about in the tutorial on [High Performance Model Representation](https://github.com/xeokit/xeokit-sdk/wiki/High-Performance-Model-Representation).
 
 ## Contents
@@ -33,22 +33,22 @@ which you can read about in the tutorial on [High Performance Model Representati
 
 ## Scene Graph Components
 
-A scene graph is a model representation consisting of [Nodes](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)
-composed into hierarchies, with [Meshes](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html) at the leaves.
+A scene graph is a model representation consisting of [Nodes](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/nodes/Node.js~Node.html)
+composed into hierarchies, with [Meshes](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/mesh/Mesh.js~Mesh.html) at the leaves.
 
 Each Node has its own dynamic transformation and rendering attributes, which are inherited
 by its child Nodes. A Node tree also represents a bounding volume hierarchy, in which each Node
 has a dynamic World-space boundary, which contains the boundaries of its children.
 
-The Node and Mesh components implement the abstract [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)
+The Node and Mesh components implement the abstract [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html)
 interface, which represents a model, an object, or just an anonymous
 scene element. An Entity has a unique ID and can
 be individually shown, hidden, selected, highlighted, ghosted, culled,
 picked and clipped, and has its own World-space boundary.
 
 As mentioned earlier, xeokit provides an alternative method to build scene content via its
-[PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html)
-component, which also represents its model and objects as [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) types. Although these two
+[PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html)
+component, which also represents its model and objects as [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) types. Although these two
 representations implement the inner workings of their scene representations differently,
 the Entity type provides us with an abstract interface through which we
 can treat content uniformly.
@@ -69,11 +69,11 @@ Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/exam
 
 ```javascript
 import {Viewer} from "../src/viewer/Viewer.js";
-import {Mesh} from "../src/scene/mesh/Mesh.js";
-import {Node} from "../src/scene/nodes/Node.js";
-import {PhongMaterial} from "../src/scene/materials/PhongMaterial.js";
-import {buildBoxGeometry} from "../src/scene/geometry/builders/buildBoxGeometry.js";
-import {ReadableGeometry} from "../src/scene/geometry/ReadableGeometry.js";
+import {Mesh} from "../src/viewer/scene/mesh/Mesh.js";
+import {Node} from "../src/viewer/scene/nodes/Node.js";
+import {PhongMaterial} from "../src/viewer/scene/materials/PhongMaterial.js";
+import {buildBoxGeometry} from "../src/viewer/scene/geometry/builders/buildBoxGeometry.js";
+import {ReadableGeometry} from "../src/viewer/scene/geometry/ReadableGeometry.js";
 
 const myViewer = new Viewer({
     canvasId: "myCanvas",
@@ -159,14 +159,14 @@ new Node(myViewer.scene, {
 
 ## Finding Entities
 
-As mentioned, [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) is
+As mentioned, [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) is
 the abstract base class for components that represent models, objects, or just
 anonymous visible elements. An Entity has a unique ID, and can be individually shown,
 hidden, selected, highlighted, ghosted, culled, picked and clipped, and queried for
  its World-space boundary.
 
-In this example, our Entity's are implemented by [Nodes](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html).
- and [Meshes](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html), which also allow
+In this example, our Entity's are implemented by [Nodes](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/nodes/Node.js~Node.html).
+ and [Meshes](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/mesh/Mesh.js~Mesh.html), which also allow
  us to dynamically update their transforms, as we'll see in the next section.
 
 Since the root Node has ````isModel: true````, we're able to find it by
@@ -260,7 +260,7 @@ Having created our scene graph, we'll now classify it with metadata.
 We'll create a [MetaModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) for our model, along with
  a [MetaObject](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for each of it's objects.
 
-The MetaModel and MetaObjects get the same IDs as the [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) they correspond to.
+The MetaModel and MetaObjects get the same IDs as the [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) they correspond to.
 
 ```` javascript
 const furnitureMetaModel = viewer.metaScene // MetaScene for the Viewer
@@ -335,7 +335,7 @@ const furnitureMetaModel = viewer.metaScene // MetaScene for the Viewer
 
 Having created our scene graph and classified it with metadata, we can now find its [MetaModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
 and [MetaObjects](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) using the IDs of their
-corresponding [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html).
+corresponding [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html).
 
 ````JavaScript
 const furnitureMetaModel = scene.metaScene.metaModels["furniture"];
@@ -343,7 +343,7 @@ const furnitureMetaModel = scene.metaScene.metaModels["furniture"];
 const redLegMetaObject = scene.metaScene.metaObjects["redLeg"];
 ````
 
-To illustrate a common use case for metadata, we'll log information on each [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) we click on:
+To illustrate a common use case for metadata, we'll log information on each [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) we click on:
 
 ````JavaScript
 viewer.scene.input.on("mouseclicked", function (coords) {
@@ -379,12 +379,12 @@ const blueLegMetaObject = tableMetaObject.children[2];
 const yellowLegMetaObject = tableMetaObject.children[3];
 ````
 
-Given an [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html), we can find the object or model of which it is a part, or the objects that comprise it. We can also generate UI
+Given an [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html), we can find the object or model of which it is a part, or the objects that comprise it. We can also generate UI
 components from the metadata, such as the tree view demonstrated in [this demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter).
 
 This hierarchy allows us to express the hierarchical structure of a model while representing it in
-various ways in the 3D scene (such as with [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html), which
+various ways in the 3D scene (such as with [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html), which
 has a non-hierarchical scene representation).
 
 Note also that a [MetaObjects](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) does not need to have a corresponding
-[Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) and vice-versa.
+[Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) and vice-versa.

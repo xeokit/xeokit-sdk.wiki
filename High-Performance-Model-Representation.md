@@ -5,7 +5,7 @@
 
 While xeokit's standard [scene graph](https://github.com/xeokit/xeokit-sdk/wiki/Scene-Graphs) is great for gizmos and medium-sized models, it doesn't scale up to millions of objects in terms of memory and rendering efficiency.
 
-For huge models, we have the [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) representation, which is optimized to pack large amounts of geometry into memory and render it efficiently using WebGL.
+For huge models, we have the [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) representation, which is optimized to pack large amounts of geometry into memory and render it efficiently using WebGL.
 
 PerformanceModel is the default model representation loaded by
 [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) and [BIMServerLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html). 
@@ -37,22 +37,22 @@ These techniques come with certain limitations:
 
 * Non-realistic rendering - while scene graphs can use xeokit's full set of material workflows, PerformanceModel uses simple Lambertian shading without textures.
 * Static transforms - transforms within a PerformanceModel are static and cannot be dynamically
-translated, rotated and scaled the way [Node](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)s and
-[Mesh](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html)es in scene graphs can.
-* Immutable model representation - while scene graph [Node](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/nodes/Node.js~Node.html)s and
-[Mesh](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html)es can be dynamically plugged together, PerformanceModel is immutable,
+translated, rotated and scaled the way [Node](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/nodes/Node.js~Node.html)s and
+[Mesh](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/mesh/Mesh.js~Mesh.html)es in scene graphs can.
+* Immutable model representation - while scene graph [Node](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/nodes/Node.js~Node.html)s and
+[Mesh](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/mesh/Mesh.js~Mesh.html)es can be dynamically plugged together, PerformanceModel is immutable,
 since it packs its geometries into buffers and instanced arrays.
 
 PerformanceModel's API allows us to exploit batching and instancing, while exposing its elements as
-abstract [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) types.
+abstract [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) types.
 
-[Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) is the abstract base class for
+[Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) is the abstract base class for
 the various xeokit components that represent models, objects, or anonymous visible elements. An Entity has a unique ID and can be
 individually shown, hidden, selected, highlighted, ghosted, culled, picked and clipped, and has its own World-space boundary.
 
- * A PerformanceModel is an [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) that represents a model.
- * A PerformanceModel represents each of its objects with an [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html).
- * Each [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) has one or more meshes that define its shape.
+ * A PerformanceModel is an [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) that represents a model.
+ * A PerformanceModel represents each of its objects with an [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html).
+ * Each [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) has one or more meshes that define its shape.
  * Each mesh has either its own unique geometry, or shares a geometry with other meshes.
 
 ## GPU-Resident Geometry
@@ -62,18 +62,18 @@ not readable by JavaScript.
 
 ## Picking
 
-PerformanceModel supports picking of individual [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html),
-but does not yet support picking of 3D positions on their surfaces, the way [Mesh](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/mesh/Mesh.js~Mesh.html)es
+PerformanceModel supports picking of individual [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html),
+but does not yet support picking of 3D positions on their surfaces, the way [Mesh](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/mesh/Mesh.js~Mesh.html)es
 in scene graphs can.
 
 ## Example 1: Geometry Instancing
 
-In the example below, we'll use a [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html)
+In the example below, we'll use a [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html)
 to build a simple table model using geometry instancing.
 
 We'll start by adding a reusable box-shaped geometry to our PerformanceModel.
 
-Then, for each object in our model we'll add an [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)
+Then, for each object in our model we'll add an [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html)
 that has a mesh that instances our box geometry, transforming and coloring the instance.
 
 
@@ -85,7 +85,7 @@ Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/exam
 ````javascript
 import {Viewer} from "../src/viewer/Viewer.js";
 import {PerformanceModel} from
-    "../src/scene/PerformanceModels/PerformanceModel.js";
+    "../src/viewer/scene/PerformanceModels/PerformanceModel.js";
 
 const viewer = new Viewer({
     canvasId: "myCanvas",
@@ -258,7 +258,7 @@ performanceModel.finalize();
 
 ## Finding Entities
 
-As mentioned earlier, [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) is
+As mentioned earlier, [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) is
 the abstract base class for components that represent models, objects, or just
 anonymous visible elements.
 
@@ -280,7 +280,7 @@ const blueLeg = viewer.scene.objects["blueLeg"];
 
 ## Example 2: Geometry Batching
 
-Let's once more use a [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html)
+Let's once more use a [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html)
 to build the simple table model, this time exploiting geometry batching.
 
 Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#sceneRepresentation_PerformanceModel_batching).
@@ -289,7 +289,7 @@ Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/exam
 
 ````javascript
 import {Viewer} from "../src/viewer/Viewer.js";
-import {PerformanceModel} from "../src/scene/PerformanceModel/PerformanceModel.js";
+import {PerformanceModel} from "../src/viewer/scene/PerformanceModel/PerformanceModel.js";
 
 const viewer = new Viewer({
     canvasId: "myCanvas",
@@ -427,17 +427,17 @@ const blueLeg = viewer.scene.objects["blueLeg"];
 
 ## Classifying with Metadata
 
-In the previous examples, we used [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) to build
+In the previous examples, we used [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html) to build
 two versions of the same table model, to demonstrate geometry batching and geometry instancing.
 
-We'll now classify our [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) with metadata. This metadata
-will work the same for both our examples, since they create the exact same structure of [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html)
+We'll now classify our [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) with metadata. This metadata
+will work the same for both our examples, since they create the exact same structure of [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html)
 to represent their models and objects. The abstract Entity type is, after all, intended to provide an abstract interface through which differently-implemented scene content can be accessed uniformly.
 
 
 To create the metadata, we'll create a [MetaModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html) for our model,
 with a [MetaObject](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) for each of it's objects. The MetaModel and MetaObjects
-get the same IDs as the [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) that represent their model and objects within our scene.
+get the same IDs as the [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) that represent their model and objects within our scene.
 
 ```` javascript
 const furnitureMetaModel = viewer.metaScene // This is the MetaScene for the Viewer
@@ -512,7 +512,7 @@ const furnitureMetaModel = viewer.metaScene // This is the MetaScene for the Vie
 
 Having created and classified our model (either the instancing or batching example), we can now find the [MetaModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaModel.js~MetaModel.html)
 and [MetaObjects](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaObjectjs~MetaObject.html) using the IDs of their
-corresponding [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html).
+corresponding [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html).
 
 ````JavaScript
 const furnitureMetaModel = scene.metaScene.metaModels["furniture"];
@@ -520,7 +520,7 @@ const furnitureMetaModel = scene.metaScene.metaModels["furniture"];
 const redLegMetaObject = scene.metaScene.metaObjects["redLeg"];
 ````
 
-In the snippet below, we'll log metadata on each [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) we click on:
+In the snippet below, we'll log metadata on each [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) we click on:
 
 ````JavaScript
  viewer.scene.input.on("mouseclicked", function (coords) {
@@ -556,15 +556,15 @@ const blueLegMetaObject = tableMetaObject.children[2];
 const yellowLegMetaObject = tableMetaObject.children[3];
 ````
 
-Given an [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html), we can find the object or model of which it is a part, or the objects that comprise it. We can also generate UI
+Given an [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html), we can find the object or model of which it is a part, or the objects that comprise it. We can also generate UI
 components from the metadata, such as the tree view demonstrated in [this demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter).
 
 This hierarchy allows us to express the hierarchical structure of a model while representing it in
-various ways in the 3D scene (such as with [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html), which
+various ways in the 3D scene (such as with [PerformanceModel](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html), which
 has a non-hierarchical scene representation).
 
 Note also that a [MetaObject](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/metadata/MetaObject.js~MetaObject.html) does not need to have a corresponding
-[Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/Entity.js~Entity.html) and vice-versa.
+[Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) and vice-versa.
 
 ## Streaming Support
 

@@ -36,8 +36,8 @@ Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/exam
 [![](http://xeokit.io/img/pbr300x200.png)](https://xeokit.github.io/xeokit-sdk/examples/#materials_MetallicMaterial)
 
 At the lowest level within the SDK, xeokit's 3D engine supports these workflows with
-its [MetallicMaterial](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/materials/MetallicMaterial.js~MetallicMaterial.html) and
-[SpecularcMaterial](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/materials/SpecularMaterial.js~SpecularMaterial.html)
+its [MetallicMaterial](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/materials/MetallicMaterial.js~MetallicMaterial.html) and
+[SpecularcMaterial](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/materials/SpecularMaterial.js~SpecularMaterial.html)
 components.
 
 At a higher level, xeokit loads glTF 2.0 models containing these workflows via
@@ -56,7 +56,7 @@ smoothly-shaded surfaces or textures, xeokit supports the non-realistic
 Blinn/Phong rendering model.
 
 At the lowest level within the SDK, xeokit's 3D engine supports Blinn/Phong
-with its [PhongMaterial](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/materials/PhongMaterial.js~PhongMaterial.html)
+with its [PhongMaterial](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/materials/PhongMaterial.js~PhongMaterial.html)
 component, while at a higher level most of its model loading plugins
 support Blinn/Phong either by default, or as specified by the model data.
 
@@ -75,7 +75,7 @@ for each material, a Lambertian material has only an RGBA color. These use less 
 and a very simple shader within xeogl's core 3D engine.
 
 At the lowest level within the SDK, xeokit's 3D engine supports Lambertian
-materials with its [LambertMaterial](https://xeokit.github.io/xeokit-sdk/docs/class/src/scene/materials/LambertMaterial.js~LambertMaterial.html)
+materials with its [LambertMaterial](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/materials/LambertMaterial.js~LambertMaterial.html)
 component, while at the higher level most of its model loading plugins are able to
 override the materials specified by model data with Lambert materials.
 
