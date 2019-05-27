@@ -7,7 +7,9 @@ In this tutorial you'll learn how to use xeokit's [SectionPlanesPlugin](https://
 to create cross-sectional views of models to reveal inner structures.
 
 xeokit lets us create an unlimited number of section planes. We can also
-dynamically update them, as well as save and load them with BCF viewpoints.
+dynamically update them, as well as save and load them within BCF viewpoints.
+
+The SectionPlanesPlugin shows an overview of all your SectionPlanes in a separate overview canvas. When the overview is shown, you can click a plane in the overview to activate a 3D control with which you can interactively reposition its corresponding SectionPlane in the main canvas.
 
 ## Example
 
@@ -15,11 +17,9 @@ In the example below, we'll use a [GLTFLoaderPlugin](https://xeokit.github.io/xe
 to load the Schependomlaan house model. When the model has loaded, we'll slice it half with a [SectionPlanesPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html),
 which creates two [SectionPlanes](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/sectionPlane/SectionPlane.js~SectionPlane.html) in the [Viewer](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html)'s [Scene](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/scene/Scene.js~Scene.html).
 
-Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BCF_SaveViewpoint).
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#gizmos_SectionPlanesPlugin).
 
-[![](http://xeokit.io/img/docs/BCFViewpointsPlugin/bcfViewpointSave.png)](https://xeokit.github.io/xeokit-sdk/examples/#BCF_SaveViewpoint)
-
-[SectionPlanesPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html)
+[![](https://user-images.githubusercontent.com/83100/57724962-406e9a00-768c-11e9-9f1f-3d178a3ec11f.gif)](https://xeokit.github.io/xeokit-sdk/examples/#gizmos_SectionPlanesPlugin)
 
 ```javascript
 import {Viewer} from "../src/viewer/Viewer.js";
@@ -76,6 +76,10 @@ We can also dynamically update them:
 sectionPlane1.pos = [0, 10, 0];
 sectionPlane1.dir = [1.0, 0.5, 0.5];
 ````
+
+## Overview Canvas
+
+The 
 
 ## Selective Clipping
 
