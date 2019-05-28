@@ -29,6 +29,10 @@
             <td>Save and load viewer state as BCF viewpoints. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/BCF-Viewpoints">More info..</a>]</td>
         </tr>
         <tr>
+            <td nowrap><b>Annotations</b></td>
+            <td>Pin 3D annotation labels on your models. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Annotations">More info..</a>]</td>
+       </tr>
+        <tr>
             <td nowrap><b>Section planes</b></td>
             <td>Create cross-section clipping planes to reveal model structures. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Section-Planes">More info..</a>]</td>
         </tr>
