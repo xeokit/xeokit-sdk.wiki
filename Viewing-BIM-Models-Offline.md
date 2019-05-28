@@ -18,6 +18,7 @@ xeokit is agnostic of where these files come from, however for the purpose of de
 - [Example](#example)
 - [Setting Initial States for IFC Types](#setting-initial-states-for-ifc-types)
 - [Masking what IFC Types are Loaded](#masking-what-ifc-types-are-loaded)
+- [Prioritizing the order in which IFC Types are Loaded](#prioritizing-the-order-in-which-ifc-types-are-loaded)
 - [Creating the Files](#creating-the-files)
 
 ## Example
@@ -120,12 +121,15 @@ const parent = metaObject.parent; // "2SWZMQPyD9pfT9q87pgXa1"
 
 When loading metadata, GLTFLoaderPlugin will also by default apply certain
 initial states to objects whose types match known standard IFC types. For example,
-setting "IfcSpace" types invisible and unpickable, setting "IfcWindow"
+setting ````IfcSpace```` types invisible and unpickable, setting ````IfcWindow````
 types blue and transparent, etc.
 
 GLTFLoaderPlugin has a default map of these states, but we can override
 that as needed to apply our own states. In the example below, our map is
-the same as the default, except that we'll set "IfcWall" types purple.
+the same as the default, except that we'll set ````IfcWall```` types purple.
+
+The ````priority```` properties are used to set the order in which the objects 
+load, which we'll explain a couple of sections down.
 
 Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_objectDefaults).
 
@@ -136,22 +140,38 @@ Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/exam
 // Define our own custom initial states for objects
 
  const myObjectDefaults = {
+    IfcWall: {
+        colorize: [ 0.537255, 0.537255, 0.837255],
+        priority: 0
+    },
+    IfcRoof: {
+        colorize: [0.837255, 0.203922, 0.270588],
+        priority: 0
+    },
+    IfcSlab: {
+        colorize: [0.837255, 0.603922, 0.670588],
+        priority: 0
+    },
+    IfcDoor: {
+        colorize: [0.637255, 0.603922, 0.670588],
+        priority: 1
+    },
+    IfcStair: {
+        colorize: [0.637255, 0.603922, 0.670588],
+        priority: 2
+    },
+    IfcColumn: {
+        colorize: [0.137255, 0.403922, 0.870588],
+        priority: 3
+    },
     IfcSpace: {
         colorize: [0.137255, 0.403922, 0.870588],
         pickable: false,
         visible: false,
-        opacity: 0.5
+        opacity: 0.5,
+        priority: 3
     },
-    IfcRoof: {
-        colorize: [0.837255, 0.203922, 0.270588]
-    },
-    IfcSlab: {
-        colorize: [0.837255, 0.603922, 0.670588]
-    },
-    IfcWall: {
-        colorize: [ 0.537255, 0.537255, 0.837255]
-    },
-
+    
     //...
 
     DEFAULT: { // All other types get this color
@@ -198,6 +218,14 @@ const model = gltfLoader.load({
      excludeTypes: ["IfcSpace"]
 });
  ````
+## Prioritizing the order in which IFC Types are Loaded
+
+Notice the ````priority```` properties on the the ````myObjectStates```` map above. That property allows us to set the order in which the ````GLTFLoaderPlugin```` loads objects, based on their IFC types. 
+
+In our example, ````GLTFLoaderPlugin```` will load ````IfcWall````, ````IfcRoof```` and ````IfcSlab```` objects first, begin rendering those, then load ````IfcStair````objects, then ```IfcColumn``` objects, and so on.
+
+This provides a more interesting user experience, where the user can navigate the most visually interesting objects first, while the less-interesting objects load in the background.
+
 
 ## Creating the Files
 
