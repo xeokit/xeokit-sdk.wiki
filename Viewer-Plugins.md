@@ -7,7 +7,7 @@ So far, we have the following plugins:
 
 | Plugin | Description | Demo | API Docs | User Guide |
 |:--------------------------- | :------------- | :-------- | :-------- | :------- |
-|AnnotationsPlugin       | Pins 3D labels on your models | [Demo](https://xeokit.github.io/xeokit-sdk/examples/#annotations_hoverShowLabel) | [Docs](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/AnnotationsPlugin/AnnotationsPlugin.js~AnnotationsPlugin.html) | |
+|AnnotationsPlugin       | Pins 3D labels on your models | [Demo](https://xeokit.github.io/xeokit-sdk/examples/#annotations_hoverShowLabels) | [Docs](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/AnnotationsPlugin/AnnotationsPlugin.js~AnnotationsPlugin.html) | |
 | AxisGizmoPlugin       | Shows the coordinate system axis | [Demo](https://xeokit.github.io/xeokit-sdk/examples/#gizmos_AxisGizmoPlugin) | [Docs](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/AxisGizmoPlugin/AxisGizmoPlugin.js~AxisGizmoPlugin.html) | |
 | BCFViewPointsPlugin   | Saves and loads BCF viewpoints | [Demo](https://xeokit.github.io/xeokit-sdk/examples/#BCF_LoadViewpoint) | [Docs](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html) | [Guide](https://github.com/xeokit/xeokit-sdk/wiki/BCF-Viewpoints) |
 | BIMServerLoaderPlugin | Loads models from BIMServer | [Demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMServer_Schependomlaan) | [Docs](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) | [Guide](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) |
