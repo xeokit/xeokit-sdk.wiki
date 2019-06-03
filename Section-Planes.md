@@ -77,10 +77,6 @@ sectionPlane1.pos = [0, 10, 0];
 sectionPlane1.dir = [1.0, 0.5, 0.5];
 ````
 
-## Overview Canvas
-
-The 
-
 ## Selective Clipping
 
 Each [Entity](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) within our model allows us to set whether or not it is
