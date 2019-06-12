@@ -8,7 +8,7 @@ and perpetual licenses depending on the customer software-specific usage scenari
 
 If you are working on a SaaS project, creating a commercial application
 or just need more flexibility, you can purchase a commercial license that
-allows special license terms and a dedicated support.
+allows special license terms and dedicated support.
 
 ### Contributing
 If you want to contribute back to our repositories, then please see
