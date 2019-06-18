@@ -110,7 +110,7 @@ We can get IFC metadata for the model and its objects like this:
 const metaModel = viewer.metaScene.metaModels["myModel"];
 
 // Get metadata on an object
-const metaObject = metaModel.metaObjects["3NI6Sp$yf87eKCx0T$FWj3"];
+const metaObject = viewer.metaScene.metaObjects["3NI6Sp$yf87eKCx0T$FWj3"];
 
 const name = metaObject.name; // "stelkozijn",
 const type = metaObject.type; // "IfcWindow",

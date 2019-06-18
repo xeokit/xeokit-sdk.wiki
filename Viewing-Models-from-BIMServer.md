@@ -66,7 +66,7 @@ const viewer = new Viewer({
 const bimServerClient = new BimServerClient(bimServerAddress);
 
 // Add a BIMServerLoaderPlugin
-const bimServerLoaderPlugin = new BIMServerLoaderPlugin(viewer, {
+const bimServerLoader = new BIMServerLoaderPlugin(viewer, {
     bimServerClient: bimServerClient
 });
 
