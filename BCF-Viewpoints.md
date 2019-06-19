@@ -20,6 +20,7 @@ component that saves and loads JSON-encoded viewpoints that conform to the <a hr
 - [Example](#example)
 - [BCF Viewpoint Data](#bcf-viewpoint-data)
 - [Loading a BCF Viewpoint](#loading-a-bcf-viewpoint)
+- [Handling BCF Incompatibility with xeokit's Camera](#handling-bcf-incompatibility-with-xeokit-s-camera)
 
 ## Example
 
@@ -103,17 +104,18 @@ we created with our [SectionPlanesPlugin](https://xeokit.github.io/xeokit-sdk/do
 * the visibility and selection status of all the [Nodes](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/nodes/Node.js~Node.html) in the scene that represent objects (see [Scene Graphs](https://github.com/xeokit/xeokit-sdk/wiki/Scene-Graphs) for how Nodes can be objects), and
 * a data URI containing a PNG snapshot of the canvas.
 
+ 
 ````json
 {
     "perspective_camera": {
         "camera_view_point": {"x": -2.36, "y": 18.96, "z": -26.12},
-        "camera_direction": {"x": 10.97, "y": 5.82, "z": -11.22},
+        "camera_direction":  {"x": 0.55, "y": -0.54, "z": 0.62},
         "camera_up_vector": {"x": 0.36, "y": 0.82, "z": 0.40},
         "field_of_view": 60
     },
     "orthogonal_camera": {
         "camera_view_point": {"x": -2.36, "y": 18.96, "z": -26.12},
-        "camera_direction": {"x": 10.97, "y": 5.82, "z": -11.22},
+        "camera_direction":  {"x": 0.55, "y": -0.54, "z": 0.62},
         "camera_up_vector": {"x": 0.36, "y": 0.82, "z": 0.40},
         "view_to_world_scale": 1
     },
@@ -207,10 +209,7 @@ Then, when the model has loaded, we'll use the BCFViewpointsPlugin to load our v
 ````javascript
 model.on("loaded", () => {
 
-    bcfViewpoints.getViewpoint();
-    const viewpointStr = JSON.stringify(viewpoint, null, 4);
-
-    console.log(viewpointStr);
+    bcfViewpoints.setViewpoint(viewpoint);
 });
 ````
 
@@ -219,3 +218,25 @@ And voilà - our viewer is restored to the state captured in the BCF viewpoint.
 Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BCF_LoadViewpoint) of how the viewpoint is loaded.
 
 [![](http://xeokit.io/img/docs/BCFViewpointsPlugin/bcfViewpointSave.png)](https://xeokit.github.io/xeokit-sdk/examples/#BCF_LoadViewpoint)
+
+## Handling BCF Incompatibility with xeokit's Camera
+
+If you take a close look at the BCF viewpoint data's ````perspective_camera```` field, you'll notice that it's different from our original ````Camera#look````.
+
+xeokit's ````Camera#look```` is the current 3D *point-of-interest* (POI). A BCF viewpoint, however, has a *direction* vector instead of a POI, so  ````BCFViewpointsPlugin#getViewpoint```` needs to save xeokit's POI as a normalized vector
+ from ````Camera#eye```` to ````Camera#look````, which unfortunately loses that positional information.
+ 
+ Loading the viewpoint with ````BCFViewpointsPlugin#setViewpoint```` will (by default) restore ````Camera#look```` to the viewpoint's camera position, offset by the normalized vector.
+ 
+ That's not the ````Camera#look```` we saved, but we can compensate by configuring ````setViewpoint```` to set ````Camera#look```` to the closest surface intersection on the direction vector. Internally, ````setViewpoint````  supports this option by firing a ray along the vector, and if that hits an ````Entity````, sets ````Camera#look```` to ray's intersection point with the ````Entity````'s surface.
+ 
+ We can do this by restoring the viewpoint using a ````rayPick```` option:
+ 
+ ````javascript
+ model.on("loaded", () => {
+ 
+     bcfViewpoints.setViewpoint(viewpoint, {
+         rayCast: true
+     });
+ });
+ ````
