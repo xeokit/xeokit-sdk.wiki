@@ -230,7 +230,7 @@ xeokit's ````Camera#look```` is the current 3D *point-of-interest* (POI). A BCF 
  
  That's not the ````Camera#look```` we saved, but we can compensate by configuring ````setViewpoint```` to set ````Camera#look```` to the closest surface intersection on the direction vector. Internally, ````setViewpoint````  supports this option by firing a ray along the vector, and if that hits an ````Entity````, sets ````Camera#look```` to ray's intersection point with the ````Entity````'s surface.
  
- We can do this by restoring the viewpoint using a ````rayPick```` option:
+ We can do this by restoring the viewpoint using the ````rayCast```` option, which is :
  
  ````javascript
  model.on("loaded", () => {
