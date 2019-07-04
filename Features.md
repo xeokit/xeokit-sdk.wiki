@@ -30,7 +30,7 @@
         </tr>
         <tr>
             <td nowrap><b>Annotations</b></td>
-            <td>Pin 3D annotation labels on your models. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Annotations">More info..</a>]</td>
+            <td>Pin 3D annotation labels on your models. [<a href="https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/AnnotationsPlugin/AnnotationsPlugin.js~AnnotationsPlugin.html">More info..</a>]</td>
        </tr>
         <tr>
             <td nowrap><b>Section planes</b></td>
