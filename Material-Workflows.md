@@ -79,8 +79,8 @@ materials with its [LambertMaterial](https://xeokit.github.io/xeokit-sdk/docs/cl
 component, while at the higher level most of its model loading plugins are able to
 override the materials specified by model data with Lambert materials.
 
-Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_Schependomlaan) of a
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_glTF_Schependomlaan) of a
 BIM model with Lambertian materials.
 
-[![](http://xeokit.io/img/docs/BIMServerLoaderPlugin/schependomlaan.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_Schependomlaan)
+[![](http://xeokit.io/img/docs/BIMServerLoaderPlugin/schependomlaan.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_glTF_Schependomlaan)
 

@@ -147,7 +147,7 @@ that as needed to apply our own states. In the example below, our map is
 the same as the default, except that we'll set "IfcCovering" types green
 and "IfcDoor" types crimson.
 
-Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_objectDefaults).
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_glTF_objectDefaults).
 
 [![](http://xeokit.io/img/docs/BIMServerLoaderPlugin/objectDefaults.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMServer_objectDefaults)
 

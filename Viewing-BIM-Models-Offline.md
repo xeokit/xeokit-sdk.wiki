@@ -23,9 +23,9 @@ xeokit is agnostic of where these files come from, however for the purpose of de
 
 ## Example
 
-Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter).
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_glTF_OTCConferenceCenter).
 
-[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/conferenceCenter.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_OTCConferenceCenter)
+[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/conferenceCenter.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_glTF_OTCConferenceCenter)
 
 ## Loading a Model
 
@@ -131,9 +131,9 @@ the same as the default, except that we'll set ````IfcWall```` types purple.
 The ````priority```` properties are used to set the order in which the objects 
 load, which we'll explain a couple of sections down.
 
-Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_objectDefaults).
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_glTF_objectDefaults).
 
-[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/objectDefaults.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_objectDefaults)
+[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/objectDefaults.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_glTF_objectDefaults)
 
 
 ````javascript
@@ -194,9 +194,9 @@ const model = gltfLoader.load({
 
 We can optionally load only those objects that have the specified IFC types. In the example below, we'll load only the objects that represent walls, in order to create a plan view.
 
-Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_includeTypes_PlanView).
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_glTF_includeTypes_PlanView).
 
-[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/planView.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_includeTypes_PlanView)
+[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/planView.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_glTF_includeTypes_PlanView)
 
 
 ````javascript
