@@ -1,8 +1,3 @@
-[xeokit](http://xeokit.io) is a software development kit from [xeolabs](http://xeolabs.com) for viewing high-detail 3D models in the browser.
-
-The SDK is released under a [GPL V3](https://github.com/xeolabs/xeokit.io/wiki/License) dual-license, which allows free
-use for non-commercial purposes, with the option to buy a licence for commercial use.
-
 ![](http://xeokit.io/img/splash-slim.png)
 
 ## Resources
