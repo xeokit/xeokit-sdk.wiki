@@ -13,11 +13,16 @@ Core SDK with enough functionality to start building production apps.
 - [x] Load models from BIMServer
 - [x] BCF viewpoints
 - [x] [Feb 2019]  Release [v0.1.2-beta](https://github.com/xeokit/xeokit-sdk/releases)
+- [x] Annotations
+- [x] NavCube
+- [x] Editable cross sections
+- [x] [March 2019]  Release [v0.2.0-beta](https://github.com/xeokit/xeokit-sdk/releases) 
 
 ### Immediate goals
 
 Scale up performance, faster loading, more plugins.
 
+- [ ] Measurement plugins
 - [ ] Load Draco-compressed geometry from glTF
 - [ ] Load compressed geometry from BIMSurfer
 - [ ] 2D plan view navigation plugin
@@ -25,7 +30,6 @@ Scale up performance, faster loading, more plugins.
 - [ ] Shadows
 - [ ] Solid cross sections
 - [ ] Migrate to TypeScript
-- [ ] Open source funding
 
 ### Medium-term goals
 
