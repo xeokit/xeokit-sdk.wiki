@@ -36,7 +36,7 @@ For convence we're using a symbolic name, eg. ````index_size````, for each eleme
 | ````entity_ids```` | String | ID for each entity, as a string-encoded JSON array of strings |
 | ````entity_meshes```` | Uint32[] | For each entity, base index of a portion in ````mesh_positions````, ````mesh_normals````, ````mesh_indices```` and ````mesh_colors````. |
 | ````entity_is_objects_size```` | Uint8[] | For each entity, a flag indicating whether or not it represents an object |
-| ````positions_decode_matrix```` | Uint32[] | De-quantization matrix to decompress  ````positions```` |
+| ````positions_decode_matrix```` | Float32[] | De-quantization matrix to decompress  ````positions```` |
 
 
 
