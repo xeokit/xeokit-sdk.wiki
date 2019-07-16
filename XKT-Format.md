@@ -1,4 +1,9 @@
-## .XKT V1.0 Format 
+- [V1.0 Format](#v10)
+  * [Overview](#overview)
+  * [Implicit Mesh Order](#implicit-mesh-order)
+  * [Indices](#indices)
+
+## V1.0
 
 ### Overview
 
