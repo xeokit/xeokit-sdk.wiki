@@ -5,13 +5,12 @@
 
 ## Introduction
 
-In this tutorial we'll use xeokit's [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) to load BIM models with IFC metadata from the file system.
+xeokit provides two plugins for loading IFC geometry and metadata from the file system:
 
-This gives us the advantage of not having to store our models in the cloud, which may be useful if privacy and data ownership are concerns.
-
-We'll provide our model as a glTF file containing geometry for each element, along with a JSON file containing IFC metadata for each element.
-
-xeokit is agnostic of where these files come from, however for the purpose of demonstrating xeokit, I used a set of open source tools to generate them from IFC STEP files, which I'll describe at the end of this tutorial.
+* [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) - loads geometry from ````.glTF```` and IFC metadata from JSON
+* [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html) - loads geometry from ````.xkt```` format and metadata from JSON
+  
+Though loading from different formats, these plugins are virtually functionally identical. In this tutorial, we'll use the GLTFLoaderPlugin, but almost everything in this tutorial can also be done using the XKTLoaderPlugin.
 
 ## Contents
 
@@ -61,7 +60,6 @@ model.on("loaded", function() {
     viewer.cameraFlight.jumpTo(model);
 });
 ````
-
 
 ## Accessing Objects
 
@@ -220,11 +218,13 @@ const model = gltfLoader.load({
  ````
 ## Prioritizing the order in which IFC Types are Loaded
 
-Notice the ````priority```` properties on the the ````myObjectStates```` map above. That property allows us to set the order in which the ````GLTFLoaderPlugin```` loads objects, based on their IFC types. 
+ Notice the ````priority```` properties on the the ````myObjectStates```` map above. That property allows us to set the order in which the ````GLTFLoaderPlugin```` loads objects, based on their IFC types. 
 
 In our example, ````GLTFLoaderPlugin```` will load ````IfcWall````, ````IfcRoof```` and ````IfcSlab```` objects first, begin rendering those, then load ````IfcStair````objects, then ```IfcColumn``` objects, and so on.
 
 This provides a more interesting user experience, where the user can navigate the most visually interesting objects first, while the less-interesting objects load in the background.
+
+Note that this feature is not supported by ````XKTLoaderPlugin````.
 
 
 ## Creating the Files
