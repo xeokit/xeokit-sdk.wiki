@@ -33,7 +33,7 @@ The table below lists the elements within ````V1.0```` of the ````.xkt```` file 
 
 For convence we're using a symbolic name, eg. ````index_size````, for each element. 
 
- Element | Type | Description | Pako-Compressed |
+ Element | Type | Description | zlib-Compressed |
 |---|---|---|---|
 | ````version```` | Uint32 | The ````.xkt```` file format version. This is the first four bytes in the file. | | 
 | ````index_size```` | Uint32 | Byte size of the index. The index is is the following block, which provides a table of the sizes of certain subsequent elements within the file. | | 
@@ -60,10 +60,14 @@ For convence we're using a symbolic name, eg. ````index_size````, for each eleme
 | ````entity_is_objects_size```` | Uint8[] | For each entity, a flag indicating whether or not it represents an object | Yes |
 | ````positions_decode_matrix```` | Float32[] | De-quantization matrix to decompress  ````positions```` | Yes |
 
-### Pako Compression
+### zlib Compression
 
-Note the last column in the table above, which indicates that some of the elements are deflated using [pako.js](). When 
-loading ````.xkt````, those elements will be inflated using pako before being parsed.
+Note the last column in the table above, which indicates that some of the elements are deflated 
+using [zlib](http://www.zlib.net/). The [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) tool and the 
+[XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html) plugin both use 
+[pako.js](https://github.com/nodeca/pako), which is a JavaScript port of zlib, to deflate and inflate. 
+
+When loading ````.xkt````, XKTLoaderPlugin inflates those elements before parsing them.
 
 ### Geometry Arrays
 
