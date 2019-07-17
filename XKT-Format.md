@@ -78,6 +78,8 @@ The ````positions```` array is quantized to 16-bit integers, and will be dequant
 
 Both ````positions```` and ````normals```` are in *World* space. 
 
+For a simple reference example of geometry quantization and oct-encoding using JavaScript and WebGL, see the [mesh-quantization-example](https://github.com/tsherif/mesh-quantization-example) demo by [@tsherif](https://github.com/tsherif).
+
 ### Implicit Mesh Order
 
 There is an implicit order in which meshes appear in the geometry arrays, and ````mesh_positions````, ````mesh_normals```` and ````mesh_indices```` indicate which portion of the geometry arrays is 
