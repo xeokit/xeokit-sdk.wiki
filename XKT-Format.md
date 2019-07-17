@@ -37,19 +37,19 @@ Some elements are deflated using [zlib](http://www.zlib.net/). These are flagged
 |---|---|---|---|
 | ````version```` | Uint32 | The ````.xkt```` file format version. This is the first four bytes in the file. | | 
 | ````index_size```` | Uint32 | Byte size of the index. The index is is the following block, which provides a table of the sizes of certain subsequent elements within the file. | | 
-| ````positions_size```` | Uint32 | Byte size of ````positions````. This is the start of the index. | |
-| ````normals_size```` | Uint32 | Byte size of ````normals````. | |
-| ````indices_size```` | Uint32 | Byte size of ````indices````. | |
-| ````edge_indices_size```` | Uint32 | Byte size of ````edge_indices````. | |
-| ````mesh_positions_size```` | Uint32 | Byte size of ````mesh_positions````. | |
-| ````mesh_normals_size```` | Uint32 | Byte size of ````mesh_normals````. | |
-| ````mesh_indices_size```` | Uint32 | Byte size of ````mesh_indices````. | |
-| ````mesh_edge_indices_size```` | Uint32 | Byte size of ````mesh_edge_indices````. | |
-| ````mesh_colors_size```` | Uint32 | Byte size of ````mesh_colors````. | |
-| ````entity_ids_size```` | Uint32 | Byte size of ````entity_ids````. | |
-| ````entity_meshes_size```` | Uint32 | Byte size of ````entity_meshes````. | |
-| ````entity_is_objects_size```` | Uint32 | Byte size of````entity_is_objects````. | |
-| ````positions_decode_matrix_size```` | Uint32 | Byte size of ````positions_decode_matrix````. This is the end of the index. | |
+| ````positions_size```` | Uint32 | Byte size of deflated ````positions````. This is the start of the index. | |
+| ````normals_size```` | Uint32 | Byte size of deflated ````normals````. | |
+| ````indices_size```` | Uint32 | Byte size of deflated ````indices````. | |
+| ````edge_indices_size```` | Uint32 | Byte size of deflated ````edge_indices````. | |
+| ````mesh_positions_size```` | Uint32 | Byte size of deflated ````mesh_positions````. | |
+| ````mesh_normals_size```` | Uint32 | Byte size of deflated ````mesh_normals````. | |
+| ````mesh_indices_size```` | Uint32 | Byte size of deflated ````mesh_indices````. | |
+| ````mesh_edge_indices_size```` | Uint32 | Byte size of deflated ````mesh_edge_indices````. | |
+| ````mesh_colors_size```` | Uint32 | Byte size of deflated ````mesh_colors````. | |
+| ````entity_ids_size```` | Uint32 | Byte size of deflated ````entity_ids````. | |
+| ````entity_meshes_size```` | Uint32 | Byte size of deflated ````entity_meshes````. | |
+| ````entity_is_objects_size```` | Uint32 | Byte size of deflated ````entity_is_objects````. | |
+| ````positions_decode_matrix_size```` | Uint32 | Byte size of deflated ````positions_decode_matrix````. This is the end of the index. | |
 | ````positions````  | Uint16[] | Quantized positions for all meshes.  | Yes |
 | ````normals```` | Uint8[] | Oct-encoded normals for all meshes. | Yes |
 | ````indices```` | Uint32[] | Geometry triangle indices for all meshes. Has three elements per triangle. | Yes |
