@@ -58,7 +58,7 @@ Some elements are deflated using [zlib](http://www.zlib.net/). These are flagged
 | ````mesh_normals```` | Uint32[] | For each mesh, base index of a portion in ````normals````.  | Yes |
 | ````mesh_indices```` | Uint32[] | For each mesh, base index of a portion in ````indices```` | Yes |
 | ````mesh_edge_indices```` | Uint32[] | For each mesh, base index of a portion in ````edge_indices```` | Yes |
-| ````mesh_colors```` | Uint8[] | For each mesh, an RGBA color (four elements) | Yes |
+| ````mesh_colors```` | Uint8[] | For each mesh, an RGBA color. Has four elements per color, each in range ````[0..255]````. The fourth element, *alpha*, is opacity.| Yes |
 | ````entity_ids```` | String | ID for each entity, as a string-encoded JSON array of strings | Yes |
 | ````entity_meshes```` | Uint32[] | For each entity, base index of a portion in ````mesh_positions````, ````mesh_normals````, ````mesh_indices```` and ````mesh_colors````. | Yes |
 | ````entity_is_objects_size```` | Uint8[] | For each entity, a flag indicating whether or not it represents an object | Yes |
