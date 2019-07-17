@@ -5,12 +5,10 @@
 
 The ````.xkt```` format is xeokit's native binary format, which may be loaded using the [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html). 
 
-This page describes the format, with the intention of helping developers to write their own 
-tools for converting models to ````.xkt````. 
+This page describes the ````.xkt```` format, with the intention of helping developers to write their own 
+tools for exporting models to ````.xkt````. 
 
-The node.js-based [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) tool is provided as a means to convert 
-your ````glTF```` files to *````.xkt````* format, and also as a reference implementation of an ````.xkt```` generator. Use the source code 
-for that tool in combination with this document. 
+The [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) tool provides a means to convert our ````glTF```` files to *````.xkt````*. It'ss also a reference implementation intended to help developers create their own ````.xkt```` exporters. 
 
 ## Contents
 
@@ -22,7 +20,7 @@ for that tool in combination with this document.
   * [Indices](#indices)
   * [Meshes](#meshes)
   * [Entity IDs](#entity-ids)
-  * [Work Remaining](#work-remaining)
+  * [Improvements Needed](#improvements-needed)
     + [Geometry reuse](#geometry-reuse)
 
 ## XKT V1.0
@@ -32,6 +30,8 @@ for that tool in combination with this document.
 The table below lists the elements within ````V1.0```` of the ````.xkt```` file format. 
 
 For convence we're using a symbolic name, eg. ````index_size````, for each element. 
+
+Some elements are deflated using [zlib](http://www.zlib.net/). These are flagged in the fourth column.
 
  Element | Type | Description | zlib-Compressed |
 |---|---|---|---|
@@ -60,14 +60,14 @@ For convence we're using a symbolic name, eg. ````index_size````, for each eleme
 | ````entity_is_objects_size```` | Uint8[] | For each entity, a flag indicating whether or not it represents an object | Yes |
 | ````positions_decode_matrix```` | Float32[] | De-quantization matrix to decompress  ````positions```` | Yes |
 
-### zlib Compression
+### zlib Deflation
 
 Note the last column in the table above, which indicates that some of the elements are deflated 
 using [zlib](http://www.zlib.net/). The [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) tool and the 
 [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html) plugin both use 
 [pako.js](https://github.com/nodeca/pako), which is a JavaScript port of zlib, to deflate and inflate. 
 
-When loading ````.xkt````, XKTLoaderPlugin inflates those elements before parsing them.
+When loading ````.xkt````, ````XKTLoaderPlugin```` inflates those elements before parsing them.
 
 ### Geometry Arrays
 
@@ -103,7 +103,7 @@ let y2 = positions[ i2 + 1 ];
 let z2 = positions[ i2 + 2 ];
 ```` 
 
-Recall that the position is quantized to 16-bit integer values. 
+Recall that the position is quantized to 16-bit integers. To de-quantize it, we would need to multiply it by ````positions_decode_matrix````. 
 
 ### Indices
 
@@ -179,7 +179,7 @@ Each entity has a string ID, which we can get like so:
 let entityId = entity_ids[ entityIdx ];
 ````
 
-### Work Remaining
+### Improvements Needed
 
 #### Geometry reuse
  
