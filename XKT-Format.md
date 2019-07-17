@@ -1,97 +1,182 @@
-- [V1.0 Format](#v10)
+> ***See also:***
+> * [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html) - loading models from ````.xkt```` format
+
+## Introduction
+
+The ````.xkt```` format is xeokit's native binary format, which may be loaded using the [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html). 
+
+This page describes the format, with the intention of helping developers to write their own 
+tools for converting models to ````.xkt````. 
+
+The node.js-based [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) tool is also provided as a means to convert 
+your ````glTF```` files to *````.xkt````* format, and also as a reference implementation of an ````.xkt```` generator. Use the source code 
+for that tool in conjunction with this document. 
+
+## Contents
+
+- [XKT V1.0](#v10)
   * [Overview](#overview)
+  * [Pako Compression](#pako-compression)
+  * [Geometry Arrays](#geometry-arrays)
   * [Implicit Mesh Order](#implicit-mesh-order)
   * [Indices](#indices)
+  * [Meshes](#meshes)
+  * [Entity IDs](#entity-ids)
+  * [Work Remaining](#work-remaining)
+    + [Geometry reuse](#geometry-reuse)
 
-## V1.0
+## XKT V1.0
 
 ### Overview
 
-The table below lists the elements within V1.0 of the ````.xkt```` file format. 
+The table below lists the elements within ````V1.0```` of the ````.xkt```` file format. 
 
 For convence we're using a symbolic name, eg. ````index_size````, for each element. 
 
- Element | Type | Description |
-|---|---|---|
-| ````version```` | Uint32 | The ````.xkt```` file format version. This is the first four bytes in the file. | 
-| ````index_size```` | Uint32 | Byte size of the index. The index is is the following block, which provides a table of the sizes of certain subsequent elements within the file. | 
-| ````positions_size```` | Uint32 | Byte size of ````positions````. This is the start of the index. |
-| ````normals_size```` | Uint32 | Byte size of ````normals````. |
-| ````indices_size```` | Uint32 | Byte size of ````indices````. |
-| ````mesh_positions_size```` | Uint32 | Byte size of ````mesh_positions````. |
-| ````mesh_normals_size```` | Uint32 | Byte size of ````mesh_normals````. |
-| ````mesh indices size```` | Uint32 | Byte size of ````mesh_indices````. |
-| ````mesh_colors_size```` | Uint32 | Byte size of ````mesh_colors````. |
-| ````entity_ids_size```` | Uint32 | Byte size of ````entity_ids````. |
-| ````entity_meshes_size```` | Uint32 | Byte size of ````entity_meshes````. |
-| ````entity_is_objects_size```` | Uint32 | Byte size of````entity_is_objects````. |
-| ````positions_decode_matrix_size```` | Uint32 | Byte size of ````positions_decode_matrix````. This is the end of the index. |
-| ````positions````  | Uint16[] | Quantized positions for all meshes.  |
-| ````normals```` | Uint8[] | Oct-encoded normals for all meshes. |
-| ````indices```` | Uint32[] | Geometry indices for all meshes. |
-| ````mesh_positions```` | Uint32[] | For each mesh, base index of a portion in ````positions````.|
-| ````mesh_normals```` | Uint32[] | For each mesh, base index of a portion in ````normals````.  |
-| ````mesh_indices```` | Uint32[] | For each mesh, base index of a portion in ````indices```` |
-| ````mesh_colors```` | Uint8[] | For each mesh, an RGBA color (four elements) |
-| ````entity_ids```` | String | ID for each entity, as a string-encoded JSON array of strings |
-| ````entity_meshes```` | Uint32[] | For each entity, base index of a portion in ````mesh_positions````, ````mesh_normals````, ````mesh_indices```` and ````mesh_colors````. |
-| ````entity_is_objects_size```` | Uint8[] | For each entity, a flag indicating whether or not it represents an object |
-| ````positions_decode_matrix```` | Float32[] | De-quantization matrix to decompress  ````positions```` |
+ Element | Type | Description | Pako-Compressed |
+|---|---|---|---|
+| ````version```` | Uint32 | The ````.xkt```` file format version. This is the first four bytes in the file. | | 
+| ````index_size```` | Uint32 | Byte size of the index. The index is is the following block, which provides a table of the sizes of certain subsequent elements within the file. | | 
+| ````positions_size```` | Uint32 | Byte size of ````positions````. This is the start of the index. | |
+| ````normals_size```` | Uint32 | Byte size of ````normals````. | |
+| ````indices_size```` | Uint32 | Byte size of ````indices````. | |
+| ````mesh_positions_size```` | Uint32 | Byte size of ````mesh_positions````. | |
+| ````mesh_normals_size```` | Uint32 | Byte size of ````mesh_normals````. | |
+| ````mesh indices size```` | Uint32 | Byte size of ````mesh_indices````. | |
+| ````mesh_colors_size```` | Uint32 | Byte size of ````mesh_colors````. | |
+| ````entity_ids_size```` | Uint32 | Byte size of ````entity_ids````. | |
+| ````entity_meshes_size```` | Uint32 | Byte size of ````entity_meshes````. | |
+| ````entity_is_objects_size```` | Uint32 | Byte size of````entity_is_objects````. | |
+| ````positions_decode_matrix_size```` | Uint32 | Byte size of ````positions_decode_matrix````. This is the end of the index. | |
+| ````positions````  | Uint16[] | Quantized positions for all meshes.  | Yes |
+| ````normals```` | Uint8[] | Oct-encoded normals for all meshes. | Yes |
+| ````indices```` | Uint32[] | Geometry indices for all meshes. | Yes |
+| ````mesh_positions```` | Uint32[] | For each mesh, base index of a portion in ````positions````.| Yes |
+| ````mesh_normals```` | Uint32[] | For each mesh, base index of a portion in ````normals````.  | Yes |
+| ````mesh_indices```` | Uint32[] | For each mesh, base index of a portion in ````indices```` | Yes |
+| ````mesh_colors```` | Uint8[] | For each mesh, an RGBA color (four elements) | Yes |
+| ````entity_ids```` | String | ID for each entity, as a string-encoded JSON array of strings | Yes |
+| ````entity_meshes```` | Uint32[] | For each entity, base index of a portion in ````mesh_positions````, ````mesh_normals````, ````mesh_indices```` and ````mesh_colors````. | Yes |
+| ````entity_is_objects_size```` | Uint8[] | For each entity, a flag indicating whether or not it represents an object | Yes |
+| ````positions_decode_matrix```` | Float32[] | De-quantization matrix to decompress  ````positions```` | Yes |
 
+### Pako Compression
 
+Note the last column in the table above, which indicates that some of the elements are deflated using [pako.js](). When 
+loading ````.xkt````, those elements will be inflated using pako before being parsed.
+
+### Geometry Arrays
+
+````positions````, ````normals```` and ````indices```` are the concatenation of the geometries for all the 
+meshes in the model. 
+
+The ````positions```` array is quantized to 16-bit integers, and will be dequantized in xeokit's shaders using ````positions_decode_matrix````. The ````normals```` array is oct-encoded to 8-bit integers, and will be also decoded in xeokit's shaders.  
+
+Both ````positions```` and ````normals```` are in *World* space. 
 
 ### Implicit Mesh Order
 
-````positions````, ````normals```` and ````indices```` are the concatenation of the geometry arrays for all the 
-meshes in the model. There is an implicit order in which meshes appear in these arrays.
+There is an implicit order in which meshes appear in the geometry arrays, and ````mesh_positions````, ````mesh_normals```` and ````mesh_indices```` indicate which portion of the geometry arrays is 
+used for each mesh. These rely on the implicit mesh order. 
 
-````mesh_positions````, ````mesh_normals```` and ````mesh_indices```` indicate which portion of those arrays is 
-used for each mesh. These rely on the implicit mesh order just mentioned. 
-
-For example, the first position used by mesh ````n```` would be: 
+For example, the first position used by mesh ````meshIdx```` would be: 
 
 ````javascript
-let i = mesh_positions[ n ];
+let i = mesh_positions[ meshIdx ];
 let x = positions[ i + 0 ];
 let y = positions[ i + 1 ];
 let z = positions[ i + 2 ];
 ```` 
 
-while the last position used by mesh ````n```` would be: 
+while the last position used by mesh ````meshIdx```` would be: 
 
 ````javascript
-let i2 = mesh_positions[ n + 1 ] - 1;
+let i2 = mesh_positions[ meshIdx + 1 ] - 1;
 let x2 = positions[ i2 + 0 ];
 let y2 = positions[ i2 + 1 ];
 let z2 = positions[ i2 + 2 ];
 ```` 
 
+Recall that the position is quantized to 16-bit integer values. 
+
 ### Indices
 
-TODO
+The ````indices```` array indexes ````positions```` and ````normals````, to define the primitives within the model. Currently, these are assumed to be triangles.
+
+In the snippet below, we'll obtain the quantized World-space 3D positions of the vertices of the first triangle for mesh ````meshIdx````:
 
 ````javascript
+let indicesBaseIdx = mesh_indices[ meshIdx ];
+let positionsBaseIdx = mesh_positions[ meshIdx ];
 
-let i = mesh_indices[ n ];
-let i2 = mesh_positions[ n ];
+let a = indices[ indicesBaseIdx + 0 ];
+let b = indices[ indicesBaseIdx + 1 ];
+let c = indices[ indicesBaseIdx + 2 ];
 
-let a = indices[ i + 0 ];
-let b = indices[ i + 1 ];
-let c = indices[ i + 2 ];
+let ax = positions[ positionsBaseIdx + (a * 3) + 0];
+let ay = positions[ positionsBaseIdx + (a * 3) + 1];
+let az = positions[ positionsBaseIdx + (a * 3) + 2];
 
-let ax = positions[ i2 + (a * 3) + 0];
-let ay = positions[ i2 + (a * 3) + 1];
-let az = positions[ i2 + (a * 3) + 2];
+let bx = positions[ positionsBaseIdx + (b * 3) + 0];
+let by = positions[ positionsBaseIdx + (b * 3) + 1];
+let bz = positions[ positionsBaseIdx + (b * 3) + 2];
 
-let bx = positions[ i2 + (b * 3) + 0];
-let by = positions[ i2 + (b * 3) + 1];
-let bz = positions[ i2 + (b * 3) + 2];
-
-let cx = positions[ i2 + (c * 3) + 0];
-let cy = positions[ i2 + (c * 3) + 1];
-let cz = positions[ i2 + (c * 3) + 2];
+let cx = positions[ positionsBaseIdx + (c * 3) + 0];
+let cy = positions[ positionsBaseIdx + (c * 3) + 1];
+let cz = positions[ positionsBaseIdx + (c * 3) + 2];
 ````
 
-### 
+Note how ````mesh_indices```` contains a base index for each mesh to indicate its portion of ````indices````, and ````mesh_positions```` 
+contains a base index for each mesh to indicate its portion of ````positions````. We use ````mesh_positions````  to offset each 
+index to align it with the meshes portion in ````positions````. 
 
-The first mesh used by entity ````m```` would be:
+### Meshes
+
+In xeokit, an entity can have multiple meshes. For example, an entity representing a window could have a mesh representing the frame, 
+another representing the pane, another for the handle, and so on. 
+
+The ````entity_meshes```` array contains a base index into ````mesh_positions````, ````mesh_normals````, 
+````mesh_indices```` and ````mesh_colors```` for each entity. 
+
+
+Let's extend the previous snippet to obtain the quantized World-space 3D positions of the vertices of the first triangle within the first 
+mesh belonging to the entity at ````entityIdx````:
+
+````javascript
+let meshBaseIdx = entity_meshes[ entityIdx ];
+
+let indicesBaseIdx = mesh_indices[ meshBaseIdx ];
+let positionsBaseIdx = mesh_positions[ meshBaseIdx ];
+
+let a = indices[ indicesBaseIdx + 0 ];
+let b = indices[ indicesBaseIdx + 1 ];
+let c = indices[ indicesBaseIdx + 2 ];
+
+let ax = positions[ positionsBaseIdx + (a * 3) + 0];
+let ay = positions[ positionsBaseIdx + (a * 3) + 1];
+let az = positions[ positionsBaseIdx + (a * 3) + 2];
+
+let bx = positions[ positionsBaseIdx + (b * 3) + 0];
+let by = positions[ positionsBaseIdx + (b * 3) + 1];
+let bz = positions[ positionsBaseIdx + (b * 3) + 2];
+
+let cx = positions[ positionsBaseIdx + (c * 3) + 0];
+let cy = positions[ positionsBaseIdx + (c * 3) + 1];
+let cz = positions[ positionsBaseIdx + (c * 3) + 2];
+````
+
+### Entity IDs
+
+Each entity has a string ID, which we can get like so:
+
+````javascript
+let entityId = entity_ids[ entityIdx ];
+````
+
+### Work Remaining
+
+#### Geometry reuse
+ 
+ Currently there is no geometry reuse in ````.xkt````. Each geometry instance is transformed into World-space and 
+ concatenated to the geometry arrays, as if it was a separate geometry. This will be addressed in the next version of the 
+ ````.xkt```` format.  
