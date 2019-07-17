@@ -43,8 +43,8 @@ Some elements are deflated using [zlib](http://www.zlib.net/). These are flagged
 | ````edge_indices_size```` | Uint32 | Byte size of ````edge_indices````. | |
 | ````mesh_positions_size```` | Uint32 | Byte size of ````mesh_positions````. | |
 | ````mesh_normals_size```` | Uint32 | Byte size of ````mesh_normals````. | |
-| ````mesh indices size```` | Uint32 | Byte size of ````mesh_indices````. | |
-| ````mesh edge indices size```` | Uint32 | Byte size of ````mesh_edge_indices````. | |
+| ````mesh_indices_size```` | Uint32 | Byte size of ````mesh_indices````. | |
+| ````mesh_edge_indices_size```` | Uint32 | Byte size of ````mesh_edge_indices````. | |
 | ````mesh_colors_size```` | Uint32 | Byte size of ````mesh_colors````. | |
 | ````entity_ids_size```` | Uint32 | Byte size of ````entity_ids````. | |
 | ````entity_meshes_size```` | Uint32 | Byte size of ````entity_meshes````. | |
