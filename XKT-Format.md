@@ -10,7 +10,7 @@ tools for converting models to ````.xkt````.
 
 The node.js-based [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) tool is also provided as a means to convert 
 your ````glTF```` files to *````.xkt````* format, and also as a reference implementation of an ````.xkt```` generator. Use the source code 
-for that tool in conjunction with this document. 
+for that tool in combination with this document. 
 
 ## Contents
 
