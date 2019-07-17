@@ -14,7 +14,7 @@ The [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) tool prov
 
 - [XKT V1.0](#v10)
   * [Overview](#overview)
-  * [Pako Compression](#pako-compression)
+  * [zlib Deflation](#zlib-deflation)
   * [Geometry Arrays](#geometry-arrays)
   * [Implicit Mesh Order](#implicit-mesh-order)
   * [Indices](#indices)
