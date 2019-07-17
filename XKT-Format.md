@@ -40,9 +40,11 @@ Some elements are deflated using [zlib](http://www.zlib.net/). These are flagged
 | ````positions_size```` | Uint32 | Byte size of ````positions````. This is the start of the index. | |
 | ````normals_size```` | Uint32 | Byte size of ````normals````. | |
 | ````indices_size```` | Uint32 | Byte size of ````indices````. | |
+| ````edge_indices_size```` | Uint32 | Byte size of ````edge_indices````. | |
 | ````mesh_positions_size```` | Uint32 | Byte size of ````mesh_positions````. | |
 | ````mesh_normals_size```` | Uint32 | Byte size of ````mesh_normals````. | |
 | ````mesh indices size```` | Uint32 | Byte size of ````mesh_indices````. | |
+| ````mesh edge indices size```` | Uint32 | Byte size of ````mesh_edge_indices````. | |
 | ````mesh_colors_size```` | Uint32 | Byte size of ````mesh_colors````. | |
 | ````entity_ids_size```` | Uint32 | Byte size of ````entity_ids````. | |
 | ````entity_meshes_size```` | Uint32 | Byte size of ````entity_meshes````. | |
@@ -50,10 +52,12 @@ Some elements are deflated using [zlib](http://www.zlib.net/). These are flagged
 | ````positions_decode_matrix_size```` | Uint32 | Byte size of ````positions_decode_matrix````. This is the end of the index. | |
 | ````positions````  | Uint16[] | Quantized positions for all meshes.  | Yes |
 | ````normals```` | Uint8[] | Oct-encoded normals for all meshes. | Yes |
-| ````indices```` | Uint32[] | Geometry indices for all meshes. | Yes |
+| ````indices```` | Uint32[] | Geometry triangle indices for all meshes. Has three elements per triangle. | Yes |
+| ````edge_indices```` | Uint32[] | Geometry edge indices for all meshes. Has two elements per edge. | Yes |
 | ````mesh_positions```` | Uint32[] | For each mesh, base index of a portion in ````positions````.| Yes |
 | ````mesh_normals```` | Uint32[] | For each mesh, base index of a portion in ````normals````.  | Yes |
 | ````mesh_indices```` | Uint32[] | For each mesh, base index of a portion in ````indices```` | Yes |
+| ````mesh_edge_indices```` | Uint32[] | For each mesh, base index of a portion in ````edge_indices```` | Yes |
 | ````mesh_colors```` | Uint8[] | For each mesh, an RGBA color (four elements) | Yes |
 | ````entity_ids```` | String | ID for each entity, as a string-encoded JSON array of strings | Yes |
 | ````entity_meshes```` | Uint32[] | For each entity, base index of a portion in ````mesh_positions````, ````mesh_normals````, ````mesh_indices```` and ````mesh_colors````. | Yes |
@@ -71,21 +75,23 @@ When loading ````.xkt````, ````XKTLoaderPlugin```` inflates those elements befor
 
 ### Geometry Arrays
 
-````positions````, ````normals```` and ````indices```` are the concatenation of the geometries for all the 
-meshes in the model. 
+The ````positions````, ````normals````, ````indices```` and ````edge_indices```` arrays are the concatenation of the geometries for all the meshes in the model. 
 
 Both ````positions```` and ````normals```` are in *World* space.
 
-The ````positions```` array is quantized to 16-bit integers, and will be dequantized in xeokit's shaders using ````positions_decode_matrix````. The ````normals```` array is oct-encoded to 8-bit integers, and will be also decoded in xeokit's shaders.   
+The ````positions```` array is quantized to 16-bit integers, and will be dequantized in xeokit's shaders using ````positions_decode_matrix````. The ````normals```` array is oct-encoded to 8-bit integers, and will be also decoded in xeokit's shaders. For an example of geometry quantization and oct-encoding using JavaScript and WebGL, see the [mesh-quantization-example](https://github.com/xeolabs/mesh-quantization-example) demo by [@tsherif](https://github.com/tsherif). You can also find an example within the source code of [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt).
 
-For an example of geometry quantization and oct-encoding using JavaScript and WebGL, see the [mesh-quantization-example](https://github.com/xeolabs/mesh-quantization-example) demo by [@tsherif](https://github.com/tsherif). You can also find an example within the source code of [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt).
+The ````indices```` array defines triangles, with three elements per triangle.
+ 
+The ````edge_indices```` array defines the edges that xeokit draws for wireframe views, with two elements per edge. An ````.xkt```` exporter needs to generate those edge indices from the geometries, using the algorithm demonstrated in [buildEdgesindices.js](https://github.com/xeokit/xeokit-gltf-to-xkt/blob/master/src/glTFToXKT/lib/buildEdgeIndices.js) (a file within [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt)). 
+
 
 ### Implicit Mesh Order
 
 There is an implicit order in which meshes appear in the geometry arrays, and ````mesh_positions````, ````mesh_normals```` and ````mesh_indices```` indicate which portion of the geometry arrays is 
 used for each mesh. These rely on the implicit mesh order. 
 
-For example, the first position used by mesh ````meshIdx```` would be: 
+The first position used by mesh ````meshIdx```` is: 
 
 ````javascript
 let i = mesh_positions[ meshIdx ];
@@ -94,7 +100,7 @@ let y = positions[ i + 1 ];
 let z = positions[ i + 2 ];
 ```` 
 
-while the last position used by mesh ````meshIdx```` would be: 
+The last position used by mesh ````meshIdx```` is: 
 
 ````javascript
 let i2 = mesh_positions[ meshIdx + 1 ] - 1;
@@ -186,3 +192,5 @@ let entityId = entity_ids[ entityIdx ];
  Currently there is no geometry reuse in ````.xkt````. Each geometry instance is transformed into World-space and 
  concatenated to the geometry arrays, as if it was a separate geometry. This will be addressed in the next version of the 
  ````.xkt```` format.  
+ 
+ Even without geometry reuse, however, the geometry quantization, oct-encoding and zlib deflation still make the ````.xkt```` format an efficient option.
