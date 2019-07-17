@@ -33,7 +33,7 @@ For convence we're using a symbolic name, eg. ````index_size````, for each eleme
 
 Some elements are deflated using [zlib](http://www.zlib.net/). These are flagged in the fourth column.
 
- Element | Type | Description | zlib-Compressed |
+ Element | Type | Description | zlib-Deflated |
 |---|---|---|---|
 | ````version```` | Uint32 | The ````.xkt```` file format version. This is the first four bytes in the file. | | 
 | ````index_size```` | Uint32 | Byte size of the index. The index is is the following block, which provides a table of the sizes of certain subsequent elements within the file. | | 
