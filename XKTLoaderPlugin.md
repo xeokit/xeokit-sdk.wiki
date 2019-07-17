@@ -1,11 +1,12 @@
 > ***See also:***
 > * [Viewing BIM Models Offline](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - loading BIM models from the file system
 > * [Viewing Models from BIMServer](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - loading IFC models from BIMServer
+> * [XKT Format](https://github.com/xeokit/xeokit-sdk/wiki/XKT-Format) - ````.xkt```` format specification
 
 
 ## Introduction
 
-The [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html) loads models from xeokit's optimized *````.xkt````* format.  The *````.xkt````* format is a single BLOB, compressed using geometry quantization and [pako](https://nodeca.github.io/pako/). 
+The [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html) loads models from xeokit's optimized *````.xkt````* format.  The *````.xkt````* format is a single BLOB, compressed using geometry quantization and [zlib]([zlib](http://www.zlib.net/)). See [XKT Format](https://github.com/xeokit/xeokit-sdk/wiki/XKT-Format) for the format specification.
 
 Use the [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) tool to convert your ````glTF```` files to *````.xkt````* format.
 
