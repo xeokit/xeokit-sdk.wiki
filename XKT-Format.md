@@ -74,11 +74,11 @@ When loading ````.xkt````, ````XKTLoaderPlugin```` inflates those elements befor
 ````positions````, ````normals```` and ````indices```` are the concatenation of the geometries for all the 
 meshes in the model. 
 
-The ````positions```` array is quantized to 16-bit integers, and will be dequantized in xeokit's shaders using ````positions_decode_matrix````. The ````normals```` array is oct-encoded to 8-bit integers, and will be also decoded in xeokit's shaders.  
+Both ````positions```` and ````normals```` are in *World* space.
 
-Both ````positions```` and ````normals```` are in *World* space. 
+The ````positions```` array is quantized to 16-bit integers, and will be dequantized in xeokit's shaders using ````positions_decode_matrix````. The ````normals```` array is oct-encoded to 8-bit integers, and will be also decoded in xeokit's shaders.   
 
-For a simple reference example of geometry quantization and oct-encoding using JavaScript and WebGL, see the [mesh-quantization-example](https://github.com/tsherif/mesh-quantization-example) demo by [@tsherif](https://github.com/tsherif).
+For an example of geometry quantization and oct-encoding using JavaScript and WebGL, see the [mesh-quantization-example](https://github.com/xeolabs/mesh-quantization-example) demo by [@tsherif](https://github.com/tsherif). You can also find an example within the source code of [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt).
 
 ### Implicit Mesh Order
 
@@ -107,7 +107,7 @@ Recall that the position is quantized to 16-bit integers. To de-quantize it, we 
 
 ### Indices
 
-The ````indices```` array indexes ````positions```` and ````normals````, to define the primitives within the model. Currently, these are assumed to be triangles.
+The ````indices```` array indexes ````positions```` and ````normals````, to define the geometry primitives, which are currently assumed to be triangles.
 
 In the snippet below, we'll obtain the quantized World-space 3D positions of the vertices of the first triangle for mesh ````meshIdx````:
 
