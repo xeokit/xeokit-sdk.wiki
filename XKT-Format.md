@@ -8,7 +8,7 @@ The ````.xkt```` format is xeokit's native binary format, which may be loaded us
 This page describes the ````.xkt```` format, with the intention of helping developers to write their own 
 tools for exporting models to ````.xkt````. 
 
-The [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) tool provides a means to convert our ````glTF```` files to *````.xkt````*. It'ss also a reference implementation intended to help developers create their own ````.xkt```` exporters. 
+The [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) tool provides a means to convert our ````glTF```` files to *````.xkt````*. It's also a reference implementation intended to help developers create their own ````.xkt```` exporters. 
 
 ## Contents
 
