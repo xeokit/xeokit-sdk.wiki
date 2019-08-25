@@ -46,7 +46,7 @@
         </tr>
        <tr>
                     <td nowrap><b>NavCube</b></td>
-                    <td>Gizmo to jump or fly the camera to look at the 3D scene along each axis or diagonal. [<a href="https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/NavCubePlugin/NavCubePlugin.js~NavCubePlugin.html">More info..</a>]</td>
+                    <td>A gizmo to jump or fly the camera to look at the 3D scene along each axis or diagonal. [<a href="https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/NavCubePlugin/NavCubePlugin.js~NavCubePlugin.html">More info..</a>]</td>
                 </tr>
     <tr>
         <td nowrap><b>Extensible with plugins</b></td>
