@@ -34,7 +34,7 @@
        </tr>
         <tr>
             <td nowrap><b>Section planes</b></td>
-            <td>Interactively create section planes to reveal model structures. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Section-Planes">More info..</a>]</td>
+            <td>Interactively create section views to reveal model structures. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Section-Planes">More info..</a>]</td>
         </tr>
  <tr>
             <td nowrap><b>Distance Measurements</b></td>
