@@ -19,6 +19,7 @@ component that saves and loads JSON-encoded viewpoints that conform to the <a hr
 
 - [Example](#example)
 - [BCF Viewpoint Data](#bcf-viewpoint-data)
+- [Saving View Setup Hints](#saving-view-setup-hints)
 - [Loading a BCF Viewpoint](#loading-a-bcf-viewpoint)
 - [Handling BCF Incompatibility with xeokit's Camera](#handling-bcf-incompatibility-with-xeokit-s-camera)
 
@@ -172,6 +173,19 @@ we created with our [SectionPlanesPlugin](https://xeokit.github.io/xeokit-sdk/do
 }
 ````
 
+## Saving View Setup Hints
+
+BCFViewpointsPlugin can optionally save hints in the viewpoint, which indicate how to set up the view when
+loading the viewpoint. Here's the {@link BCFViewpointsPlugin#getViewpoint} call again, this time saving some hints:
+
+````javascript
+const viewpoint = bcfViewpoints.getViewpoint({ // Options
+    spacesVisible: false, // Force IfcSpace types visible in the viewpoint (default is false)
+    spaceBoundariesVisible: false, // Show IfcSpace boundaries in the viewpoint (default is false)
+    openingsVisible: false // Force IfcOpening types visible in the viewpoint (default is false)
+});
+````
+ 
 ## Loading a BCF Viewpoint
 
 Now let's load our BCF viewpoint. We'll set up another viewer with
