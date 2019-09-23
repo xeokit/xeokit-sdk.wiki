@@ -30,15 +30,23 @@
         </tr>
         <tr>
             <td nowrap><b>Annotations</b></td>
-            <td>Pin 3D annotation labels on your models. [<a href="https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/AnnotationsPlugin/AnnotationsPlugin.js~AnnotationsPlugin.html">More info..</a>]</td>
+            <td>Interactively pin annotations on your models. [<a href="https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/AnnotationsPlugin/AnnotationsPlugin.js~AnnotationsPlugin.html">More info..</a>]</td>
        </tr>
         <tr>
             <td nowrap><b>Section planes</b></td>
-            <td>Create cross-section clipping planes to reveal model structures. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Section-Planes">More info..</a>]</td>
+            <td>Interactively create section views to reveal model structures. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Section-Planes">More info..</a>]</td>
         </tr>
-        <tr>
+ <tr>
+            <td nowrap><b>Distance Measurements</b></td>
+            <td>Interactively measure point-to-point distances. [<a href="https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/DistanceMeasurementsPlugin/DistanceMeasurementsPlugin.js~DistanceMeasurementsPlugin.html">More info..</a>]</td>
+        </tr>
+ <tr>
+            <td nowrap><b>Angle Measurements</b></td>
+            <td>Interactively measure angles. [<a href="https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/AngleMeasurementsPlugin/AngleMeasurementsPlugin.js~AngleMeasurementsPlugin.html">More info..</a>]</td>
+        </tr>
+       <tr>
                     <td nowrap><b>NavCube</b></td>
-                    <td>Jump or fly the camera to look at the 3D scene along each axis or diagonal. [<a href="https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/NavCubePlugin/NavCubePlugin.js~NavCubePlugin.html">More info..</a>]</td>
+                    <td>A gizmo to jump or fly the camera to look at the 3D scene along each axis or diagonal. [<a href="https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/NavCubePlugin/NavCubePlugin.js~NavCubePlugin.html">More info..</a>]</td>
                 </tr>
     <tr>
         <td nowrap><b>Extensible with plugins</b></td>
