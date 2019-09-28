@@ -12,7 +12,7 @@
     </tr>
  <tr>
         <td nowrap><b>Load large models in seconds</b></td>
-        <td>Load large models in seconds from xeokit's native binary format. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline">More info..</a>]</td>
+        <td>Load large models in seconds from xeokit's native binary format. [<a href="https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html">More info..</a>]</td>
     </tr>
 
 <tr>
