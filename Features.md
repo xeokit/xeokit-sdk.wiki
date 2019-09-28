@@ -7,7 +7,7 @@
         <td colspan="2"><h3>xeokit SDK</h3>An extensible open source JavaScript SDK to accelerate the development of Web-based BIM and CAD viewers.<br><br></td>
     </tr>
     <tr>
-        <td nowrap><b>Offline BIM viewing</b></td>
+        <td nowrap><b>Serverless BIM viewing</b></td>
         <td>View BIM models and IFC metadata loaded from the file system. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline">More info..</a>]</td>
     </tr>
     <tr>
