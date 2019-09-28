@@ -11,7 +11,7 @@
         <td>One of the fastest 3D BIM viewers on the Web. </td>
     </tr>
  <tr>
-        <td nowrap><b>Compact, high-performance binary geometry files</b></td>
+        <td nowrap><b>Load large models in seconds</b></td>
         <td>Load large models in seconds from xeokit's native binary format. </td>
     </tr>
 
