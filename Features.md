@@ -7,8 +7,17 @@
         <td colspan="2"><h3>xeokit SDK</h3>An extensible open source JavaScript SDK to accelerate the development of Web-based BIM and CAD viewers.<br><br></td>
     </tr>
     <tr>
+        <td nowrap><b>Fast, high-detail 3D rendering</b></td>
+        <td>One of the fastest 3D BIM viewers on the Web. </td>
+    </tr>
+ <tr>
+        <td nowrap><b>Compact, high-performance binary geometry files</b></td>
+        <td>Load large models in seconds from xeokit's native binary format. </td>
+    </tr>
+
+<tr>
         <td nowrap><b>Serverless BIM viewing</b></td>
-        <td>View BIM models and IFC metadata loaded from the file system. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline">More info..</a>]</td>
+        <td>View BIM models and IFC metadata loaded from the file system, from multiple formats. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline">More info..</a>]</td>
     </tr>
     <tr>
         <td nowrap><b>Load models from BIMServer</b></td>
@@ -37,16 +46,20 @@
             <td>Interactively create section views to reveal model structures. [<a href="https://github.com/xeokit/xeokit-sdk/wiki/Section-Planes">More info..</a>]</td>
         </tr>
  <tr>
-            <td nowrap><b>Distance Measurements</b></td>
+            <td nowrap><b>Measure Distances</b></td>
             <td>Interactively measure point-to-point distances. [<a href="https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/DistanceMeasurementsPlugin/DistanceMeasurementsPlugin.js~DistanceMeasurementsPlugin.html">More info..</a>]</td>
         </tr>
  <tr>
-            <td nowrap><b>Angle Measurements</b></td>
+            <td nowrap><b>Measure Angles</b></td>
             <td>Interactively measure angles. [<a href="https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/AngleMeasurementsPlugin/AngleMeasurementsPlugin.js~AngleMeasurementsPlugin.html">More info..</a>]</td>
         </tr>
        <tr>
                     <td nowrap><b>NavCube</b></td>
                     <td>A gizmo to jump or fly the camera to look at the 3D scene along each axis or diagonal. [<a href="https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/NavCubePlugin/NavCubePlugin.js~NavCubePlugin.html">More info..</a>]</td>
+                </tr>
+<tr>
+                    <td nowrap><b>2D Plan Views</b></td>
+                    <td>Navigate 2D plan views of your building storeys. [<a href="https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/StoreyPlansPlugin/StoreyPlansPlugin.js~StoreyPlansPlugin.html">More info..</a>]</td>
                 </tr>
     <tr>
         <td nowrap><b>Extensible with plugins</b></td>
