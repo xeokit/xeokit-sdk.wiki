@@ -1,80 +1,116 @@
 > ***See also:***
-> * [Viewing BIM Models Offline](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - loading BIM models from the file system
-> * [Viewing Models from BIMServer](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - loading IFC models from BIMServer
+> * [Viewing BIM Models Offline](https://github.com/xeolabs/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - loading BIM models from the file system
 
 ## Introduction
 
-In this quick tutorial you'll learn how to download model metadata from BIMServer, for use when viewing BIM models offline with xeokit.
+In this tutorial you'll learn how to convert an IFC2x3 file to geometry and metadata files that can be efficiently loaded into xeokit. 
+
+[![](https://camo.githubusercontent.com/0cbec7fb07199afeca576e4b481148f315fbc7be/687474703a2f2f78656f6b69742e696f2f696d672f646f63732f584b544c6f61646572506c7567696e2f584b544c6f61646572506c7567696e2e706e67)](https://xeokit.github.io/xeokit-sdk/examples/#loading_XKT_OTCConferenceCenter)
+
+[[Run this example](https://xeokit.github.io/xeokit-sdk/examples/#loading_XKT_OTCConferenceCenter)]
 
 ## Contents
 
-- [Creating a glTF Model](#creating-a-gltf-model)
+- [Creating an XKT Model](#creating-an-xkt-model)
   * [1. Download an IFC File](#1-download-an-ifc-file)
-  * [2. Install Pipeline Tools](#2-install-pipeline-tools)
-  * [3. Convert IFC to COLLADA](#3-convert-ifc-to-collada-)
+  * [2. Install CLI Tools](#2-install-cli-tools)
+  * [3. Convert IFC to COLLADA](#3-convert-ifc-to-collada)
   * [4. Convert COLLADA to glTF](#4-convert-collada-to-gltf)
+  * [5. Convert glTF to XKT](#5-convert-gltf-to-xkt)
 - [Creating JSON IFC Metadata](#creating-json-ifc-metadata)
-  * [1. Install BIMServer](#1-install-bimserver)
-  * [2. Upload IFC to BIMServer](#2-upload-ifc-to-bimserver)
-  * [3. Install and run xeokit-bimserver-utils](#3-install-and-run-xeokit-bimserver-utils)
-- [Conclusion](#conclusion)
+  * [1. Install CLI Tool](#1-install-cli-tool)
+  * [2. Convert IFC to JSON Metadata](#2-convert-ifc-to-json-metadata)
+- [Viewing the Model](#viewing-the-model)
 
-## Creating a glTF Model
+
+## Creating an XKT Model
 
 ### 1. Download an IFC File
 
-We'll use IFC models from the [Schependomlaan](https://github.com/openBIMstandards/DataSetSchependomlaan) dataset.
+We'll use an IFC2x3 model from the [OTC Conference Center](http://openifcmodel.cs.auckland.ac.nz/Model/Details/301) dataset. 
 
-### 2. Install Pipeline Tools
+Note that, for this tutorial, we've renamed our IFC file to ````OTCConferenceCenter.ifc````, just to strip out the spaces in the filename and make it more readable.
 
-We'll use these CLI tools to transform IFC into glTF:
+### 2. Install CLI Tools
 
-* [ifcConvert](https://github.com/IfcOpenShell/IfcOpenShell) to convert IFC files to DAE
+We'll use these CLI tools to transform the IFC file into an ````.XKT```` file:
+
+* [ifcConvert](http://ifcopenshell.org/ifcconvert.html) to convert IFC files to DAE
 * [COLLADA2GLTF](https://github.com/KhronosGroup/COLLADA2GLTF) to convert DAE to glTF
+* [xokit-gktf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) to convert glTF into XKT
 
-We'll assume that these are installed relative to the current working directory. Note that currently you need to compile the latest master branch of the ifcConvert/IfcOpenShell repository.
+We'll assume that these are installed relative to the current working directory.
 
 ### 3. Convert IFC to COLLADA
 
-Convert the Schependomlaan IFC STEP file into a COLLADA file:
+Convert the IFC file into a COLLADA file:
 
+````bash
+./IfcConvert --use-element-guids OTCConferenceCenter.ifc OTCConferenceCenter.dae
 ````
-./IfcConvert --use-element-guids schependomlaan.ifc  schependomlaan.dae
-````
+
+Note the ````ise-element-guids```` option, which ensures that the IFC product IDs are preserved in the glTF.
 
 ### 4. Convert COLLADA to glTF
 
-Then convert the COLLADA into a single glTF 2.0 text file with embeddded
-geometry:
+Then convert the COLLADA into a glTF 2.0 file:
 
 ````bash
-./COLLADA2GLTF/build/COLLADA2GLTF-bin -i schependomlaan.dae -o schependomlaan.gltf
+./COLLADA2GLTF/build/COLLADA2GLTF-bin -i OTCConferenceCenter.dae -o OTCConferenceCenter.gltf
 ````
+
+The glTF file will be a single text file with its geometry data embedded within it. 
+
+### 5. Convert glTF to XKT
+
+Now convert the glTF into an ```XKT``` file:
+
+````bash
+npm run convert OTCConferenceCenter.dae OTCConferenceCenter.xkt
+````
+
+Now we have the model geometry in a compact format that can be loaded efficiently into xeokit. Next, we'll create the JSON metadata file that we'll be loading alongside the XKT file. 
 
 ## Creating JSON IFC Metadata
 
-### 1. Install BIMServer
+### 1. Install CLI Tool
 
-Download and install [BIMServer v1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120) - the standalone JAR
-version is  easiest.
+Download and install [xeokit-metadata](https://github.com/bimspot/xeokit-metadata), which we'll use to extract the structural hierarchy of the building elements within an ````IFC```` file into xeokit's metadata format. 
 
-Note the admin login credientials.
+### 2. Convert IFC to JSON Metadata
 
-### 2. Upload IFC to BIMServer
+````bash
+xeokit-metadata OTCConferenceCenter.ifc OTCConferenceCenter.json
+````
 
-Create a project in BIMServer and check in the IFC file.
+## Viewing the Model
 
-Note the project ID.
+Now we have an ````XKT```` file that describes the model geometry, along with a JSON file that specifies
+metadata for it. 
 
-### 3. Install and run xeokit-bimserver-utils
+We can now go ahead and use [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html) to load our model from those two files:
 
-Download and install [xeokit-bimserver-utils](https://github.com/xeokit/xeokit-bimserver-utils).
+````javascript
+import {Viewer} from "./../src/viewer/Viewer.js";
+import {GLTFLoaderPlugin} from "./../src/viewer/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js";
 
-Tweak the configurations within that util as described in the README.md. You'll need to configure it with your project ID and login credentials that have permission to read the project (just use admin, it's easier than creating and authorizing a new user via the BIMServer API).
+// Create a Viewer
+const viewer = new Viewer({
+    canvasId: "myCanvas"
+});
 
-Run the utility, which will write out a file of JSON metadata for the confgured model.
+// Add a XKTLoaderPlugin
+const xktLoader = new XKTLoaderPlugin(viewer);
 
-## Conclusion
+// Load XKT and metadata
+const model = xktLoader.load({
+    id: "myModel",
+    src: "OTCConferenceCenter.xkt",
+    metaModelSrc: "OTCConferenceCenter.json",
+});
 
-Now we have a glTF file with an accompanying JSON file that specifies
-metadata for it. We can now load a BIM model from those two files as described in [Viewing BIM Models Offline](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline).
+// Fit camera to model when loaded
+model.on("loaded", function() {
+    viewer.cameraFlight.jumpTo(model);
+});
+````
