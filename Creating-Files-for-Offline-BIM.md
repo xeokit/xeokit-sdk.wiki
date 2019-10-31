@@ -3,7 +3,7 @@
 
 ## Introduction
 
-In this tutorial you'll learn how to convert an IFC2x3 file to geometry and metadata files that can be efficiently loaded into xeokit, straight off the file system, without relying on cloud storage or a BIM model server. 
+In this tutorial you'll learn how to convert an IFC2x3 file to geometry and metadata files that can be efficiently loaded into [xeokit](http://xeokit.io), straight off the file system, without relying on cloud storage or a BIM model server. 
 
 [![](https://camo.githubusercontent.com/0cbec7fb07199afeca576e4b481148f315fbc7be/687474703a2f2f78656f6b69742e696f2f696d672f646f63732f584b544c6f61646572506c7567696e2f584b544c6f61646572506c7567696e2e706e67)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_OTCConferenceCenter)
 
