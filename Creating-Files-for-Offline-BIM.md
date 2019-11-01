@@ -66,7 +66,11 @@ The glTF file will be a single text file with its geometry data embedded within 
 Now convert the glTF into an ```XKT``` file:
 
 ````bash
-npm run convert OTCConferenceCenter.dae OTCConferenceCenter.xkt
+gltf2xkt.js -s OTCConferenceCenter.gltf -o OTCConferenceCenter.xkt
+````
+or
+````bash
+node gltf2xkt.js -s OTCConferenceCenter.gltf -o OTCConferenceCenter.xkt
 ````
 
 Now we have the model geometry in a compact format that can be loaded efficiently into xeokit. Next, we'll create the JSON metadata file that we'll be loading alongside the XKT file. 
