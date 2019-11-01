@@ -39,8 +39,6 @@ We'll use these CLI tools to transform the IFC file into an ````.XKT```` file:
 * [COLLADA2GLTF](https://github.com/KhronosGroup/COLLADA2GLTF) to convert DAE to glTF
 * [xokit-gktf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) to convert glTF into XKT
 
-Note that you'll need to compile ````IfcConvert```` from source, in order to be able to use its ````use-element-guids```` option.
-
 We'll assume that these are installed relative to the current working directory.
 
 ### 3. Convert IFC to COLLADA
