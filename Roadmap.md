@@ -22,7 +22,7 @@
 - [ ] Shadows
 - [ ] Ambient occlusion effect
 - [ ] Solid cross sections
-- [ ] Support WebGPU
+- [ ] Support WebGPU (planned for 2020)
 - [ ] Reference viewer app implementation on Bootstrap/jQuery
 
 ## Resources
