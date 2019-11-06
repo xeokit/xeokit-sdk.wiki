@@ -3,7 +3,7 @@
 
 [xeolabs](http://xeolabs.com) aims to support high-performance 3D model viewing in the browser through an open source toolkit built on ten years experience visualizing STEM on the Web. [xeokit's](http://xeokit.io) first priority is to load large models quickly and render them interactively, with the minimum memory footprint and best possible GPU performance.
 
-### Completed goals
+### Goals
 
 Core SDK with enough functionality to start building production apps.
 
@@ -20,24 +20,11 @@ Core SDK with enough functionality to start building production apps.
 - [x] [Load optimized binary geometry format](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html), similar concept to AutoDesk Derivative Format
 - [x] [Load from BIMServer v1.5.120](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/BIMServerLoaderPluginV2/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) 
 - [ ] Load from BIMServer v1.5.172
-- [ ] 2D plan view navigation plugin
-- [ ] WebVR plugin
+- [ ] [2D plan view navigation](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/StoreyViewsPlugin/StoreyViewsPlugin.js~StoreyViewsPlugin.html)
 - [ ] Shadows
+- [ ] Ambient occlusion effect
 - [ ] Solid cross sections
-- [ ] Migrate to TypeScript
-
-### Medium-term goals
-
-Apply PBR capabilities to IFC, more integration.
-
-- [ ] PBR materials from IFC
-- [ ] Cesium 3D Tiles integration
-
-### Long-term goals
-
-Adapt to new Web technologies.
-
-- [ ] Run on other Web 3D graphics APIs (eg. WebGPU)
+- [ ] Support WebGPU
 
 ## Resources
 
