@@ -23,6 +23,7 @@
 - [ ] Ambient occlusion effect
 - [ ] Solid cross sections
 - [ ] Support WebGPU
+- [ ] Reference viewer app implementation on Bootstrap/jQuery
 
 ## Resources
 
