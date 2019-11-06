@@ -5,8 +5,6 @@
 
 ### Goals
 
-Core SDK with enough functionality to start building production apps.
-
 - [x] [Support huge models](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html)
 - [x] [Load glTF with IFC metadata](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html)
 - [x] [Save & load BCF viewpoints](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html)
