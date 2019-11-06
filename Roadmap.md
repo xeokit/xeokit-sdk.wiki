@@ -7,24 +7,19 @@
 
 Core SDK with enough functionality to start building production apps.
 
-- [x] Fork xeogl
-- [x] Rewrite to support huge models
-- [x] Load glTF with IFC metadata
-- [x] Load models from BIMServer
-- [x] BCF viewpoints
+- [x] [Support huge models](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html)
+- [x] [Load glTF with IFC metadata](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html)
+- [x] [Save & load BCF viewpoints](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html)
 - [x] [Feb 2019]  Release [v0.1.2-beta](https://github.com/xeokit/xeokit-sdk/releases)
-- [x] Annotations
-- [x] NavCube
-- [x] Editable cross sections
+- [x] [Annotations](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/AnnotationsPlugin/AnnotationsPlugin.js~AnnotationsPlugin.html)
+- [x] [NavCube](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/NavCubePlugin/NavCubePlugin.js~NavCubePlugin.html)
+- [x] [Editable cross sections](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/SectionPlanesPlugin/SectionPlanesPlugin.js~SectionPlanesPlugin.html)
 - [x] [March 2019]  Release [v0.2.0-beta](https://github.com/xeokit/xeokit-sdk/releases) 
-
-### Immediate goals
-
-Scale up performance, faster loading, more plugins.
-
-- [ ] Measurement plugins
-- [ ] Load Draco-compressed geometry from glTF
-- [ ] Load compressed geometry from BIMSurfer
+- [x] [Distance measurement plugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/DistanceMeasurementsPlugin/DistanceMeasurementsPlugin.js~DistanceMeasurementsPlugin.html)
+- [x] [Angle measurement plugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/AngleMeasurementsPlugin/AngleMeasurementsPlugin.js~AngleMeasurementsPlugin.html)
+- [x] [Load optimized binary geometry format](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html), similar concept to AutoDesk Derivative Format
+- [x] [Load from BIMServer v1.5.120](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/BIMServerLoaderPluginV2/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) 
+- [ ] Load from BIMServer v1.5.172
 - [ ] 2D plan view navigation plugin
 - [ ] WebVR plugin
 - [ ] Shadows
