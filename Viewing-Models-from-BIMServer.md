@@ -5,7 +5,7 @@
 
 ## Introduction
 
-In this tutorial you'll learn how to use xeokit's [BIMServerLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) to load models from [BIMserver 1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120).
+In this tutorial you'll learn how to use xeokit's [BIMServerLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) to load models from [BIMserver 1.5.120](https://github.com/opensourceBIM/BIMserver/releases/tag/v1.5.120). Note that BIMServerLoaderPlugin currently only works with BIMServer 1.5.120.
 
 You'll also learn how to use IFC types to selectively load portions of models and set the initial appearance of objects.
 
