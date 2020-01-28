@@ -35,7 +35,7 @@ Note that, for this tutorial, we've renamed our IFC file to ````OTCConferenceCen
 
 We'll use these CLI tools to transform the IFC file into an ````.XKT```` file:
 
-* [ifcConvert](http://ifcopenshell.org/ifcconvert.html) to convert IFC files to DAE
+* [ifcConvert](http://ifcopenshell.org/ifcconvert) (v0.6.0 or later) to convert IFC files to DAE
 * [COLLADA2GLTF](https://github.com/KhronosGroup/COLLADA2GLTF) to convert DAE to glTF
 * [xokit-gktf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) to convert glTF into XKT
 
