@@ -51,6 +51,14 @@ Convert the IFC file into a COLLADA file:
 
 Note the ````use-element-guids```` option, which ensures that the IFC product IDs are preserved in the glTF.
 
+Sometimes the coordinates within an IFC model are translated far from the origin, which can cause the model to become distorted when later converted into ````XKT```` format (see Step 5 below). 
+
+If that happens, try adding the ````--center-model```` option, which makes ````IfcConvert```` center the model at ````[0,0,0]````: 
+
+````bash
+./IfcConvert --use-element-guids --center-model OTCConferenceCenter.ifc OTCConferenceCenter.dae
+````
+
 ### 4. Convert COLLADA to glTF
 
 Then convert the COLLADA into a glTF 2.0 file:
