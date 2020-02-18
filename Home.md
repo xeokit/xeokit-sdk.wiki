@@ -2,6 +2,7 @@
 
 ## Resources
 
+* [Website](https://xeokit.io)
 * [Features](https://github.com/xeokit/xeokit-sdk/wiki/Features) - overview of xeokit SDK capabilities.
 * [Viewer Plugins](https://github.com/xeokit/xeokit-sdk/wiki/Viewer-Plugins) - details on bundled viewer plugins.
 * [Examples](https://xeokit.github.io/xeokit-sdk/examples/) - live demos.
