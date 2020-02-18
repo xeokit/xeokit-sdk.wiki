@@ -1,6 +1,8 @@
 > ***See also:***
 > * [Roadmap](https://github.com/xeokit/xeokit-sdk/wiki/Roadmap) - where we are going
 
+![](http://xeokit.io/img/computer-planview.png)
+
 The xeogl-sdk [Viewer](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html) can be extended via a library of bundled plugins.
 
 So far, we have the following plugins:
