@@ -7,52 +7,51 @@
 
 xeokit provides two plugins for loading IFC geometry and metadata from the file system:
 
-* [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) - loads geometry from ````.glTF```` and IFC metadata from JSON
 * [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html) - loads geometry from ````.xkt```` format and metadata from JSON
+* [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) - loads geometry from ````.glTF```` and IFC metadata from JSON
   
-Though loading from different formats, these plugins are virtually functionally identical. In this tutorial, we'll use the GLTFLoaderPlugin, but almost everything in this tutorial can also be done using the XKTLoaderPlugin.
+In this tutorial, we'll use the XKTLoaderPlugin, but almost everything in this tutorial can also be done using the XKTLoaderPlugin.
 
 ## Contents
 
 - [Example](#example)
 - [Setting Initial States for IFC Types](#setting-initial-states-for-ifc-types)
 - [Masking what IFC Types are Loaded](#masking-what-ifc-types-are-loaded)
-- [Prioritizing the order in which IFC Types are Loaded](#prioritizing-the-order-in-which-ifc-types-are-loaded)
 - [Creating the Files](#creating-the-files)
 
 ## Example
 
-Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_glTF_OTCConferenceCenter).
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_xkt_OTCConferenceCenter).
 
-[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/conferenceCenter.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_glTF_OTCConferenceCenter)
+[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/conferenceCenter.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_xkt_OTCConferenceCenter)
 
 ## Loading a Model
 
 We load our IFC model from two files:
 
 * a JSON file containing metadata about each IFC element, and
-* a [glTF](https://www.khronos.org/gltf/) file containing objects with IDs matching the elements in the IFC JSON.
+* an [.XKT](https://www.khronos.org/gltf/) file containing objects with IDs matching the elements in the IFC JSON.
 
 The code snippets below show how it's done. We'll create a [Viewer](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html), to which
-we'll add a [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html), with which we'll load our model:
+we'll add a [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html), with which we'll load our model:
 
 ````javascript
 import {Viewer} from "./../src/viewer/Viewer.js";
-import {GLTFLoaderPlugin} from "./../src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js";
+import {XKTLoaderPlugin} from "./../src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js";
 
 // Create a Viewer
 const viewer = new Viewer({
     canvasId: "myCanvas"
 });
 
-// Add a GLTFLoaderPlugin
-const gltfLoader = new GLTFLoaderPlugin(viewer);
+// Add a XKTLoaderPlugin
+const xktLoader = new XKTLoaderPlugin(viewer);
 
-// Load glTF and metadata
-const model = gltfLoader.load({
-    id: "myModel",
-    src:          "./models/OTCConferenceCenter.gltf",
-    metaModelSrc: "./models/OTCConferenceCenter.json"
+// Load geometry and metadata
+const model = xktLoader.load({
+    id:             "myModel",
+    src:            "./models/OTCConferenceCenter.xkt",
+    metaModelSrc:   "./models/OTCConferenceCenter.json"
 });
 
 // Fit camera to model when loaded
@@ -63,7 +62,7 @@ model.on("loaded", function() {
 
 ## Accessing Objects
 
-After loading, the GLTFLoaderPlugin has created [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) to represent our model
+After loading, the XKTLoaderPlugin has created [Entities](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/Entity.js~Entity.html) to represent our model
 and its objects, which we can find by ID.
 
 Through the Entity's, we can control the objects, updating their visibilities, enabling effects, querying boundaries, and so on.
@@ -117,21 +116,18 @@ const parent = metaObject.parent; // "2SWZMQPyD9pfT9q87pgXa1"
 
 ## Setting Initial States for IFC Types
 
-When loading metadata, GLTFLoaderPlugin will also by default apply certain
+When loading metadata, XKTLoaderPlugin will also by default apply certain
 initial states to objects whose types match known standard IFC types. For example,
 setting ````IfcSpace```` types invisible and unpickable, setting ````IfcWindow````
 types blue and transparent, etc.
 
-GLTFLoaderPlugin has a default map of these states, but we can override
+XKTLoaderPlugin has a default map of these states, but we can override
 that as needed to apply our own states. In the example below, our map is
 the same as the default, except that we'll set ````IfcWall```` types purple.
 
-The ````priority```` properties are used to set the order in which the objects 
-load, which we'll explain a couple of sections down.
-
 Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_glTF_objectDefaults).
 
-[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/objectDefaults.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_glTF_objectDefaults)
+[![](http://xeokit.io/img/docs/XKTLoaderPlugin/objectDefaults.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_objectDefaults)
 
 
 ````javascript
@@ -179,9 +175,9 @@ Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/exam
 
 // Use our custom initial default states for object Entities
 
-const model = gltfLoader.load({
+const model = xktLoader.load({
     id: "myModel",
-    src: "./models/gltf/duplex/scene.gltf",
+    src: "./models/xkt/duplex/scene.xkt",
     metaModelSrc: "./metaModels/duplex/metaModel.json",
 
     objectDefaults: myObjectDefaults
@@ -194,13 +190,13 @@ We can optionally load only those objects that have the specified IFC types. In 
 
 Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_glTF_includeTypes_PlanView).
 
-[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/planView.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_glTF_includeTypes_PlanView)
+[![](http://xeokit.io/img/docs/XKTLoaderPlugin/planView.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_xkt_includeTypes_PlanView)
 
 
 ````javascript
-const model = gltfLoader.load({
+const model = xktLoader.load({
     id: "myModel",
-     src: "./models/gltf/OTCConferenceCenter/scene.gltf",
+     src: "./models/xkt/OTCConferenceCenter/OTCConferenceCenter.xkt",
      metaModelSrc: "./metaModels/OTCConferenceCenter/metaModel.json",
      includeTypes: ["IfcWallStandardCase"]
 });
@@ -209,30 +205,15 @@ const model = gltfLoader.load({
  We can also optionally load only those objects that **do not** have the specified IFC types. In the example below, we'll load only the objects that do not represent empty spaces.
 
 ````javascript
-const model = gltfLoader.load({
+const model = xktLoader.load({
     id: "myModel",
-     src: "./models/gltf/OTCConferenceCenter/scene.gltf",
+     src: "./models/xkt/OTCConferenceCenter/OTCConferenceCenter.xkt",
      metaModelSrc: "./metaModels/OTCConferenceCenter/metaModel.json",
      excludeTypes: ["IfcSpace"]
 });
  ````
-## Prioritizing the order in which IFC Types are Loaded
-
- Notice the ````priority```` properties on the the ````myObjectStates```` map above. That property allows us to set the order in which the ````GLTFLoaderPlugin```` loads objects, based on their IFC types. 
-
-In our example, ````GLTFLoaderPlugin```` will load ````IfcWall````, ````IfcRoof```` and ````IfcSlab```` objects first, begin rendering those, then load ````IfcStair````objects, then ```IfcColumn``` objects, and so on.
-
-This provides a more interesting user experience, where the user can navigate the most visually interesting objects first, while the less-interesting objects load in the background.
-
-Note that this feature is not supported by ````XKTLoaderPlugin````.
-
 
 ## Creating the Files
 
-Potentially, we can generate our glTF and JSON files via some sort of custom
-automated server-side pipeline.
-
-However, for the purpose of demonstrating xeokit, I used open source CLI
-tools to convert the IFC into glTF, and my own node.js-based client for BIMServer
-to generate the JSON metadata. Read more about that in [Creating Files for Offline BIM](https://github.com/xeokit/xeokit-sdk/wiki/Creating-Files-for-Offline-BIM).
+See [Creating Files for Offline BIM](https://github.com/xeokit/xeokit-sdk/wiki/Creating-Files-for-Offline-BIM).
 
