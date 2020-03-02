@@ -101,7 +101,12 @@ xeokit-metadata OTCConferenceCenter.ifc OTCConferenceCenter.json
 Now we have an ````XKT```` file that describes the model geometry, along with a JSON file that specifies
 metadata for it. 
 
-We can now go ahead and use [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html) to load our model from those two files:
+At this point, we have two options for getting our BIM model on the Web:
+
+1. deploy the model in a fork of [xeokit-bim-viewer](https://xeokit.github.io/xeokit-bim-viewer/), xeokit's bundled IFC viewer, or
+2. create our own viewer using xeokit components, such as [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html) and [TreeViewPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/TreeViewPlugin/TreeViewPlugin.js~TreeViewPlugin.html).
+
+To finish this tutorial off, we'll just show how to load your model with [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html):
 
 ````javascript
 import {Viewer} from "./../src/viewer/Viewer.js";
