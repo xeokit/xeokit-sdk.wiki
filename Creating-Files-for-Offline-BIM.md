@@ -22,6 +22,7 @@ Or, if you're building your custom viewer, you can plug it together yourself fro
   * [1. Install CLI Tool](#1-install-cli-tool)
   * [2. Convert IFC to JSON Metadata](#2-convert-ifc-to-json-metadata)
 - [Viewing the Model](#viewing-the-model)
+- [Need Help?](#need-help-)
 
 
 ## Creating an XKT Model
@@ -106,4 +107,18 @@ At this point, as mentioned, we have two options for getting our BIM model on th
 1. deploy the model in a fork of [xeokit-bim-viewer](https://xeokit.github.io/xeokit-bim-viewer/), xeokit's bundled IFC viewer, or
 2. create our own viewer using xeokit components, as described in [Viewing BIM Models Offline](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline).
 
+## Need Help?
 
+Everything here is well-tested and used in production by a [bunch of xeokit users](http://xeokit.io#usedby), so we're confident that this process can work well for you.
+ 
+Sometimes, however, users have benefited from a short consultation to get them started. 
+
+[xeolabs](http://xeolabs.com) can help you with:
+
+- Identifying issues in your IFC models 
+- Optimizing your models for fast loading and rendering
+- Setting up the model conversion tools
+- Setting up a [xeokit-bim-viewer](https://xeokit.github.io/xeokit-bim-viewer/) with your models 
+- Pointers on using the [xeokit SDK](http://xeokit.io) to build your custom solution
+ 
+[Get in touch](http://xeolabs.com/contact/) if you could use a little help getting started. 
