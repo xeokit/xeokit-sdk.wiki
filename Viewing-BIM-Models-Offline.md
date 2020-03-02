@@ -1,18 +1,15 @@
 > ***See also:***
 
 >  * [xeokit-bim-viewer](https://github.com/xeokit/xeokit-bim-viewer) - xeokit's bundled BIM viewer
-> * [Viewing Models from BIMServer](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - loading IFC models from BIMServer
-> * [High-Performance-Model-Representation](https://github.com/xeokit/xeokit-sdk/wiki/High-Performance-Model-Representation) - high performance scene representation for huge models
 > * [Importing Models](https://github.com/xeokit/xeokit-sdk/wiki/Importing-Models) - loading models from other formats
 
 ## Introduction
 
-xeokit provides two plugins for loading IFC geometry and metadata from the file system:
+The xeokit SDK can load models from a variety of formats, but its most efficient format is its native, binary ````.XKT```` format, into which you can convert our IFC2x3 and IFC4 files using open source command line tools. 
 
-* [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html) - loads geometry from ````.xkt```` format and metadata from JSON
-* [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) - loads geometry from ````.glTF```` and IFC metadata from JSON
-  
-We'll use the XKTLoaderPlugin in this tutorial because it's the most efficient of the two.
+To view your model, you can then use [xeokit-bim-viewer](https://xeokit.github.io/xeokit-bim-viewer/), which is the fastest way to get your model on the Web. To use that option, you just need to fork that repository, drop in your model, add some JSON to register it, and you're good to go. 
+
+This tutorial, however, is geared to developers wishing to build their own custom viewers on xeokit, so in this tutorial we'll show how to use xeokit's [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html) to show your model. 
 
 ## Contents
 
@@ -27,14 +24,21 @@ Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/exam
 
 [![](http://xeokit.io/img/docs/GLTFLoaderPlugin/conferenceCenter.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_OTCConferenceCenter)
 
+## Converting the Model
+
+First step is to convert your IFC STEP file into geometry and metadata files that xeokit can load efficiently:
+
+* an [.XKT](https://www.khronos.org/gltf/) file containing geometry, and
+* a JSON file containing IFC structural metadata.
+
+All the conversion steps are explained in [Creating Files for Offline BIM](https://github.com/xeokit/xeokit-sdk/wiki/Creating-Files-for-Offline-BIM). 
+
+
 ## Loading a Model
 
-We load our IFC model from two files:
+Now that we have geometry and metadata files, let's load them into xeokit. 
 
-* a JSON file containing metadata about each IFC element, and
-* an [.XKT](https://www.khronos.org/gltf/) file containing objects with IDs matching the elements in the IFC JSON.
-
-The code snippets below show how it's done. We'll create a [Viewer](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html), to which
+We'll create a [Viewer](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/Viewer.js~Viewer.html), to which
 we'll add a [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html), with which we'll load our model:
 
 ````javascript
@@ -214,8 +218,10 @@ const model = xktLoader.load({
      excludeTypes: ["IfcSpace"]
 });
  ````
+## Conclusion
 
-## Creating the Files
+In this tutorial, we saw how to plug together a simple IFC model viewer using xeokit's [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html), and how to access some of the objects we loaded. 
 
-See [Creating Files for Offline BIM](https://github.com/xeokit/xeokit-sdk/wiki/Creating-Files-for-Offline-BIM).
+Much more is possible though - see the [API Docs](https://xeokit.github.io/xeokit-sdk/docs/) for various other components and plugins you might use to build up the functionality of your viewer.
 
+Or, if you need a quicker solution to getting your BIM models on the Web, take a look at [xeokit-bim-viewer](https://xeokit.github.io/xeokit-bim-viewer/).

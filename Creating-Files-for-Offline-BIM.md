@@ -1,14 +1,14 @@
 > ***See also:***
-> * [xeokit-bim-viewer](https://github.com/xeokit/xeokit-bim-viewer) - xeokit's bundled BIM viewer
-> * [Viewing BIM Models Offline](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - loading BIM models from the file system
+> * [xeokit-bim-viewer](https://github.com/xeokit/xeokit-bim-viewer) - xeokit's bundled BIM viewer, the fastest way to deploy your BIM models to the Web
+> * [Viewing BIM Models Offline](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - a quick guide to building your own custom BIM viewer
 
 ## Introduction
 
-In this tutorial you'll learn how to convert an IFC2x3 file to geometry and metadata files that can be efficiently loaded into [xeokit](http://xeokit.io), straight off the file system, without relying on cloud storage or a BIM model server. 
+In this tutorial you'll learn how to convert your model from an IFC STEP file (either IFC2x3 or IFC4) to geometry and metadata files that can be efficiently loaded into [xeokit](http://xeokit.io), straight off the file system, without relying on cloud storage or a BIM model server. 
 
-[![](https://camo.githubusercontent.com/0cbec7fb07199afeca576e4b481148f315fbc7be/687474703a2f2f78656f6b69742e696f2f696d672f646f63732f584b544c6f61646572506c7567696e2f584b544c6f61646572506c7567696e2e706e67)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_OTCConferenceCenter)
+To view your model, you can then use [xeokit-bim-viewer](https://xeokit.github.io/xeokit-bim-viewer/), which is the fastest way to get your model on the Web. To use that option, you just need to fork that repository, drop in your model, add some JSON to register it, and you're good to go.
 
-[[Run this example](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_OTCConferenceCenter)]
+Or, if you're building your custom viewer, you can plug it together yourself from xeokit SDK components and plugins, as described in [Viewing BIM Models Offline](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline). 
 
 ## Contents
 
@@ -28,7 +28,7 @@ In this tutorial you'll learn how to convert an IFC2x3 file to geometry and meta
 
 ### 1. Download an IFC File
 
-We'll use an IFC2x3 model from the [OTC Conference Center](http://openifcmodel.cs.auckland.ac.nz/Model/Details/301) dataset. 
+We'll use an IFC2x3 model from the [OTC Conference Center](http://openifcmodel.cs.auckland.ac.nz/Model/Details/301) dataset. Note that we could also use IFC4.
 
 Note that, for this tutorial, we've renamed our IFC file to ````OTCConferenceCenter.ifc````, just to strip out the spaces in the filename and make it more readable.
 
@@ -101,37 +101,9 @@ xeokit-metadata OTCConferenceCenter.ifc OTCConferenceCenter.json
 Now we have an ````XKT```` file that describes the model geometry, along with a JSON file that specifies
 metadata for it. 
 
-At this point, we have two options for getting our BIM model on the Web:
+At this point, as mentioned, we have two options for getting our BIM model on the Web:
 
 1. deploy the model in a fork of [xeokit-bim-viewer](https://xeokit.github.io/xeokit-bim-viewer/), xeokit's bundled IFC viewer, or
-2. create our own viewer using xeokit components, such as [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html) and [TreeViewPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/TreeViewPlugin/TreeViewPlugin.js~TreeViewPlugin.html).
+2. create our own viewer using xeokit components, as described in [Viewing BIM Models Offline](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline).
 
-Please see [xeokit-bim-viewer](https://xeokit.github.io/xeokit-bim-viewer/) for more info if you choose that option. 
- 
-For the purpose of this tutorial, we'll just show how to load your model with [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html). 
 
-````javascript
-import {Viewer} from "./../src/viewer/Viewer.js";
-import {GLTFLoaderPlugin} from "./../src/viewer/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js";
-
-// Create a Viewer
-const viewer = new Viewer({
-    canvasId: "myCanvas"
-});
-
-// Add a XKTLoaderPlugin
-const xktLoader = new XKTLoaderPlugin(viewer);
-
-// Load XKT and metadata
-const model = xktLoader.load({
-    id: "myModel",
-    src: "OTCConferenceCenter.xkt",
-    metaModelSrc: "OTCConferenceCenter.json",
-});
-
-// Fit camera to model when loaded
-model.on("loaded", function() {
-    viewer.cameraFlight.jumpTo(model);
-});
-````
-[[Run this example](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_OTCConferenceCenter)]
