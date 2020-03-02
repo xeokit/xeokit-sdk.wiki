@@ -127,7 +127,7 @@ the same as the default, except that we'll set ````IfcWall```` types purple.
 
 Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_objectDefaults).
 
-[![](http://xeokit.io/img/docs/XKTLoaderPlugin/objectDefaults.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_objectDefaults)
+[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/objectDefaults.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_objectDefaults)
 
 
 ````javascript
