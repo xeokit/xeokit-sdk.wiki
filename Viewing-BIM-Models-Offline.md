@@ -21,7 +21,7 @@ We'll use the XKTLoaderPlugin in this tutorial because it's the most efficient o
 
 ## Example
 
-Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_xkt_OTCConferenceCenter).
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_OTCConferenceCenter).
 
 [![](http://xeokit.io/img/docs/GLTFLoaderPlugin/conferenceCenter.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_OTCConferenceCenter)
 
