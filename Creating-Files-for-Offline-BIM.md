@@ -1,4 +1,5 @@
 > ***See also:***
+> * [xeokit-bim-viewer](https://github.com/xeokit/xeokit-bim-viewer) - xeokit's bundled BIM viewer
 > * [Viewing BIM Models Offline](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - loading BIM models from the file system
 
 ## Introduction
