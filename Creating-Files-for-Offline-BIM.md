@@ -106,7 +106,9 @@ At this point, we have two options for getting our BIM model on the Web:
 1. deploy the model in a fork of [xeokit-bim-viewer](https://xeokit.github.io/xeokit-bim-viewer/), xeokit's bundled IFC viewer, or
 2. create our own viewer using xeokit components, such as [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html) and [TreeViewPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/TreeViewPlugin/TreeViewPlugin.js~TreeViewPlugin.html).
 
-To finish this tutorial off, we'll just show how to load your model with [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html):
+Please see [xeokit-bim-viewer](https://xeokit.github.io/xeokit-bim-viewer/) for more info if you choose that option. 
+ 
+For the purpose of this tutorial, we'll just show how to load your model with [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html). 
 
 ````javascript
 import {Viewer} from "./../src/viewer/Viewer.js";
