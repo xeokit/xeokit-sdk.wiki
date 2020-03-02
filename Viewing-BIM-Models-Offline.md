@@ -190,7 +190,7 @@ We can optionally load only those objects that have the specified IFC types. In 
 
 Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_includeTypes).
 
-[![](http://xeokit.io/img/docs/XKTLoaderPlugin/planView.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_includeTypes)
+[![](http://xeokit.io/img/docs/GLTFLoaderPlugin/planView.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_includeTypes)
 
 
 ````javascript
