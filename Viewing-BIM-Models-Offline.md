@@ -188,9 +188,9 @@ const model = xktLoader.load({
 
 We can optionally load only those objects that have the specified IFC types. In the example below, we'll load only the objects that represent walls, in order to create a plan view.
 
-Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_glTF_includeTypes_PlanView).
+Click the image below for a [live demo](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_includeTypes).
 
-[![](http://xeokit.io/img/docs/XKTLoaderPlugin/planView.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_xkt_includeTypes_PlanView)
+[![](http://xeokit.io/img/docs/XKTLoaderPlugin/planView.png)](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_includeTypes)
 
 
 ````javascript
