@@ -10,7 +10,7 @@ xeokit provides two plugins for loading IFC geometry and metadata from the file 
 * [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html) - loads geometry from ````.xkt```` format and metadata from JSON
 * [GLTFLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html) - loads geometry from ````.glTF```` and IFC metadata from JSON
   
-In this tutorial, we'll use the XKTLoaderPlugin, but almost everything in this tutorial can also be done using the XKTLoaderPlugin.
+In this tutorial, we'll use the XKTLoaderPlugin.
 
 ## Contents
 
