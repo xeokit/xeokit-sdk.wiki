@@ -10,6 +10,12 @@ tools for exporting models to ````.xkt````.
 
 The [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) tool provides a means to convert our ````glTF```` files to *````.xkt````*. It's also a reference implementation intended to help developers create their own ````.xkt```` exporters. Use the source code for that tool to help understand this specification.
 
+---
+
+**Update March 2020** - XKT now has geometry reuse and fixes for distorted geometry, now part of XKT V3. This documentation should be considered redundant. Documentation for V3 is in progress.
+
+---
+
 ## Contents
 
 - [XKT V1.0](#v10)
