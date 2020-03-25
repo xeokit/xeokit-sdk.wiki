@@ -16,6 +16,8 @@ Or, if you're building your custom viewer, you can plug it together yourself fro
   * [1. Download an IFC File](#1-download-an-ifc-file)
   * [2. Install CLI Tools](#2-install-cli-tools)
   * [3. Convert IFC to COLLADA](#3-convert-ifc-to-collada)
+    + [3.1. Centering the Model](#31-centering-the-model)
+    + [3.2 Missing IfcSpaces?](#32-missing-ifcspaces-)
   * [4. Convert COLLADA to glTF](#4-convert-collada-to-gltf)
   * [5. Convert glTF to XKT](#5-convert-gltf-to-xkt)
 - [Creating JSON IFC Metadata](#creating-json-ifc-metadata)
@@ -53,12 +55,23 @@ Convert the IFC file into a COLLADA file:
 
 Note the ````use-element-guids```` option, which ensures that the IFC product IDs are preserved in the glTF.
 
+#### 3.1. Centering the Model
 Sometimes the coordinates within an IFC model are translated far from the origin, which can cause the model to become distorted when later converted into ````XKT```` format (see Step 5 below). 
 
 If that happens, try adding the ````--center-model```` option, which makes ````IfcConvert```` center the model at ````[0,0,0]````: 
 
 ````bash
 ./IfcConvert --use-element-guids --center-model OTCConferenceCenter.ifc OTCConferenceCenter.dae
+````
+
+#### 3.2 Missing IfcSpaces?
+
+Sometimes ````IfcSpace```` elements may be missing in your converted model.  
+
+````IfcConvert```` will exclude ````IfcSpace```` elements by default. Try running it with an ````--exclude=entities```` argument, to explicitly override that exclusion. Make sure that argument is the last argument on the command.
+
+````bash
+ifcconvert --use-element-guids OTCConferenceCenter.ifc OTCConferenceCenter.dae --exclude=entities IfcOpeningElement
 ````
 
 ### 4. Convert COLLADA to glTF
