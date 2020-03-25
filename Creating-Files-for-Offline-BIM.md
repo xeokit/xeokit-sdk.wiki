@@ -17,7 +17,7 @@ Or, if you're building your custom viewer, you can plug it together yourself fro
   * [2. Install CLI Tools](#2-install-cli-tools)
   * [3. Convert IFC to COLLADA](#3-convert-ifc-to-collada)
     + [3.1. Centering the Model](#31-centering-the-model)
-    + [3.2 Missing IfcSpaces?](#32-missing-ifcspaces-)
+    + [3.2. Fixing Missing IfcSpaces](#32-fixing-missing-ifcspaces)
   * [4. Convert COLLADA to glTF](#4-convert-collada-to-gltf)
   * [5. Convert glTF to XKT](#5-convert-gltf-to-xkt)
 - [Creating JSON IFC Metadata](#creating-json-ifc-metadata)
@@ -64,7 +64,7 @@ If that happens, try adding the ````--center-model```` option, which makes ````I
 ./IfcConvert --use-element-guids --center-model OTCConferenceCenter.ifc OTCConferenceCenter.dae
 ````
 
-#### 3.2 Missing IfcSpaces?
+#### 3.2. Fixing Missing IfcSpaces
 
 Sometimes ````IfcSpace```` elements may be missing in your converted model.  
 
