@@ -45,3 +45,36 @@ Please log it with the xeokit-sdk [issue tracker](https://github.com/xeolabs/xeo
 Pronounce it "zee-oh kit". According to the [Urban Dictionary definition](https://www.urbandictionary.com/define.php?term=Xeo) "xeo"
 means "innovative ideas that have yet to be discovered". This is a kit that you can use to rapidly build innovative Web-based
 visualization solutions for BIM and engineering.
+
+## My IFC models are rotated 90° - how do I fix?
+ 
+This is related to IfcConvert, which always converts models to Z-up: https://github.com/IfcOpenShell/IfcOpenShell/issues/421
+
+xeokit is Y-up by default.
+
+You can adjust for this by setting the Camera to be Z-up:
+
+````javascript
+camera.worldAxis = [ 
+    1, 0, 0, // Right 
+    0, 0, 1, // Up 
+    0,-1, 0 // Forward
+];
+````
+
+or you can rotate your model as you load it:
+
+````javascript
+xktLoader.load({ 
+    src: "./models/xkt/duplex/duplex.xkt", 
+    metaModelSrc: "./metaModels/duplex/metaModel.json", 
+    rotation: [90,0,0]
+});
+````
+
+Note that rotating the model will slow down loading a little bit.
+
+
+## Where are the IfcSpace elements in my IFC model?
+
+See: [Creating Files for Offline BIM - Fixing Missing IfcSpaces](https://github.com/xeokit/xeokit-sdk/wiki/Creating-Files-for-Offline-BIM#32-fixing-missing-ifcspaces)
