@@ -229,13 +229,15 @@ def ifc_site_at_origo(ifc_in, ifc_out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description=('Strip away ObjectPlacement of IfcSite in an IFC:\n'
-                     'Placing the IfcSite at origo (0, 0, 0) and with identity rotation'))
+                     'Placing the IfcSite at origin (0, 0, 0) and with identity rotation'))
     parser.add_argument('--ifc-in', dest='ifc_in', required=True)
     parser.add_argument('--ifc-out', dest='ifc_out', required=True)
     args = parser.parse_args()
     ifc_site_at_origo(args.ifc_in, args.ifc_out)
 ````
 
+This script will remove the ````ObjectPlacement```` of the model's ````IfcSite```` , placing the ````IfcSite```` at origin ````(0, 0, 0)````.
+                                 
 # Need Help?
 
 Everything here is well-tested and used in production by a [bunch of xeokit users](http://xeokit.io#usedby), so we're confident that this process can work well for you.
