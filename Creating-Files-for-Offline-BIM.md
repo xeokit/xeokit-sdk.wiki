@@ -131,7 +131,7 @@ There is always some loss of precision during the compression and decompression 
 
 When converting a large IFC model to XKT using ````IfcConvert```` and ````xeokit-gltf-to-xkt````, we tend to lose precision with models that are positioned far from the ```[0,0,0]``` origin. 
 
-On particular IFC model used for testing, which lost precision during conversion, had the following World-space coordinate boundary:
+One particular IFC model used for testing, which lost precision during conversion, had the following World-space coordinate boundary:
 
 ```[xmin = 430710.53125, ymin = 28.549386978149414, zmin = -433773.8125, xmax = 430780.375, ymax = 66.45967864990234, zmax = -433688.71875]```
 
