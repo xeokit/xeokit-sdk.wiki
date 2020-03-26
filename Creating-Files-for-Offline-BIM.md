@@ -123,9 +123,9 @@ At this point, as mentioned, we have two options for getting our BIM model on th
 
 [xokit-gktf-to-xkt 0.0.3](https://github.com/xeokit/xeokit-gltf-to-xkt) converts glTF models to xeokit's compressed binary ````.xkt```` format.
 
-One of the ways that ````xeokit-gltf-to-xkt```` compresses models is to convert their 32-bit floating point coordinates to 16-bit unsigned integers. It does this by performing additions and multiplications on the coordinates, to bring them into the 16-bit integer range. This is called *quantization*. While it does that, ````xeokit-gltf-to-xkt```` also creates a 4x4 matrix, called a *decode matrix*, that contains the additions and multiplications required to bring the integer coordinates back to their floating point values. The tool then stores the both the integer coordinates and the matrix in the ````.xkt```` file.
+One of the ways that ````xeokit-gltf-to-xkt```` compresses models is to convert their 32-bit floating point 3D coordinates to 16-bit unsigned integers. It does this by performing additions and multiplications on the coordinates, to encode them into the 16-bit integer range. This is called *quantization*. As it does this, ````xeokit-gltf-to-xkt```` also creates a 4x4 matrix, called a *decode matrix*, that contains the additions and multiplications required to restore the integer coordinates back to their floating point values. The tool then stores the both the integer coordinates and the matrix in the ````.xkt```` file.
 
-After loading the ````.xkt```` file, xeokit holds the coordinates in memory as integers, using that decode matrix to decompress them back to floats as required. This is one of the ways that xeokit is able to keep large models in memory.
+After loading the ````.xkt```` file, xeokit holds the coordinates in memory as integers, and uses that decode matrix to decompress them back to floats as required. This is one of the ways that xeokit is able to keep large models in memory.
 
 There is always some loss of precision during the compression and decompression just mentioned, since a single-precision float has range ````[3.4E+38 .. +3.4E+38]```` and an unsigned 16-bit integer has the range ```[0..65535]```.    
 
