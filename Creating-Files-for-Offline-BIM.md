@@ -201,7 +201,7 @@ As before, the ````.xkt```` converted from this DAE also loaded into xeokit with
 
 As mentioned, the ````IfcConvert```` ````--center-model````, ````--site-local-placement```` and ````--building-local-placement```` options incur some performance overhead.
  
-Another possibility is be to modify the IFC files themselves, to offset their coordinates. This would require some collective processing within your pipeline of the set of IFC files that comprise the site or building.
+Another possibility is to modify the IFC files themselves, to offset their coordinates. This would require some collective processing within your pipeline of the set of IFC files that comprise the site or building.
 
 For some insight into how to do that, consider the following python script, taken from https://github.com/IfcOpenShell/IfcOpenShell/issues/230:
 
