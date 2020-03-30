@@ -30,6 +30,8 @@ Or, if you're building your custom viewer, you can plug it together yourself fro
     + [4.2.2. IfcConvert --site-local-placement](#422-ifcconvert---site-local-placement)
     + [4.2.3. IfcConvert --building-local-placement](#423-ifcconvert---building-local-placement)
   * [4.3. Another Possibility: Modify the IFC Files](#43-another-possibility--modify-the-ifc-files)
+    + [4.3.1. A Python Script using IfcOpenShell](#431-a-python-script-using-ifcopenshell)
+    + [4.3.2. IfcPatch](#432-ifcpatch)
 - [Need Help?](#need-help-)
 
 
@@ -203,7 +205,11 @@ As mentioned, the ````IfcConvert```` ````--center-model````, ````--site-local-pl
  
 Another possibility is to modify the IFC files themselves, to offset their coordinates. This would require some collective processing within your pipeline of the set of IFC files that comprise the site or building.
 
-For some insight into how to do that, consider the following python script, taken from https://github.com/IfcOpenShell/IfcOpenShell/issues/230:
+### 4.3.1. A Python Script using IfcOpenShell
+
+The following Python script can be used to offset the coordinates within your IFC files. It requires [IfcOpenShell](https://github.com/IfcOpenShell/IfcOpenShell) and works by removing the ````ObjectPlacement```` of the model's ````IfcSite```` , which places the ````IfcSite```` at origin ````(0, 0, 0)````. 
+
+This script is taken from https://github.com/IfcOpenShell/IfcOpenShell/issues/230.
 
 ````python
 from __future__ import print_function
@@ -235,12 +241,24 @@ if __name__ == "__main__":
     args = parser.parse_args()
     ifc_site_at_origo(args.ifc_in, args.ifc_out)
 ````
+   
+### 4.3.2. IfcPatch
 
-This script will remove the ````ObjectPlacement```` of the model's ````IfcSite```` , placing the ````IfcSite```` at origin ````(0, 0, 0)````.
+You can also use ````IfcPatch````, an open source Python script which is part of [````IfcOpenShell````](https://github.com/IfcOpenShell/IfcOpenShell), to move IFC geometry from global coordinates to local.
+
+Run the script like this:
+
+````bash
+$ ifcpatch -i input.ifc -o output.ifc -r ResetAbsoluteCoordinates
+````
+
+````IfcPatch```` comes with a bunch or recipes, such as offsetting ````IfcBuildingStorey```` elevations, removing ````IfcSite```` representations etc.
+
+Find more information on ````IfcPatch```` via this issue: https://forums.buildingsmart.org/t/tools-to-move-ifc-geometry-from-global-coordinates-to-local/2534                     
                                  
 # Need Help?
 
-Everything here is well-tested and used in production by a [bunch of xeokit users](http://xeokit.io#usedby), so we're confident that this process can work well for you.
+Everything here is used in production, so we're confident that these tools can work for you.
  
 Sometimes, however, users have benefited from a short consultation to get them started. 
 
