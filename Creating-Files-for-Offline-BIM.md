@@ -49,9 +49,9 @@ We'll use these CLI tools to transform the IFC file into an ````.XKT```` file:
 
 * [ifcConvert](http://ifcopenshell.org/ifcconvert) (v0.6.0 or later) to convert IFC files to DAE
 * [COLLADA2GLTF](https://github.com/KhronosGroup/COLLADA2GLTF) to convert DAE to glTF
-* [xokit-gktf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) to convert glTF into XKT
+* [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) to convert glTF into XKT
 
-We'll assume that these are installed relative to the current working directory.
+We'll assume that these are installed relative to the current working directory. Make sure you get the latest versions.
 
 ## 1.3. Convert IFC to COLLADA
 
@@ -101,7 +101,7 @@ Now we have the model geometry in a compact format that can be loaded efficientl
 
 ## 2.1. Install CLI Tool
 
-Download and install [xeokit-metadata](https://github.com/bimspot/xeokit-metadata), which we'll use to extract the structural hierarchy of the building elements within an ````IFC```` file into xeokit's metadata format. 
+Download and install [xeokit-metadata](https://github.com/bimspot/xeokit-metadata), which we'll use to extract the structural hierarchy of the building elements within an ````IFC```` file into xeokit's metadata format. Make sure you get the latest version.
 
 ## 2.2. Convert IFC to JSON Metadata
 
