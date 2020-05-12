@@ -1,6 +1,6 @@
 # Overview
 
-This [xeokit SDK](http://xeokit.io) v0.5.0 beta release includes: support for larger BIM models, 2D plan views and mini-maps, ability to save and restore viewer state, improved BCF support, plus numerous enhancements and bug fixes. Many thanks to UniZite, BIMData, BIMSpot and D-Studio for helping with this release.
+This [xeokit SDK v0.5.0](https://github.com/xeokit/xeokit-sdk/releases/tag/v0.5.0) release includes: support for larger BIM models, 2D plan views and mini-maps, ability to save and restore viewer state, improved BCF support, plus numerous enhancements and bug fixes. Many thanks to UniZite, BIMData, BIMSpot and D-Studio for helping with this release.
 
 # Contents
 
