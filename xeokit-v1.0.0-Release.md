@@ -1,0 +1,147 @@
+# Overview
+
+This [xeokit SDK v1.0.0](https://github.com/xeokit/xeokit-sdk/releases/tag/v1.0.0) release includes: a bundled BIM viewer, HTML tree view and context menu widgets, ambient shadows, improved camera 
+interaction, metadata support for 3DXML models, plus many fixes and tweaks requested by users.
+
+# Contents
+
+- [Contributors](#contributors)
+- [Features](#features)
+  * [Bundled BIM Viewer](#bundled-bim-viewer)
+  * [Tree View Plugin](#tree-view-plugin)
+  * [Context Menu](#context-menu)
+  * [Scalable Ambient Obscurrance (SAO)](#scalable-ambient-obscurrance--sao-)
+  * [Improved Camera Controls](#improved-camera-controls)
+  * [Load Metadata with 3DXML Models](#load-metadata-with-3dxml-models)
+  * [XKT Improvements](#xkt-improvements)
+  * [Compatibility with BIMServer 1.5.2](#compatibility-with-bimserver-152)
+  * [Snapshot Enhancements](#snapshot-enhancements)
+  * [BCF Enhancements](#bcf-enhancements)
+    + [New "defaultInvisible" Option](#new--defaultinvisible--option)
+- [Fixes](#fixes)
+- [News](#news)
+
+# Contributors
+
+Special thanks to our sponsors:
+
+* [Digital building Industries AG](https://www.digital-building-industries.com/)
+* [OpenProject GmbH](https://www.openproject.org/)  
+* [D-Studio](http://dstudio.be/) 
+
+and to our contributors:
+
+* [Nissim Pradhan](https://github.com/nissimpradhan) 
+* [@tothatt81](https://github.com/tothatt81) 
+* [@tothatt81](https://github.com/tothatt81) 
+
+
+# Features
+ 
+## Bundled BIM Viewer
+
+xeokit V1.0.0 includes **[xeokit-bim-viewer](https://github.com/xeokit/xeokit-bim-viewer)**, which is an open source 2D/3D BIM viewer built on xeokit, that runs in the browser and loads models from your file system. 
+
+This viewer is developed with funding from [Digital building Industries AG](https://www.digital-building-industries.com/) and [OpenProject GmbH](https://www.openproject.org/). 
+
+[![Screenshot](https://raw.githubusercontent.com/xeokit/xeokit-bim-viewer/master/images/xeokit-bim-viewer.png)](https://xeokit.github.io/xeokit-bim-viewer/)
+
+[[Run this example](https://xeokit.github.io/xeokit-bim-viewer/app/index.html?projectId=OTCConferenceCenter&tab=storeys)]
+
+The viewer is integrated within [OpenProject BIM 10.4](https://www.openproject.org/openproject-bim-10-4/), and can also be used as a stand-alone JavaScript application. In combination with open source CLI model conversion 
+tools, it represents a low-cost, high-performance way to get your IFC models on the Web, that allows you the freedom 
+to convert and host your models on your own server or GitHub repository.
+
+## Tree View Plugin
+
+xeokit V1.0.0 adds a **[TreeViewPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/TreeViewPlugin/TreeViewPlugin.js~TreeViewPlugin.html)**, which is an HTML tree view component that can navigate the objects in huge models. TreeViewPlugin has various hierarchy modes, scales up to large numbers of objects, and fully customizable using CSS.
+
+This plugin was developed with funding from [Digital building Industries AG](https://www.digital-building-industries.com/) and [OpenProject GmbH](https://www.openproject.org/).
+ 
+<a href="https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_WestRiverSideHospital" style="border: 1px solid black;"><img src="http://xeokit.io/img/docs/TreeViewPlugin/TreeViewPlugin.png"></a>
+ 
+[[Run this example](https://xeokit.github.io/xeokit-sdk/examples/#BIMOffline_XKT_WestRiverSideHospital)]
+
+## Context Menu
+
+xeokit V1.0.0 adds a **[ContextMenu](https://xeokit.github.io/xeokit-sdk/docs/class/src/extras/ContextMenu/ContextMenu.js~ContextMenu.html)** component that provides a customizable HTML context menu. 
+
+This component was developed with funding from [Digital building Industries AG](https://www.digital-building-industries.com/) and [OpenProject](https://www.openproject.org/).
+
+[<img src="http://xeokit.io/img/docs/ContextMenu/ContextMenu.gif">](https://xeokit.github.io/xeokit-sdk/examples/#ContextMenu_Canvas_TreeViewPlugin_Custom)
+ 
+[[Run this example](https://xeokit.github.io/xeokit-sdk/examples/#ContextMenu_Canvas_TreeViewPlugin_Custom)]
+
+## Scalable Ambient Obscurrance (SAO)
+
+xeokit V1.0.0 adds Scalable Ambient Obscurance (SAO), which approximates [Ambient Occlusion](https://en.wikipedia.org/wiki/Ambient_occlusion) in realtime. It darkens creases, cavities and surfaces  that are close to each other, which tend to be occluded from ambient light and appear darker.
+ 
+SAO was developed with funding from [D-Studio](http://dstudio.be/).
+
+<a href="https://xeokit.github.io/xeokit-sdk/examples/#postEffects_SAO_OTCConferenceCenter"><img src="http://xeokit.io/img/docs/SAO/saoEnabledDisabled.gif"></a>
+ 
+[[Run this example](https://xeokit.github.io/xeokit-sdk/examples/#postEeffects_SAO_OTCConferenceCenter)]
+
+The animated GIF above shows the effect as we repeatedly enable and disable SAO. When SAO is enabled, we can see darkening
+in regions such as the corners, and the crevices between stairs. This increases the amount of detail we can see when ambient
+light is high, or when objects have uniform colors across their surfaces. Run the example to experiment with the various
+SAO configurations.
+
+xeokit's implementation of SAO is based on the paper [Scalable Ambient Obscurance](https://research.nvidia.com/sites/default/files/pubs/2012-06_Scalable-Ambient-Obscurance/McGuire12SAO.pdf).
+ 
+## Improved Camera Controls
+
+The [CameraControl]() component is completely rewritten in xeokit V1.0.0. CameraControl controls the Camera with keyboard, 
+mouse and touch input, and fires events when we hover, click or tap objects.
+
+The new CameraControl provides better interactivity when dollying, orbiting and panning.
+
+ * [Orbit mode example](https://xeokit.github.io/xeokit-sdk/examples/#camera_CameraControl_orbit)
+ * [First person mode example](https://xeokit.github.io/xeokit-sdk/examples/#camera_CameraControl_firstPerson)
+ * [Plan view mode example](https://xeokit.github.io/xeokit-sdk/examples/#camera_CameraControl_planView)
+  
+  
+## Load Metadata with 3DXML Models
+
+The [XML3DLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XML3DLoaderPlugin/XML3DLoaderPlugin.js~XML3DLoaderPlugin.html) can now automatically 
+generate metadata from each SolidWorks 3DXML model it loads. 
+
+We can use that metadata with [TreeViewPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/TreeViewPlugin/TreeViewPlugin.js~TreeViewPlugin.html) to generate a tree view for 
+navigating the objects within the model. 
+
+<a href="https://xeokit.github.io/xeokit-sdk/examples/#loading_3DXML_TreeView" style="border: 1px solid black;"><img src="https://xeokit.io/img/docs/XML3DLoaderPlugin/XML3DPluginTreeView.png"></a>
+ 
+[[Run this example](https://xeokit.github.io/xeokit-sdk/examples/#loading_3DXML_TreeView)]
+
+## XKT Improvements
+ 
+
+xeokit V1.0.0 includes a new version of its ````.XKT```` geometry format (V3), which fixes an accuracy issue with IFC 
+models positioned far from the World-space origin. 
+
+The [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) CLI conversion tool 
+and [XKTLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html) 
+have both been updated with this fix.
+
+Also, the [Creating Files for Offline BIM](https://github.com/xeokit/xeokit-sdk/wiki/Creating-Files-for-Offline-BIM) tutorial has been updated 
+with more tips for preventing precision loss when converting your IFC models for use with xeokit. 
+
+## Compatibility with BIMServer 1.5.2
+
+xeokit V1.0.0 now works with TODO
+
+## Snapshot Enhancements
+
+## BCF Enhancements
+
+### New "defaultInvisible" Option
+
+
+* [Improve StoreyMapsPlugin examples - show positioning of camera at storey vertical midpoint](https://github.com/xeokit/xeokit-sdk/issues/305)
+* [Add AnnotationsPlugin surfaceOffset configuration](https://github.com/xeokit/xeokit-sdk/issues/304)
+
+
+# Fixes
+
+# News
+
