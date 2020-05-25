@@ -82,7 +82,7 @@ xeokit's implementation of SAO is based on the paper [Scalable Ambient Obscuranc
  
 ## Improved Camera Controls
 
-The [CameraControl]() component is completely rewritten in xeokit V1.0.0. CameraControl controls the Camera with keyboard, 
+The [CameraControl](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/CameraControl/CameraControl.js~CameraControl.html) component is completely rewritten in xeokit V1.1. CameraControl controls the Camera with keyboard, 
 mouse and touch input, and fires events when we hover, click or tap objects.
 
 [![Screenshot](https://xeokit.io/img/docs/CameraControl/CameraControlDolly.gif)](https://xeokit.github.io/xeokit-sdk/examples/#CameraControl_firstPerson_HolterTower)
