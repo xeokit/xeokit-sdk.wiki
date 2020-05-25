@@ -101,20 +101,20 @@ The new CameraControl provides better interactivity when dollying, orbiting and 
 * Deprecates the ````panToPointer```` property - now replaced by ````followPointer````
 * Removes the ````panToPivot```` option - **pivoting mode always implies this behaviour now**
 * Adds these properties:
-    * followPointer - Sets whether the Camera follows the mouse or touch pointer.
-    * constrainVertical - Whether to vertically constrain the Camera position for first-person navigation.
-    * dragRotationRate - How many degrees the Camera rotates/orbits for a full sweep of the canvas by mouse or touch dragging.
-    * keyboardRotationRate - How many degrees per second the Camera rotates/orbits with keyboard input.
-    * rotationInertia -  A factor in range ````[0..1]```` indicating how much the Camera keeps moving after you finish rotating it.
-    * keyboardPanRate - How much the Camera pans each second with keyboard input.
-    * panInertia - How much the {@link Camera} keeps moving after you finish panning it.
-    * keyboardDollyRate - How much the Camera dollys each second with keyboard input.
-    * mouseWheelDollyRate - How much the Camera dollys each second while the mouse wheel is spinning.
-    * dollyInertia - Configures how much the Camera keeps moving after you finish dollying it.
+    * ````followPointer```` - Sets whether the Camera follows the mouse or touch pointer.
+    * ````constrainVertical```` - Whether to vertically constrain the Camera position for first-person navigation.
+    * ````dragRotationRate```` - How many degrees the Camera rotates/orbits for a full sweep of the canvas by mouse or touch dragging.
+    * ````keyboardRotationRate```` - How many degrees per second the Camera rotates/orbits with keyboard input.
+    * ````rotationInertia```` -  A factor in range ````[0..1]```` indicating how much the Camera keeps moving after you finish rotating it.
+    * ````keyboardPanRate```` - How much the Camera pans each second with keyboard input.
+    * ````panInertia```` - How much the {@link Camera} keeps moving after you finish panning it.
+    * ````keyboardDollyRate```` - How much the Camera dollys each second with keyboard input.
+    * ````mouseWheelDollyRate```` - How much the Camera dollys each second while the mouse wheel is spinning.
+    * ````dollyInertia```` - Configures how much the Camera keeps moving after you finish dollying it.
  
 ### CameraControl Enhancements
 
-* Adaptive dolly speed - dollying is when we move the Camera forwards or backwards, and CameraControl now adjusts dolly 
+* Adaptive dolly speed - dollying is when we move the Camera forwards or backwards, and ````CameraControl```` now adjusts dolly 
 speed to be proportional to the distance to the nearest object. 
 * Better orbit/rotation speed with mouse and touch - a sweep of the complete width of the canvas causes ````360°```` yaw 
 rotation, and a sweep of the complete height of the canvas causes ````180°```` pitch rotation.
