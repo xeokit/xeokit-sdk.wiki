@@ -21,7 +21,7 @@ interaction, metadata support for 3DXML models, plus many fixes and tweaks reque
 
 # Contributors
 
-Special thanks to our sponsors:
+Special thanks to:
 
 * [Digital building Industries AG](https://www.digital-building-industries.com/)
 * [OpenProject GmbH](https://www.openproject.org/)  
