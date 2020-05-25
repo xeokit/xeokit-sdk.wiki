@@ -91,16 +91,49 @@ xeokit's implementation of SAO is based on the paper [Scalable Ambient Obscuranc
  
 ## Improved Camera Controls
 
-The [CameraControl]() component is completely rewritten in xeokit V1.1. CameraControl controls the Camera with keyboard, 
+The [CameraControl]() component is completely rewritten in xeokit V1.0.0. CameraControl controls the Camera with keyboard, 
 mouse and touch input, and fires events when we hover, click or tap objects.
 
 The new CameraControl provides better interactivity when dollying, orbiting and panning.
 
- * [Orbit mode example](https://xeokit.github.io/xeokit-sdk/examples/#camera_CameraControl_orbit)
- * [First person mode example](https://xeokit.github.io/xeokit-sdk/examples/#camera_CameraControl_firstPerson)
- * [Plan view mode example](https://xeokit.github.io/xeokit-sdk/examples/#camera_CameraControl_planView)
-  
-  
+* [Orbit Navigation - Duplex Model](https://xeokit.github.io/xeokit-sdk/examples/#CameraControl_orbit_Duplex)
+* [Orbit Navigation - Holter Tower Model](https://xeokit.github.io/xeokit-sdk/examples/#CameraControl_orbit_HolterTower)
+* [First-Person Navigation - Duplex Model](https://xeokit.github.io/xeokit-sdk/examples/#CameraControl_firstPerson_Duplex)
+* [First-Person Navigation - Holter Tower Model](https://xeokit.github.io/xeokit-sdk/examples/#CameraControl_firstPerson_HolterTower)
+* [Plan-view Navigation - Schependomlaan Model](https://xeokit.github.io/xeokit-sdk/examples/#CameraControl_planView_Schependomlaan)
+
+### CameraControl API Changes
+
+* Adds the ````navMode```` property, which has three supported values: "````orbit````", "````firstPerson````" and "````planView````".
+* Deprecates the ````firstPerson```` property - now replaced by ````navMode````
+* Deprecates the ````planView```` property - now replaced by ````navMode````
+* Deprecates the ````panToPointer```` property - now replaced by ````followPointer````
+* Removes the ````panToPivot```` option - **pivoting mode always implies this behaviour now**
+* Adds these properties:
+    * followPointer - Sets whether the Camera follows the mouse or touch pointer.
+    * constrainVertical - Whether to vertically constrain the Camera position for first-person navigation.
+    * dragRotationRate - How many degrees the Camera rotates/orbits for a full sweep of the canvas by mouse or touch dragging.
+    * keyboardRotationRate - How many degrees per second the Camera rotates/orbits with keyboard input.
+    * rotationInertia -  A factor in range ````[0..1]```` indicating how much the Camera keeps moving after you finish rotating it.
+    * keyboardPanRate - How much the Camera pans each second with keyboard input.
+    * panInertia - How much the {@link Camera} keeps moving after you finish panning it.
+    * keyboardDollyRate - How much the Camera dollys each second with keyboard input.
+    * mouseWheelDollyRate - How much the Camera dollys each second while the mouse wheel is spinning.
+    * dollyInertia - Configures how much the Camera keeps moving after you finish dollying it.
+ 
+### CameraControl Enhancements
+
+* Adaptive dolly speed - dollying is when we move the Camera forwards or backwards, and CameraControl now adjusts dolly 
+speed to be proportional to the distance to the nearest object. 
+* Better orbit/rotation speed with mouse and touch - a sweep of the complete width of the canvas causes ````360°```` yaw 
+rotation, and a sweep of the complete height of the canvas causes ````180°```` pitch rotation.
+ 
+### CameraControl Fixes
+
+* Fixes panning that was either too fast or too slow - adds view-space panning, where panning rate is proportional to the distance between the ````Camera```` position (````Camera#eye````) and the Camera point-of-interest (````Camera#look````). 
+* Fixes issue with pivot indicator, where it was not always showing while the ````Camera```` was moving
+* Fixes memory leaks when destroying and recreating a ````Viewer````, where mouse event handlers were not unregistered on destroy 
+
 ## Load Metadata with 3DXML Models
 
 The [XML3DLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XML3DLoaderPlugin/XML3DLoaderPlugin.js~XML3DLoaderPlugin.html) can now automatically 
