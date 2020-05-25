@@ -1,6 +1,6 @@
 # Overview
 
-This [xeokit SDK v1.1](https://github.com/xeokit/xeokit-sdk/releases/tag/v1.1) release includes: a bundled BIM viewer, HTML tree view and context menu widgets, ambient shadows, improved camera 
+This [xeokit SDK v1.1.0](https://github.com/xeokit/xeokit-sdk/releases/tag/v1.1.0) release includes: a bundled BIM viewer, HTML tree view and context menu widgets, ambient shadows, improved camera 
 interaction, metadata support for 3DXML models, plus many fixes and tweaks requested by users.
 
 # Contents
