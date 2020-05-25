@@ -12,14 +12,12 @@ interaction, metadata support for 3DXML models, plus many fixes and tweaks reque
   * [Context Menu](#context-menu)
   * [Scalable Ambient Obscurrance (SAO)](#scalable-ambient-obscurrance--sao-)
   * [Improved Camera Controls](#improved-camera-controls)
+    + [CameraControl API Changes](#cameracontrol-api-changes)
+    + [CameraControl Enhancements](#cameracontrol-enhancements)
+    + [CameraControl Fixes](#cameracontrol-fixes)
   * [Load Metadata with 3DXML Models](#load-metadata-with-3dxml-models)
   * [XKT Improvements](#xkt-improvements)
   * [Compatibility with BIMServer 1.5.2](#compatibility-with-bimserver-152)
-  * [Snapshot Enhancements](#snapshot-enhancements)
-  * [BCF Enhancements](#bcf-enhancements)
-    + [New "defaultInvisible" Option](#new--defaultinvisible--option)
-- [Fixes](#fixes)
-- [News](#news)
 
 # Contributors
 
@@ -28,13 +26,6 @@ Special thanks to our sponsors:
 * [Digital building Industries AG](https://www.digital-building-industries.com/)
 * [OpenProject GmbH](https://www.openproject.org/)  
 * [D-Studio](http://dstudio.be/) 
-
-and to our contributors:
-
-* [Nissim Pradhan](https://github.com/nissimpradhan) 
-* [@tothatt81](https://github.com/tothatt81) 
-* [@tothatt81](https://github.com/tothatt81) 
-
 
 # Features
  
