@@ -1,6 +1,6 @@
 # Overview
 
-This [xeokit SDK v1.0.0](https://github.com/xeokit/xeokit-sdk/releases/tag/v1.0.0) release includes: a bundled BIM viewer, HTML tree view and context menu widgets, ambient shadows, improved camera 
+This [xeokit SDK v1.1](https://github.com/xeokit/xeokit-sdk/releases/tag/v1.1) release includes: a bundled BIM viewer, HTML tree view and context menu widgets, ambient shadows, improved camera 
 interaction, metadata support for 3DXML models, plus many fixes and tweaks requested by users.
 
 # Contents
@@ -40,7 +40,7 @@ and to our contributors:
  
 ## Bundled BIM Viewer
 
-xeokit V1.0.0 includes **[xeokit-bim-viewer](https://github.com/xeokit/xeokit-bim-viewer)**, which is an open source 2D/3D BIM viewer built on xeokit, that runs in the browser and loads models from your file system. 
+xeokit V1.1 includes **[xeokit-bim-viewer](https://github.com/xeokit/xeokit-bim-viewer)**, which is an open source 2D/3D BIM viewer built on xeokit, that runs in the browser and loads models from your file system. 
 
 This viewer is developed with funding from [Digital building Industries AG](https://www.digital-building-industries.com/) and [OpenProject GmbH](https://www.openproject.org/). 
 
@@ -54,7 +54,7 @@ to convert and host your models on your own server or GitHub repository.
 
 ## Tree View Plugin
 
-xeokit V1.0.0 adds a **[TreeViewPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/TreeViewPlugin/TreeViewPlugin.js~TreeViewPlugin.html)**, which is an HTML tree view component that can navigate the objects in huge models. TreeViewPlugin has various hierarchy modes, scales up to large numbers of objects, and fully customizable using CSS.
+xeokit V1.1 adds a **[TreeViewPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/TreeViewPlugin/TreeViewPlugin.js~TreeViewPlugin.html)**, which is an HTML tree view component that can navigate the objects in huge models. TreeViewPlugin has various hierarchy modes, scales up to large numbers of objects, and fully customizable using CSS.
 
 This plugin was developed with funding from [Digital building Industries AG](https://www.digital-building-industries.com/) and [OpenProject GmbH](https://www.openproject.org/).
  
@@ -64,7 +64,7 @@ This plugin was developed with funding from [Digital building Industries AG](htt
 
 ## Context Menu
 
-xeokit V1.0.0 adds a **[ContextMenu](https://xeokit.github.io/xeokit-sdk/docs/class/src/extras/ContextMenu/ContextMenu.js~ContextMenu.html)** component that provides a customizable HTML context menu. 
+xeokit V1.1 adds a **[ContextMenu](https://xeokit.github.io/xeokit-sdk/docs/class/src/extras/ContextMenu/ContextMenu.js~ContextMenu.html)** component that provides a customizable HTML context menu. 
 
 This component was developed with funding from [Digital building Industries AG](https://www.digital-building-industries.com/) and [OpenProject](https://www.openproject.org/).
 
@@ -74,7 +74,7 @@ This component was developed with funding from [Digital building Industries AG](
 
 ## Scalable Ambient Obscurrance (SAO)
 
-xeokit V1.0.0 adds Scalable Ambient Obscurance (SAO), which approximates [Ambient Occlusion](https://en.wikipedia.org/wiki/Ambient_occlusion) in realtime. It darkens creases, cavities and surfaces  that are close to each other, which tend to be occluded from ambient light and appear darker.
+xeokit V1.1 adds Scalable Ambient Obscurance (SAO), which approximates [Ambient Occlusion](https://en.wikipedia.org/wiki/Ambient_occlusion) in realtime. It darkens creases, cavities and surfaces  that are close to each other, which tend to be occluded from ambient light and appear darker.
  
 SAO was developed with funding from [D-Studio](http://dstudio.be/).
 
@@ -91,7 +91,7 @@ xeokit's implementation of SAO is based on the paper [Scalable Ambient Obscuranc
  
 ## Improved Camera Controls
 
-The [CameraControl]() component is completely rewritten in xeokit V1.0.0. CameraControl controls the Camera with keyboard, 
+The [CameraControl]() component is completely rewritten in xeokit V1.1. CameraControl controls the Camera with keyboard, 
 mouse and touch input, and fires events when we hover, click or tap objects.
 
 The new CameraControl provides better interactivity when dollying, orbiting and panning.
@@ -116,7 +116,7 @@ navigating the objects within the model.
 ## XKT Improvements
  
 
-xeokit V1.0.0 includes a new version of its ````.XKT```` geometry format (V3), which fixes an accuracy issue with IFC 
+xeokit V1.1 includes a new version of its ````.XKT```` geometry format (V3), which fixes an accuracy issue with IFC 
 models positioned far from the World-space origin. 
 
 The [xeokit-gltf-to-xkt](https://github.com/xeokit/xeokit-gltf-to-xkt) CLI conversion tool 
@@ -128,20 +128,9 @@ with more tips for preventing precision loss when converting your IFC models for
 
 ## Compatibility with BIMServer 1.5.2
 
-xeokit V1.0.0 now works with TODO
-
-## Snapshot Enhancements
-
-## BCF Enhancements
-
-### New "defaultInvisible" Option
-
-
-* [Improve StoreyMapsPlugin examples - show positioning of camera at storey vertical midpoint](https://github.com/xeokit/xeokit-sdk/issues/305)
-* [Add AnnotationsPlugin surfaceOffset configuration](https://github.com/xeokit/xeokit-sdk/issues/304)
-
-
-# Fixes
-
-# News
+The [BIMServerLoaderPlugin](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/BIMServerLoaderPlugin/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html)
+                now loads models from [BIMServer 1.5.2](https://github.com/opensourceBIM/BIMserver), thanks
+                to Nissim Pradhan](https://github.com/nissimpradhan), who is using xeokit within his
+                research
+                at [Fraunhofer Italia](https://www.fraunhofer.it).
 
