@@ -24,7 +24,6 @@ In this tutorial you'll learn how to use PerformanceModel to create high-detail 
 - [Classifying with Metadata](#classifying-with-metadata)
 - [Querying Metadata](#querying-metadata)
 - [Metadata Structure](#metadata-structure)
-- [Streaming Support](#streaming-support)
 
 ## PerformanceModel
 
