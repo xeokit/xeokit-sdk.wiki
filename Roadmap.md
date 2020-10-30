@@ -5,8 +5,7 @@
 
 ### Goals
 
-- [x] [Support huge models](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html)
-- [x] [Load glTF with IFC metadata](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/GLTFLoaderPlugin/GLTFLoaderPlugin.js~GLTFLoaderPlugin.html)
+- [x] [Support full-precision IFC models](https://xeokit.github.io/xeokit-sdk/docs/class/src/viewer/scene/PerformanceModel/PerformanceModel.js~PerformanceModel.html)
 - [x] [Save & load BCF viewpoints](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/BCFViewpointsPlugin/BCFViewpointsPlugin.js~BCFViewpointsPlugin.html)
 - [x] [Feb 2019]  Release [v0.1.2-beta](https://github.com/xeokit/xeokit-sdk/releases)
 - [x] [Annotations](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/AnnotationsPlugin/AnnotationsPlugin.js~AnnotationsPlugin.html)
@@ -18,13 +17,12 @@
 - [x] [Load optimized binary geometry format](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html), similar concept to AutoDesk Derivative Format
 - [x] [Load from BIMServer v1.5.120](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/BIMServerLoaderPluginV2/BIMServerLoaderPlugin.js~BIMServerLoaderPlugin.html) 
 - [ ] Load from BIMServer v1.5.172
-- [ ] [2D plan view navigation](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/StoreyViewsPlugin/StoreyViewsPlugin.js~StoreyViewsPlugin.html)
+- [x] [2D plan view navigation](https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/StoreyViewsPlugin/StoreyViewsPlugin.js~StoreyViewsPlugin.html)
 - [ ] Shadows
-- [ ] Ambient occlusion effect
+- [x] Ambient occlusion effect
 - [ ] Solid cross sections
-- [ ] Support WebGPU (planned for 2020)
-- [ ] Reference viewer app implementation on Bootstrap/jQuery
-- [ ] Open source Docker image for IFC -> XKT conversion pipeline 
+- [ ] Support WebGPU 
+- [x] Open source Docker image for IFC -> XKT conversion pipeline 
 
 ## Resources
 
