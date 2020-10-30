@@ -14,6 +14,10 @@
         <td nowrap><b>Load large models in seconds</b></td>
         <td>Load large models in seconds from xeokit's native binary format. [<a href="https://xeokit.github.io/xeokit-sdk/docs/class/src/plugins/XKTLoaderPlugin/XKTLoaderPlugin.js~XKTLoaderPlugin.html">More info..</a>]</td>
     </tr>
+ <tr>
+        <td nowrap><b>Full-precision geometry emulation</b></td>
+        <td>Accurately view BIM models at their original IFC global coordinate locations in the browser, without rounding errors.</td>
+    </tr>
 
 <tr>
         <td nowrap><b>Serverless BIM viewing</b></td>
