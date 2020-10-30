@@ -8,7 +8,7 @@
     </tr>
     <tr>
         <td nowrap><b>Fast, high-detail 3D rendering</b></td>
-        <td>One of the fastest 3D BIM viewers on the Web. </td>
+        <td>One of the fastest browser-based 3D BIM graphics engines. </td>
     </tr>
  <tr>
         <td nowrap><b>Load large models in seconds</b></td>
