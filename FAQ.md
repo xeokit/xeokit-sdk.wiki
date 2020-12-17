@@ -8,8 +8,8 @@
 - [How can I contribute?](#how-can-i-contribute)
 - [I found a bug! What do I do?](#i-found-a-bug--what-do-i-do)
 - [How do I pronounce "xeokit"?](#how-do-i-pronounce--xeokit)
-- [My IFC models are rotated 90° - how do I fix?](#my-ifc-models-are-rotated-90----how-do-i-fix)
-- [What is xeokit's "double precision" feature?](#what-is-xeokit-s--double-precision--feature)
+- [My IFC models are rotated 90° - how do I fix?](#my-ifc-models-are-rotated-90---how-do-i-fix)
+- [What is xeokit's "double precision" feature?](#what-is-xeokits-double-precision-feature)
 
 ## What is xeokit?
 
