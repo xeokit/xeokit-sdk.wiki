@@ -1,15 +1,15 @@
 ## Contents
 
-- [What is xeokit?](#what-is-xeokit-)
-- [Which WebGL engine is xeokit built on?](#which-webgl-engine-is-xeokit-built-on-)
-- [What's the difference between xeokit and xeogl?](#what-s-the-difference-between-xeokit-and-xeogl-)
-- [What's the license?](#what-s-the-license-)
-- [What can I expect from xeokit in future?](#what-can-i-expect-from-xeokit-in-future-)
-- [How can I contribute?](#how-can-i-contribute-)
-- [I found a bug! What do I do?](#i-found-a-bug--what-do-i-do-)
-- [How do I pronounce "xeokit"?](#how-do-i-pronounce--xeokit--)
-- [My IFC models are rotated 90° - how do I fix?](#my-ifc-models-are-rotated-90----how-do-i-fix-)
-- [What is xeokit's "double precision" feature?](#what-is-xeokit-s--double-precision--feature-)
+- [What is xeokit?](#what-is-xeokit)
+- [Which WebGL engine is xeokit built on?](#which-webgl-engine-is-xeokit-built-on)
+- [What's the difference between xeokit and xeogl?](#what-s-the-difference-between-xeokit-and-xeogl)
+- [What's the license?](#what-s-the-license)
+- [What can I expect from xeokit in future?](#what-can-i-expect-from-xeokit-in-future)
+- [How can I contribute?](#how-can-i-contribute)
+- [I found a bug! What do I do?](#i-found-a-bug--what-do-i-do)
+- [How do I pronounce "xeokit"?](#how-do-i-pronounce--xeokit)
+- [My IFC models are rotated 90° - how do I fix?](#my-ifc-models-are-rotated-90----how-do-i-fix)
+- [What is xeokit's "double precision" feature?](#what-is-xeokit-s--double-precision--feature)
 
 ## What is xeokit?
 
