@@ -12,7 +12,6 @@
 ## User Guides
 
 * [Viewing BIM Models Offline](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-BIM-Models-Offline) - how to view models loaded from your server's file system.
-* [Viewing Models from BIMServer](https://github.com/xeokit/xeokit-sdk/wiki/Viewing-Models-from-BIMServer) - how to view models streamed from BIMServer.
 * [Scene Graphs](https://github.com/xeokit/xeokit-sdk/wiki/Scene-Graphs) - how to construct scene graphs.
 * [High Performance Model Representation](https://github.com/xeokit/xeokit-sdk/wiki/High-Performance-Model-Representation) - high performance scene representation for viewing huge models.
 * [Importing Models](https://github.com/xeokit/xeokit-sdk/wiki/Importing-Models) - how to import models from various file formats.
